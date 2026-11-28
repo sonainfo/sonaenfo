@@ -12,14 +12,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/views.css">
-<script>try{var t=localStorage.getItem('sona_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body data-screen="site">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-vote" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></symbol>
+    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="seal" viewBox="0 0 120 120">
+      <path id="arcS" fill="none" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
+      <circle class="seal-ring" cx="60" cy="60" r="57"/>
+      <circle class="seal-line" cx="60" cy="60" r="52.5"/>
+      <circle class="seal-line" cx="60" cy="60" r="37.5"/>
+      <text class="seal-text"><textPath href="#arcS" textLength="268" lengthAdjust="spacing">SONAINFO · PEOPLE · IDEAS · IMPACT ·</textPath></text>
+      <text class="seal-s" x="60" y="73.5" text-anchor="middle">S</text>
+    </symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#/home" onclick="var m=document.getElementById(document.body.dataset.screen==='app'?'c':document.body.dataset.screen==='login'?'em':'top');m&&m.focus();return false">Skip to content</a>
 
 <!-- ======================= PUBLIC SITE ======================= -->
@@ -48,7 +64,7 @@
         </div>
         <p class="hero-note"><i data-ic="lock"></i>Only authorised members can sign in. Access is monitored and logged.</p>
       </div>
-      <div class="hero-seal" aria-hidden="true"><span data-seal="seal-hero"></span></div>
+      <div class="hero-seal" aria-hidden="true"><span><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span></div>
     </section>
 
     <section class="band" id="services">
@@ -73,7 +89,16 @@
         <h2><span data-count="dept">8</span> departments, <span data-count="emp">1,800</span> people</h2>
         <p>Every department, its head, and how many people work there.</p>
       </header>
-      <ol class="dept-list" id="deptList"></ol>
+      <ol class="dept-list" id="deptList">
+      <li><span class="dept-name">IT</span><span class="dept-head">Head: Shivani</span><span class="dept-bar" aria-hidden="true"><span style="width:100%"></span></span><span class="dept-count">670 <small>people</small></span></li>
+      <li><span class="dept-name">Script</span><span class="dept-head">Head: Shivani</span><span class="dept-bar" aria-hidden="true"><span style="width:62.7%"></span></span><span class="dept-count">420 <small>people</small></span></li>
+      <li><span class="dept-name">Client Department</span><span class="dept-head">Head: Client Dept Head</span><span class="dept-bar" aria-hidden="true"><span style="width:56.7%"></span></span><span class="dept-count">380 <small>people</small></span></li>
+      <li><span class="dept-name">Financial Team</span><span class="dept-head">Head: Neha Gupta</span><span class="dept-bar" aria-hidden="true"><span style="width:17.9%"></span></span><span class="dept-count">120 <small>people</small></span></li>
+      <li><span class="dept-name">HOD</span><span class="dept-head">Head: Akaya</span><span class="dept-bar" aria-hidden="true"><span style="width:11.9%"></span></span><span class="dept-count">80 <small>people</small></span></li>
+      <li><span class="dept-name">SEC Committee</span><span class="dept-head">Head: Satrunjay</span><span class="dept-bar" aria-hidden="true"><span style="width:9%"></span></span><span class="dept-count">60 <small>people</small></span></li>
+      <li><span class="dept-name">Disciplinary Committee</span><span class="dept-head">Head: Ashish</span><span class="dept-bar" aria-hidden="true"><span style="width:6.7%"></span></span><span class="dept-count">45 <small>people</small></span></li>
+      <li><span class="dept-name">CEO Office</span><span class="dept-head">Head: CEO</span><span class="dept-bar" aria-hidden="true"><span style="width:3.7%"></span></span><span class="dept-count">25 <small>people</small></span></li>
+    </ol>
     </section>
 
     <section class="band band-ink" id="process">
@@ -101,7 +126,7 @@
       <div class="offices">
         <figure class="portrait">
           <img src="assets/images/chairman.jpg" alt="Satrunjay, Chairman of Sonainfo" loading="lazy" onerror="this.parentNode.classList.add('no-photo');this.remove()">
-          <span class="portrait-fallback" data-seal="seal-portrait"></span>
+          <span class="portrait-fallback"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span>
           <figcaption><b>Satrunjay</b><span>Chairman</span></figcaption>
         </figure>
         <dl class="office-list">
@@ -117,7 +142,7 @@
     </section>
 
     <section class="wrap cta-band">
-      <span data-seal="seal-sm"></span>
+      <span><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span>
       <div><h2>Already a member?</h2><p>Sign in with your official @sonainfo.com account.</p></div>
       <a class="btn btn-primary btn-lg" href="#/signin">Sign in to the portal</a>
     </section>
@@ -137,7 +162,7 @@
   <div class="login-wrap">
     <aside class="login-art">
       <img src="assets/images/chairman.jpg" alt="Satrunjay, Chairman of Sonainfo" onerror="this.parentNode.classList.add('no-photo');this.remove()">
-      <span class="login-art-seal" data-seal="seal-login"></span>
+      <span class="login-art-seal"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span>
       <div class="login-art-caption"><b>Sonainfo</b><span>People, ideas and impact</span><small>Chairman’s Office</small></div>
     </aside>
     <div class="login-card">
@@ -162,51 +187,79 @@
   </div>
 </div>
 
-<!-- ======================= PORTAL ======================= -->
+<!-- ======================= SIGNED IN ======================= -->
 <div id="app" class="hide">
-  <aside id="sb" class="sidebar" aria-label="Portal navigation">
-    <a class="sb-brand" href="#/home"><span class="mark">S</span><span>Sonainfo</span></a>
-    <nav id="nav"></nav>
-    <div class="sb-user">
-      <span class="avatar" id="meA" aria-hidden="true"></span>
-      <div class="sb-user-text"><b id="meN"></b><small id="meR"></small></div>
-      <a class="icon-btn" href="#/profile" aria-label="My profile" title="My profile"><i data-ic="user"></i></a>
-      <button class="icon-btn" type="button" onclick="logout()" aria-label="Sign out" title="Sign out"><i data-ic="logout"></i></button>
-    </div>
-  </aside>
-  <div class="sb-scrim" onclick="closeNav()"></div>
-  <div class="main">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" type="button" onclick="openNav()" aria-label="Open menu"><i data-ic="menu"></i></button>
-      <label class="search-field top-search"><i data-ic="search"></i><input placeholder="Search employees" aria-label="Search employees" onkeydown="topSearch(event)"></label>
-      <span class="spacer"></span>
-      <span class="sync" id="pill"></span>
-      <button class="icon-btn" type="button" onclick="notif()" aria-label="Notifications" title="Notifications"><i data-ic="bell"></i><span class="badge" id="bc" hidden></span></button>
-      <button class="btn btn-ghost btn-sm export-btn" type="button" onclick="exportM()"><i data-ic="download"></i>Export</button>
-      <button class="icon-btn" type="button" onclick="theme()" aria-label="Switch between light and dark theme" title="Light or dark theme"><i data-ic="moon"></i></button>
-    </header>
-    <main id="c" tabindex="-1"></main>
-  </div>
+  <main class="dash" id="c" tabindex="-1">
+    <span class="mark mark-lg">S</span>
+    <h1>Welcome</h1>
+    <p>Signed in as <b id="meR"></b> (<span id="meN"></span>).</p>
+    <p class="muted">This is a demo sign-in. The portal sections are not connected yet.</p>
+    <button class="btn btn-primary" type="button" onclick="logout()">Sign out</button>
+  </main>
 </div>
 
-<!-- modal + toasts -->
-<div id="mo" onclick="if(event.target===this)cm()">
-  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mt" tabindex="-1">
-    <header class="md-head"><h2 id="mt"></h2><button class="icon-btn" type="button" onclick="cm()" aria-label="Close"><i data-ic="x"></i></button></header>
-    <div id="mb"></div>
-    <div id="mf"></div>
-  </div>
-</div>
-<div id="ts" aria-live="polite" role="status"></div>
+<script>
+// DEMO LOGIN ONLY: runs in the browser, so it is not real security.
+var PASSWORD = "admin";
+var ACCOUNTS = {
+  "chairman@sonainfo.com": "Chairman",
+  "sec@sonainfo.com": "SEC Committee",
+  "hod@sonainfo.com": "HOD",
+  "dc@sonainfo.com": "Disciplinary Committee",
+  "financial@sonainfo.com": "Financial Team",
+  "examcell@sonainfo.com": "Exam Cell",
+  "election@sonainfo.com": "Election Committee",
+  "it@sonainfo.com": "IT Cell"
+};
+var user = "";
+try { user = sessionStorage.getItem("sona_user") || ""; } catch (e) {}
 
-<!-- Scripts share one scope, keep this order -->
-<script src="js/core.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/shell.js"></script>
-<script src="js/views-work.js"></script>
-<script src="js/views-org.js"></script>
-<script src="js/views-admin.js"></script>
-<script src="js/token-buyer.js"></script>
-<script src="js/app.js"></script>
+function $(id) { return document.getElementById(id); }
+
+function show() {
+  var screen = location.hash === "#/signin" ? "login" : location.hash === "#/app" ? "app" : "site";
+  if (screen === "app" && !ACCOUNTS[user]) screen = "login";
+  ["site", "login", "app"].forEach(function (id) { $(id).classList.toggle("hide", id !== screen); });
+  document.body.dataset.screen = screen;
+  if (screen === "app") { $("meN").textContent = user; $("meR").textContent = ACCOUNTS[user]; }
+  window.scrollTo(0, 0);
+}
+
+function login() {
+  var id = $("em").value.trim().toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(ACCOUNTS, id) || $("pw").value !== PASSWORD) {
+    $("le").textContent = "Wrong email or password.";
+    return;
+  }
+  user = id;
+  try { sessionStorage.setItem("sona_user", id); } catch (e) {}
+  $("le").textContent = "";
+  $("pw").value = "";
+  location.hash = "#/app";
+}
+
+function logout() {
+  user = "";
+  try { sessionStorage.removeItem("sona_user"); } catch (e) {}
+  location.hash = "#/home";
+}
+
+function scrollToSection(id) {
+  if (location.hash !== "#/home") { history.pushState(null, "", "#/home"); show(); }
+  $(id).scrollIntoView();
+  return false;
+}
+
+Object.keys(ACCOUNTS).forEach(function (id) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.textContent = ACCOUNTS[id];
+  b.onclick = function () { $("em").value = id; $("pw").value = PASSWORD; };
+  $("chips").appendChild(b);
+});
+
+window.addEventListener("hashchange", show);
+show();
+</script>
 </body>
 </html>
