@@ -224,5 +224,58 @@
   </div>
 </div>
 
+<script>
+// DEMO LOGIN ONLY. This runs in the browser, so it is NOT real security.
+// Replace it with a server-side check before using real data.
+(function () {
+  // Put your dashboard page here, e.g. "dashboard.html". Leave "" if there is none yet.
+  var DASHBOARD_URL = "";
+
+  var DEMO_PASSWORD = "admin";
+  var ACCOUNTS = {
+    "chairman@sonainfo.com": "Chairman",
+    "sec@sonainfo.com": "SEC Committee",
+    "hod@sonainfo.com": "HOD",
+    "dc@sonainfo.com": "Disciplinary Committee",
+    "financial@sonainfo.com": "Financial Team",
+    "examcell@sonainfo.com": "Exam Cell",
+    "election@sonainfo.com": "Election Committee",
+    "it@sonainfo.com": "IT Cell"
+  };
+
+  var form = document.querySelector("#signin form");
+  if (!form) return;
+
+  var email = form.querySelector("#em");
+  var password = form.querySelector("#pw");
+
+  var message = document.createElement("p");
+  message.setAttribute("role", "status");
+  form.appendChild(message);
+
+  function show(text, ok) {
+    message.textContent = text;
+    message.style.color = ok ? "#1B6E3C" : "#B3261E";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var id = email.value.trim().toLowerCase();
+    if (!id || !password.value) {
+      show("Enter your email and password.", false);
+      return;
+    }
+    if (!Object.prototype.hasOwnProperty.call(ACCOUNTS, id) || password.value !== DEMO_PASSWORD) {
+      show("Wrong email or password.", false);
+      return;
+    }
+
+    password.value = "";
+    show("Signed in as " + ACCOUNTS[id] + " (demo).", true);
+    if (DASHBOARD_URL) window.location.assign(DASHBOARD_URL);
+  });
+})();
+</script>
 </body>
 </html>
