@@ -4,278 +4,209 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sonainfo | People, ideas and impact</title>
-<meta name="description" content="Sonainfo: one place for our people to raise a complaint, follow a decision, apply for leave and keep up with exams, elections and announcements.">
+<meta name="description" content="The Sonainfo portal: raise and track complaints, follow decisions, apply for leave, and keep up with exams, elections and announcements.">
 <meta name="theme-color" content="#111A33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111A33'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23B8861F' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23E0B455' font-family='Georgia,serif' font-weight='600'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Sonainfo">
+<meta property="og:description" content="People, ideas and impact. The official Sonainfo portal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111A33'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23C9962E' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23E0B455' font-family='Georgia,serif' font-weight='600'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/views.css">
+<script>try{var t=localStorage.getItem('sona_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body>
+<body data-screen="site">
+<a class="skip" href="#/home" onclick="var m=document.getElementById(document.body.dataset.screen==='app'?'c':document.body.dataset.screen==='login'?'em':'top');m&&m.focus();return false">Skip to content</a>
 
-<!-- Shared icons and seal (drawn once, reused below) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
-    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
-    <symbol id="i-vote" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></symbol>
-    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-    <symbol id="seal" viewBox="0 0 120 120">
-      <path id="arcS" fill="none" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
-      <circle class="seal-ring" cx="60" cy="60" r="57"/>
-      <circle class="seal-line" cx="60" cy="60" r="52.5"/>
-      <circle class="seal-line" cx="60" cy="60" r="37.5"/>
-      <text class="seal-text"><textPath href="#arcS" textLength="268" lengthAdjust="spacing">SONAINFO · PEOPLE · IDEAS · IMPACT ·</textPath></text>
-      <text class="seal-s" x="60" y="73.5" text-anchor="middle">S</text>
-    </symbol>
-  </defs>
-</svg>
+<!-- ======================= PUBLIC SITE ======================= -->
+<div id="site">
+  <header class="site-nav">
+    <div class="wrap site-nav-inner">
+      <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
+      <nav class="site-links" aria-label="Site">
+        <a href="#/home" onclick="return scrollToSection('services')">The portal</a>
+        <a href="#/home" onclick="return scrollToSection('departments')">Departments</a>
+        <a href="#/home" onclick="return scrollToSection('process')">How a case moves</a>
+        <a href="#/home" onclick="return scrollToSection('offices')">Offices</a>
+      </nav>
+      <a class="btn btn-primary" id="siteCta" href="#/signin"><i data-ic="lock"></i>Sign in</a>
+    </div>
+  </header>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<!-- ======================= NAV ======================= -->
-<header class="nav">
-  <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Open menu">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="mark">S</span><span>Sonainfo</span></a>
-    <label class="nav-burger" for="navToggle" aria-hidden="true"><span></span></label>
-    <nav class="nav-links" aria-label="Site">
-      <a href="#portal">The portal</a>
-      <a href="#departments">Departments</a>
-      <a href="#process">How a case moves</a>
-      <a href="#offices">Offices</a>
-      <a class="btn btn-gold" href="#signin"><svg class="ic"><use href="#i-lock"/></svg>Sign in</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-
-<!-- ======================= HERO ======================= -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1 class="hero-title"><span>People.</span><span>Ideas.</span><span>Impact.</span></h1>
-      <p class="hero-lede">One place for Sonainfo’s <b>1,800 people</b> to raise a complaint, follow a decision, apply for leave and see what’s new.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold btn-lg" href="#signin">Sign in to the portal</a>
-        <a class="btn btn-outline btn-lg" href="#process">See how a case moves</a>
+  <main id="top" tabindex="-1">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1 class="hero-title"><span>People.</span><span>Ideas.</span><span>Impact.</span></h1>
+        <p class="hero-lede">One place for Sonainfo’s <b data-count="emp">1,800</b> people to raise a complaint, follow a decision, apply for leave and see what’s new.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#/signin">Sign in to the portal</a>
+          <button class="btn btn-ghost btn-lg" type="button" onclick="scrollToSection('process')">See how a case moves</button>
+        </div>
+        <p class="hero-note"><i data-ic="lock"></i>Only authorised members can sign in. Access is monitored and logged.</p>
       </div>
-      <p class="hero-note"><svg class="ic"><use href="#i-lock"/></svg>Only authorised members can sign in. Access is monitored and logged.</p>
+      <div class="hero-seal" aria-hidden="true"><span data-seal="seal-hero"></span></div>
+    </section>
+
+    <section class="band" id="services">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>What you can do in the portal</h2>
+          <p>Each office sees the tools it needs. Everyone can raise a complaint, apply for leave and ask the IT Cell for help.</p>
+        </header>
+        <ul class="services">
+          <li><i data-ic="flag"></i><h3>Raise and track complaints</h3><p>Register a complaint, send it to the right department and follow it with your token number.</p></li>
+          <li><i data-ic="megaphone"></i><h3>Follow decisions</h3><p>Decisions, policy notices and exam updates are published as announcements for everyone.</p></li>
+          <li><i data-ic="calendar"></i><h3>Apply for leave</h3><p>See how much leave you have left, apply in a minute and check company holidays.</p></li>
+          <li><i data-ic="pen"></i><h3>Exams and results</h3><p>Check the exam schedule, rules, invigilation duty and published pass rates.</p></li>
+          <li><i data-ic="vote"></i><h3>Elections</h3><p>Follow the count as the Election Committee records it, and see declared results.</p></li>
+          <li><i data-ic="lifebuoy"></i><h3>Help from the IT Cell</h3><p>Raise a help-desk ticket for login problems, access requests or website issues.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="departments">
+      <header class="section-head">
+        <h2><span data-count="dept">8</span> departments, <span data-count="emp">1,800</span> people</h2>
+        <p>Every department, its head, and how many people work there.</p>
+      </header>
+      <ol class="dept-list" id="deptList"></ol>
+    </section>
+
+    <section class="band band-ink" id="process">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>How a case moves</h2>
+          <p>Every complaint follows the same six stages, and every step is recorded in the case timeline.</p>
+        </header>
+        <ol class="process">
+          <li><h3>Registered</h3><p>Any member registers the complaint and gets a token number to follow it up.</p></li>
+          <li><h3>Under enquiry</h3><p>The Disciplinary Committee gathers statements and evidence.</p></li>
+          <li><h3>Under review</h3><p>The HOD or SEC Committee reviews the findings.</p></li>
+          <li><h3>Action taken</h3><p>A warning, fine, suspension or termination is recorded.</p></li>
+          <li><h3>Decision announced</h3><p>The decision is published to everyone as an announcement.</p></li>
+          <li><h3>Closed</h3><p>The case is closed. It can be reopened if something changes.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap section" id="offices">
+      <header class="section-head">
+        <h2>Leadership and offices</h2>
+        <p>Who looks after what at Sonainfo.</p>
+      </header>
+      <div class="offices">
+        <figure class="portrait">
+          <img src="assets/images/chairman.jpg" alt="Satrunjay, Chairman of Sonainfo" loading="lazy" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+          <span class="portrait-fallback" data-seal="seal-portrait"></span>
+          <figcaption><b>Satrunjay</b><span>Chairman</span></figcaption>
+        </figure>
+        <dl class="office-list">
+          <div><dt>SEC Committee</dt><dd>Handles serious complaints and security matters, imposes penalties, announces decisions and closes cases.</dd></div>
+          <div><dt>Disciplinary Committee</dt><dd>Registers complaints, runs enquiries and proposes decisions to the HOD, SEC, Chairman or Exam Cell.</dd></div>
+          <div><dt>HOD Office</dt><dd>Reviews forwarded cases, takes and announces decisions, and approves leave.</dd></div>
+          <div><dt>Exam Cell</dt><dd>Schedules exams, publishes results and assigns invigilation duty.</dd></div>
+          <div><dt>Election Committee</dt><dd>Records the vote count and declares election results.</dd></div>
+          <div><dt>Financial Team</dt><dd>Manages the account, department budgets and transactions.</dd></div>
+          <div><dt>IT Cell</dt><dd>Manages access, the help desk, backups and new sections of this portal.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap cta-band">
+      <span data-seal="seal-sm"></span>
+      <div><h2>Already a member?</h2><p>Sign in with your official @sonainfo.com account.</p></div>
+      <a class="btn btn-primary btn-lg" href="#/signin">Sign in to the portal</a>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot-inner">
+      <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
+      <p>People, ideas and impact.</p>
+      <p class="muted">© 2026 Sonainfo. For authorised members only.</p>
     </div>
-    <div class="hero-seal" aria-hidden="true">
-      <svg class="seal seal-big" viewBox="0 0 120 120">
-        <path id="arcH" fill="none" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
-        <circle class="seal-ring" cx="60" cy="60" r="57"/>
-        <circle class="seal-line" cx="60" cy="60" r="52.5"/>
-        <g class="seal-spin">
-          <text class="seal-text"><textPath href="#arcH" textLength="268" lengthAdjust="spacing">SONAINFO · PEOPLE · IDEAS · IMPACT ·</textPath></text>
-        </g>
-        <circle class="seal-line" cx="60" cy="60" r="37.5"/>
-        <text class="seal-s" x="60" y="73.5" text-anchor="middle">S</text>
-      </svg>
-    </div>
-  </div>
-</section>
+  </footer>
+</div>
 
-<!-- ======================= NUMBERS ======================= -->
-<section class="wrap numbers" aria-label="Sonainfo at a glance">
-  <div><b>1,800</b><span>people across the company</span></div>
-  <div><b>8</b><span>departments, each with a named head</span></div>
-  <div><b>6</b><span>stages every complaint moves through</span></div>
-  <div><b>7</b><span>offices that review and decide</span></div>
-</section>
-
-<!-- ======================= PORTAL ======================= -->
-<section class="section wrap" id="portal">
-  <header class="section-head">
-    <h2>What you can do in the portal</h2>
-    <p>Each office sees the tools it needs. Everyone can raise a complaint, apply for leave and ask the IT Cell for help.</p>
-  </header>
-  <ul class="services">
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-flag"/></svg></span><div><h3>Raise and track complaints</h3><p>Register a complaint, send it to the right department and follow it with your token number.</p></div></li>
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-megaphone"/></svg></span><div><h3>Follow decisions</h3><p>Decisions, policy notices and exam updates are published as announcements for everyone.</p></div></li>
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-calendar"/></svg></span><div><h3>Apply for leave</h3><p>See how much leave you have left, apply in a minute and check company holidays.</p></div></li>
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-pen"/></svg></span><div><h3>Exams and results</h3><p>Check the exam schedule, rules, invigilation duty and published pass rates.</p></div></li>
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-vote"/></svg></span><div><h3>Elections</h3><p>Follow the count as the Election Committee records it, and see declared results.</p></div></li>
-    <li><span class="svc-ic"><svg class="ic"><use href="#i-lifebuoy"/></svg></span><div><h3>Help from the IT Cell</h3><p>Raise a help-desk ticket for login problems, access requests or website issues.</p></div></li>
-  </ul>
-</section>
-
-<!-- ======================= DEPARTMENTS ======================= -->
-<section class="band" id="departments">
-  <div class="wrap">
-    <header class="section-head">
-      <h2>8 departments, 1,800 people</h2>
-      <p>Every department, its head, and how many people work there.</p>
-    </header>
-    <ol class="dept-list">
-      <li><span class="dept-name">IT</span><span class="dept-head">Head: Shivani</span><span class="dept-bar" aria-hidden="true"><span style="width:100%"></span></span><span class="dept-count">670 <small>people</small></span></li>
-      <li><span class="dept-name">Script</span><span class="dept-head">Head: Shivani</span><span class="dept-bar" aria-hidden="true"><span style="width:62.7%"></span></span><span class="dept-count">420 <small>people</small></span></li>
-      <li><span class="dept-name">Client Department</span><span class="dept-head">Head: Client Dept Head</span><span class="dept-bar" aria-hidden="true"><span style="width:56.7%"></span></span><span class="dept-count">380 <small>people</small></span></li>
-      <li><span class="dept-name">Financial Team</span><span class="dept-head">Head: Neha Gupta</span><span class="dept-bar" aria-hidden="true"><span style="width:17.9%"></span></span><span class="dept-count">120 <small>people</small></span></li>
-      <li><span class="dept-name">HOD</span><span class="dept-head">Head: Akaya</span><span class="dept-bar" aria-hidden="true"><span style="width:11.9%"></span></span><span class="dept-count">80 <small>people</small></span></li>
-      <li><span class="dept-name">SEC Committee</span><span class="dept-head">Head: Satrunjay</span><span class="dept-bar" aria-hidden="true"><span style="width:9%"></span></span><span class="dept-count">60 <small>people</small></span></li>
-      <li><span class="dept-name">Disciplinary Committee</span><span class="dept-head">Head: Ashish</span><span class="dept-bar" aria-hidden="true"><span style="width:6.7%"></span></span><span class="dept-count">45 <small>people</small></span></li>
-      <li><span class="dept-name">CEO Office</span><span class="dept-head">Head: CEO</span><span class="dept-bar" aria-hidden="true"><span style="width:3.7%"></span></span><span class="dept-count">25 <small>people</small></span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ======================= PROCESS ======================= -->
-<section class="band band-ink" id="process">
-  <div class="wrap">
-    <header class="section-head">
-      <h2>How a case moves</h2>
-      <p>Every complaint follows the same six stages, and every step is recorded in the case timeline.</p>
-    </header>
-    <ol class="process">
-      <li><h3>Registered</h3><p>Any member registers the complaint and gets a token number to follow it up.</p></li>
-      <li><h3>Under enquiry</h3><p>The Disciplinary Committee gathers statements and evidence.</p></li>
-      <li><h3>Under review</h3><p>The HOD or SEC Committee reviews the findings.</p></li>
-      <li><h3>Action taken</h3><p>A warning, fine, suspension or termination is recorded.</p></li>
-      <li><h3>Decision announced</h3><p>The decision is published to everyone as an announcement.</p></li>
-      <li><h3>Closed</h3><p>The case is closed. It can be reopened if something changes.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ======================= OFFICES ======================= -->
-<section class="section wrap" id="offices">
-  <header class="section-head">
-    <h2>Leadership and offices</h2>
-    <p>Who looks after what at Sonainfo.</p>
-  </header>
-  <div class="offices">
-    <figure class="portrait">
-      <svg class="seal portrait-seal" viewBox="0 0 120 120" role="img" aria-label="Sonainfo seal"><use href="#seal"/></svg>
-      <figcaption><b>Satrunjay</b><span>Chairman</span></figcaption>
-    </figure>
-    <dl class="office-list">
-      <div><dt>SEC Committee</dt><dd>Handles serious complaints and security matters, imposes penalties, announces decisions and closes cases.</dd></div>
-      <div><dt>Disciplinary Committee</dt><dd>Registers complaints, runs enquiries and proposes decisions to the HOD, SEC, Chairman or Exam Cell.</dd></div>
-      <div><dt>HOD Office</dt><dd>Reviews forwarded cases, takes and announces decisions, and approves leave.</dd></div>
-      <div><dt>Exam Cell</dt><dd>Schedules exams, publishes results and assigns invigilation duty.</dd></div>
-      <div><dt>Election Committee</dt><dd>Records the vote count and declares election results.</dd></div>
-      <div><dt>Financial Team</dt><dd>Manages the account, department budgets and transactions.</dd></div>
-      <div><dt>IT Cell</dt><dd>Manages access, the help desk, backups and new sections of this portal.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ======================= CTA ======================= -->
-<section class="wrap">
-  <div class="cta">
-    <svg class="seal seal-cta" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg>
-    <div><h2>Already a member?</h2><p>Sign in with your official @sonainfo.com account.</p></div>
-    <a class="btn btn-gold btn-lg" href="#signin">Sign in to the portal</a>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <a class="brand" href="#top"><span class="mark">S</span><span>Sonainfo</span></a>
-    <p>People, ideas and impact.</p>
-    <p class="foot-right">© 2026 Sonainfo. For authorised members only.</p>
-  </div>
-</footer>
-
-<!-- ======================= SIGN IN (opens with #signin, no JavaScript) ======================= -->
-<div class="signin" id="signin" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
-  <a class="signin-scrim" href="#top" aria-label="Close sign in"></a>
-  <div class="signin-card">
-    <aside class="signin-art" aria-hidden="true">
-      <svg class="seal" viewBox="0 0 120 120"><use href="#seal"/></svg>
-      <div><b>Sonainfo</b><span>People, ideas and impact</span><small>Chairman’s Office</small></div>
+<!-- ======================= SIGN IN ======================= -->
+<div id="login" class="hide">
+  <div class="login-wrap">
+    <aside class="login-art">
+      <img src="assets/images/chairman.jpg" alt="Satrunjay, Chairman of Sonainfo" onerror="this.parentNode.classList.add('no-photo');this.remove()">
+      <span class="login-art-seal" data-seal="seal-login"></span>
+      <div class="login-art-caption"><b>Sonainfo</b><span>People, ideas and impact</span><small>Chairman’s Office</small></div>
     </aside>
-    <div class="signin-form">
-      <a class="back-link" href="#top"><svg class="ic"><use href="#i-back"/></svg>Back to home</a>
+    <div class="login-card">
+      <a class="back-link" href="#/home"><i data-ic="back"></i>Back to home</a>
       <span class="mark mark-lg">S</span>
-      <h2 id="signinTitle">Sign in</h2>
-      <p class="muted">Use your official @sonainfo.com account.</p>
-      <form action="#signin" method="get" novalidate>
-        <div class="field"><label for="em">Official email</label><input id="em" name="email" type="email" placeholder="name@sonainfo.com" autocomplete="username"></div>
-        <div class="field"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password"></div>
+      <h1>Sign in</h1>
+      <p class="login-sub">Use your official @sonainfo.com account.</p>
+      <form onsubmit="login();return false" novalidate>
+        <div class="field"><label for="em">Official email</label><input id="em" type="email" placeholder="name@sonainfo.com" autocomplete="username"></div>
+        <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+        <p class="form-error" id="le" role="alert"></p>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
       </form>
-      <details class="demo" open>
+      <p class="hint" id="sy"></p>
+      <details class="demo">
         <summary>Demo accounts</summary>
-        <p class="hint">Password for every demo account: <b>admin</b></p>
-        <ul class="demo-list">
-          <li><span>Chairman</span><code>chairman@sonainfo.com</code></li>
-          <li><span>SEC Committee</span><code>sec@sonainfo.com</code></li>
-          <li><span>HOD</span><code>hod@sonainfo.com</code></li>
-          <li><span>Disciplinary Committee</span><code>dc@sonainfo.com</code></li>
-          <li><span>Financial Team</span><code>financial@sonainfo.com</code></li>
-          <li><span>Exam Cell</span><code>examcell@sonainfo.com</code></li>
-          <li><span>Election Committee</span><code>election@sonainfo.com</code></li>
-          <li><span>IT Cell</span><code>it@sonainfo.com</code></li>
-        </ul>
+        <p class="hint">Tap a role to fill in its email and password.</p>
+        <div class="chips" id="chips"></div>
       </details>
-      <p class="signin-foot"><svg class="ic"><use href="#i-lock"/></svg>Access is monitored and logged. Unauthorised access is prohibited.</p>
+      <p class="login-foot"><i data-ic="lock"></i>Access is monitored and logged. Unauthorised access is prohibited.</p>
     </div>
   </div>
 </div>
 
-<script>
-// DEMO LOGIN ONLY. This runs in the browser, so it is NOT real security.
-// Replace it with a server-side check before using real data.
-(function () {
-  // Put your dashboard page here, e.g. "dashboard.html". Leave "" if there is none yet.
-  var DASHBOARD_URL = "";
+<!-- ======================= PORTAL ======================= -->
+<div id="app" class="hide">
+  <aside id="sb" class="sidebar" aria-label="Portal navigation">
+    <a class="sb-brand" href="#/home"><span class="mark">S</span><span>Sonainfo</span></a>
+    <nav id="nav"></nav>
+    <div class="sb-user">
+      <span class="avatar" id="meA" aria-hidden="true"></span>
+      <div class="sb-user-text"><b id="meN"></b><small id="meR"></small></div>
+      <a class="icon-btn" href="#/profile" aria-label="My profile" title="My profile"><i data-ic="user"></i></a>
+      <button class="icon-btn" type="button" onclick="logout()" aria-label="Sign out" title="Sign out"><i data-ic="logout"></i></button>
+    </div>
+  </aside>
+  <div class="sb-scrim" onclick="closeNav()"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" onclick="openNav()" aria-label="Open menu"><i data-ic="menu"></i></button>
+      <label class="search-field top-search"><i data-ic="search"></i><input placeholder="Search employees" aria-label="Search employees" onkeydown="topSearch(event)"></label>
+      <span class="spacer"></span>
+      <span class="sync" id="pill"></span>
+      <button class="icon-btn" type="button" onclick="notif()" aria-label="Notifications" title="Notifications"><i data-ic="bell"></i><span class="badge" id="bc" hidden></span></button>
+      <button class="btn btn-ghost btn-sm export-btn" type="button" onclick="exportM()"><i data-ic="download"></i>Export</button>
+      <button class="icon-btn" type="button" onclick="theme()" aria-label="Switch between light and dark theme" title="Light or dark theme"><i data-ic="moon"></i></button>
+    </header>
+    <main id="c" tabindex="-1"></main>
+  </div>
+</div>
 
-  var DEMO_PASSWORD = "admin";
-  var ACCOUNTS = {
-    "chairman@sonainfo.com": "Chairman",
-    "sec@sonainfo.com": "SEC Committee",
-    "hod@sonainfo.com": "HOD",
-    "dc@sonainfo.com": "Disciplinary Committee",
-    "financial@sonainfo.com": "Financial Team",
-    "examcell@sonainfo.com": "Exam Cell",
-    "election@sonainfo.com": "Election Committee",
-    "it@sonainfo.com": "IT Cell"
-  };
+<!-- modal + toasts -->
+<div id="mo" onclick="if(event.target===this)cm()">
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mt" tabindex="-1">
+    <header class="md-head"><h2 id="mt"></h2><button class="icon-btn" type="button" onclick="cm()" aria-label="Close"><i data-ic="x"></i></button></header>
+    <div id="mb"></div>
+    <div id="mf"></div>
+  </div>
+</div>
+<div id="ts" aria-live="polite" role="status"></div>
 
-  var form = document.querySelector("#signin form");
-  if (!form) return;
-
-  var email = form.querySelector("#em");
-  var password = form.querySelector("#pw");
-
-  var message = document.createElement("p");
-  message.setAttribute("role", "status");
-  form.appendChild(message);
-
-  function show(text, ok) {
-    message.textContent = text;
-    message.style.color = ok ? "#1B6E3C" : "#B3261E";
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    var id = email.value.trim().toLowerCase();
-    if (!id || !password.value) {
-      show("Enter your email and password.", false);
-      return;
-    }
-    if (!Object.prototype.hasOwnProperty.call(ACCOUNTS, id) || password.value !== DEMO_PASSWORD) {
-      show("Wrong email or password.", false);
-      return;
-    }
-
-    password.value = "";
-    show("Signed in as " + ACCOUNTS[id] + " (demo).", true);
-    if (DASHBOARD_URL) window.location.assign(DASHBOARD_URL);
-  });
-})();
-</script>
+<!-- Scripts share one scope, keep this order -->
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/views-work.js"></script>
+<script src="js/views-org.js"></script>
+<script src="js/views-admin.js"></script>
+<script src="js/token-buyer.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
