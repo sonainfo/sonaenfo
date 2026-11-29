@@ -67,6 +67,16 @@ body[data-screen="login"]{overflow:hidden}
 #thanks .ty-utr{margin:20px 0;padding:12px;border:1px dashed #B8861F;border-radius:14px;background:#F3F5F9;font-size:13px}
 #thanks .ty-utr b{display:block;margin-top:2px;color:#111A33;font-size:20px;letter-spacing:.08em;overflow-wrap:anywhere}
 #thanks .btn{margin-top:20px}
+
+/* analog watch on the front page */
+.hero-watch{justify-self:center;width:min(400px,100%);aspect-ratio:1;border-radius:50%;box-shadow:0 36px 70px -18px rgba(0,0,0,.75),0 0 80px -10px rgba(224,180,85,.35)}
+.hero-watch svg{display:block;width:100%;height:100%}
+.hero-watch text{text-anchor:middle;font-family:var(--font-display)}
+.hero-watch .w-brand{fill:#F7D488;font-size:20px;font-weight:700;letter-spacing:4px}
+.hero-watch .w-sub{fill:#A3ADC8;font-size:8px;font-family:var(--font-ui);letter-spacing:2px}
+.hero-watch .w-date{fill:#111A33;font-size:15px;font-weight:700;letter-spacing:1px}
+.w-hand{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+@media (max-width:900px){.hero-watch{order:-1;width:min(290px,86vw)}}
 </style>
 </head>
 <body data-screen="site">
@@ -120,7 +130,30 @@ body[data-screen="login"]{overflow:hidden}
         </div>
         <p class="hero-note"><i data-ic="lock"></i>Only authorised members can sign in. Access is monitored and logged.</p>
       </div>
-      <div class="hero-seal" aria-hidden="true"><span><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span></div>
+      <div class="hero-watch" role="img" aria-label="Analog clock showing the current time">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="wGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".28" stop-color="#C9962E"/><stop offset=".5" stop-color="#F7D488"/><stop offset=".76" stop-color="#8F6714"/><stop offset="1" stop-color="#EBC66E"/></linearGradient>
+            <radialGradient id="wDial" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#2E3F73"/><stop offset=".6" stop-color="#141E3D"/><stop offset="1" stop-color="#080D1E"/></radialGradient>
+            <linearGradient id="wGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="url(#wGold)"/>
+          <circle cx="200" cy="200" r="183" fill="none" stroke="#5E430C" stroke-width="7" stroke-dasharray="2 5" opacity=".55"/>
+          <circle cx="200" cy="200" r="174" fill="url(#wGold)" transform="rotate(180 200 200)"/>
+          <circle cx="200" cy="200" r="164" fill="url(#wDial)"/>
+          <g stroke="#C5CCE0" stroke-width="1.2" opacity=".6"><line x1="215.7" y1="50.8" x2="216.4" y2="43.9"/><line x1="231.2" y1="53.3" x2="232.6" y2="46.4"/><line x1="246.4" y1="57.3" x2="248.5" y2="50.7"/><line x1="261.0" y1="63.0" x2="263.9" y2="56.6"/><line x1="288.2" y1="78.6" x2="292.3" y2="73.0"/><line x1="300.4" y1="88.5" x2="305.1" y2="83.3"/><line x1="311.5" y1="99.6" x2="316.7" y2="94.9"/><line x1="321.4" y1="111.8" x2="327.0" y2="107.7"/><line x1="337.0" y1="139.0" x2="343.4" y2="136.1"/><line x1="342.7" y1="153.6" x2="349.3" y2="151.5"/><line x1="346.7" y1="168.8" x2="353.6" y2="167.4"/><line x1="349.2" y1="184.3" x2="356.1" y2="183.6"/><line x1="349.2" y1="215.7" x2="356.1" y2="216.4"/><line x1="346.7" y1="231.2" x2="353.6" y2="232.6"/><line x1="342.7" y1="246.4" x2="349.3" y2="248.5"/><line x1="337.0" y1="261.0" x2="343.4" y2="263.9"/><line x1="321.4" y1="288.2" x2="327.0" y2="292.3"/><line x1="311.5" y1="300.4" x2="316.7" y2="305.1"/><line x1="300.4" y1="311.5" x2="305.1" y2="316.7"/><line x1="288.2" y1="321.4" x2="292.3" y2="327.0"/><line x1="261.0" y1="337.0" x2="263.9" y2="343.4"/><line x1="246.4" y1="342.7" x2="248.5" y2="349.3"/><line x1="231.2" y1="346.7" x2="232.6" y2="353.6"/><line x1="215.7" y1="349.2" x2="216.4" y2="356.1"/><line x1="184.3" y1="349.2" x2="183.6" y2="356.1"/><line x1="168.8" y1="346.7" x2="167.4" y2="353.6"/><line x1="153.6" y1="342.7" x2="151.5" y2="349.3"/><line x1="139.0" y1="337.0" x2="136.1" y2="343.4"/><line x1="111.8" y1="321.4" x2="107.7" y2="327.0"/><line x1="99.6" y1="311.5" x2="94.9" y2="316.7"/><line x1="88.5" y1="300.4" x2="83.3" y2="305.1"/><line x1="78.6" y1="288.2" x2="73.0" y2="292.3"/><line x1="63.0" y1="261.0" x2="56.6" y2="263.9"/><line x1="57.3" y1="246.4" x2="50.7" y2="248.5"/><line x1="53.3" y1="231.2" x2="46.4" y2="232.6"/><line x1="50.8" y1="215.7" x2="43.9" y2="216.4"/><line x1="50.8" y1="184.3" x2="43.9" y2="183.6"/><line x1="53.3" y1="168.8" x2="46.4" y2="167.4"/><line x1="57.3" y1="153.6" x2="50.7" y2="151.5"/><line x1="63.0" y1="139.0" x2="56.6" y2="136.1"/><line x1="78.6" y1="111.8" x2="73.0" y2="107.7"/><line x1="88.5" y1="99.6" x2="83.3" y2="94.9"/><line x1="99.6" y1="88.5" x2="94.9" y2="83.3"/><line x1="111.8" y1="78.6" x2="107.7" y2="73.0"/><line x1="139.0" y1="63.0" x2="136.1" y2="56.6"/><line x1="153.6" y1="57.3" x2="151.5" y2="50.7"/><line x1="168.8" y1="53.3" x2="167.4" y2="46.4"/><line x1="184.3" y1="50.8" x2="183.6" y2="43.9"/></g>
+          <g fill="url(#wGold)"><path d="M191 44h7v30h-7zM202 44h7v30h-7z"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(30 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(60 200 200)"/><rect x="197" y="43" width="6" height="28" rx="1.5" transform="rotate(90 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(120 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(150 200 200)"/><rect x="197" y="43" width="6" height="28" rx="1.5" transform="rotate(180 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(210 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(240 200 200)"/><rect x="197" y="43" width="6" height="28" rx="1.5" transform="rotate(270 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(300 200 200)"/><rect x="197" y="43" width="6" height="20" rx="1.5" transform="rotate(330 200 200)"/></g>
+          <text x="200" y="122" class="w-brand">SONAINFO</text>
+          <text x="200" y="140" class="w-sub">PEOPLE · IDEAS · IMPACT</text>
+          <rect x="170" y="266" width="60" height="28" rx="5" fill="#F7F1E1" stroke="url(#wGold)" stroke-width="3"/>
+          <text id="wDay" x="200" y="285.5" class="w-date"></text>
+          <g id="wHour" class="w-hand"><path d="M200 105 207 125 205 218h-10l-2-93z" fill="url(#wGold)"/></g>
+          <g id="wMin" class="w-hand"><path d="M200 56 205 80 203.500 224h-7L195 80z" fill="url(#wGold)"/></g>
+          <g id="wSec" class="w-hand"><path d="M200 48v190" stroke="#FF6B57" stroke-width="2"/><circle cx="200" cy="234" r="7" fill="#FF6B57"/></g>
+          <circle cx="200" cy="200" r="10" fill="url(#wGold)"/><circle cx="200" cy="200" r="3" fill="#141E3D"/>
+          <path d="M45 160C60 85 125 40 200 40s140 45 155 120C300 125 100 125 45 160z" fill="url(#wGlass)"/>
+        </svg>
+      </div>
     </section>
 
     <section class="band" id="services">
@@ -391,6 +424,19 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+function sweep() {
+  var n = new Date();
+  var s = n.getSeconds() + n.getMilliseconds() / 1000;
+  var m = n.getMinutes() + s / 60;
+  var hr = (n.getHours() % 12) + m / 60;
+  $("wSec").setAttribute("transform", "rotate(" + s * 6 + " 200 200)");
+  $("wMin").setAttribute("transform", "rotate(" + m * 6 + " 200 200)");
+  $("wHour").setAttribute("transform", "rotate(" + hr * 30 + " 200 200)");
+  $("wDay").textContent = n.toLocaleDateString("en-GB", { weekday: "short" }).toUpperCase() + " " + n.getDate();
+  requestAnimationFrame(sweep);
+}
+sweep();
 
 window.addEventListener("hashchange", show);
 window.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.dataset.screen === "login") location.hash = "#/home"; });
