@@ -51,6 +51,22 @@ body[data-screen="login"]{overflow:hidden}
 #login .form-error:empty{display:none}
 #login .demo{margin-top:12px}
 #login .login-foot{margin:12px 0 0;font-size:12.5px;text-align:center}
+
+/* live clock at the very top of the home page */
+.clockbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;background:linear-gradient(90deg,#0C1226,#1A2547,#0C1226);border-bottom:2px solid #E0B455}
+.clockbar time{font:700 24px/1.2 var(--font-display);color:#F7D488;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.clockbar span{color:#C5CCE0;font-size:14px}
+
+/* thank you screen */
+#thanks{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(700px 460px at 50% 0%,rgba(224,180,85,.22),transparent 65%),linear-gradient(160deg,#1A2547,#0C1226)}
+#thanks.hide{display:none!important}
+#thanks .ty-card{width:100%;max-width:440px;padding:36px 28px 28px;background:#fff;border-top:4px solid #E0B455;border-radius:24px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+#thanks .ty-tick{width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#F7EDD6;color:#8A6212;font-size:36px;font-weight:700}
+#thanks h1{font-size:28px}
+#thanks p{margin:10px auto 0;color:#586179}
+#thanks .ty-utr{margin:20px 0;padding:12px;border:1px dashed #B8861F;border-radius:14px;background:#F3F5F9;font-size:13px}
+#thanks .ty-utr b{display:block;margin-top:2px;color:#111A33;font-size:20px;letter-spacing:.08em;overflow-wrap:anywhere}
+#thanks .btn{margin-top:20px}
 </style>
 </head>
 <body data-screen="site">
@@ -79,6 +95,7 @@ body[data-screen="login"]{overflow:hidden}
 
 <!-- ======================= PUBLIC SITE ======================= -->
 <div id="site">
+  <div class="clockbar"><time id="clockTime">--:--:--</time><span id="clockDate"></span></div>
   <header class="site-nav">
     <div class="wrap site-nav-inner">
       <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
@@ -251,6 +268,17 @@ body[data-screen="login"]{overflow:hidden}
     </div>
   </section>
 
+  <section class="hide" id="thanks" aria-labelledby="tyTitle">
+    <div class="ty-card">
+      <div class="ty-tick" aria-hidden="true">✓</div>
+      <h1 id="tyTitle" tabindex="-1">Thank you, Rahul</h1>
+      <p>Thank you for submitting your UTR number.</p>
+      <p class="ty-utr">Your UTR number<b id="tyUtr"></b></p>
+      <p><strong>Payment verification is pending.</strong> Please keep this number and share it with the office for checking.</p>
+      <button class="btn btn-primary btn-lg btn-block" type="button" onclick="showThanks=false;show()">Continue to portal</button>
+    </div>
+  </section>
+
   <div class="dash" id="dash">
     <span class="mark mark-lg">S</span>
     <h1>Welcome</h1>
@@ -277,6 +305,7 @@ var ACCOUNTS = {
 };
 var user = "";
 var paidUtr = "";
+var showThanks = false;
 try { user = sessionStorage.getItem("sona_user") || ""; } catch (e) {}
 
 function $(id) { return document.getElementById(id); }
@@ -295,7 +324,10 @@ function show() {
     try { utr = sessionStorage.getItem("sona_utr") || paidUtr; } catch (e) { utr = paidUtr; }
     var due = user === "chairman@sonainfo.com" && !utr;
     $("pay").classList.toggle("hide", !due);
-    $("dash").classList.toggle("hide", due);
+    var ty = !due && showThanks;
+    $("thanks").classList.toggle("hide", !ty);
+    $("tyUtr").textContent = utr;
+    $("dash").classList.toggle("hide", due || ty);
     var note = user === "chairman@sonainfo.com" && !!utr;
     $("utrNote").classList.toggle("hide", !note);
     $("utrNote").textContent = note ? "UTR " + utr + " entered. Payment is not verified yet." : "";
@@ -324,12 +356,15 @@ function submitUtr() {
   try { sessionStorage.setItem("sona_utr", v); } catch (e) {}
   $("pe").textContent = "";
   $("utr").value = "";
+  showThanks = true;
   show();
+  $("tyTitle").focus({ preventScroll: true });
 }
 
 function logout() {
   user = "";
   paidUtr = "";
+  showThanks = false;
   try { sessionStorage.removeItem("sona_utr"); } catch (e) {}
   try { sessionStorage.removeItem("sona_user"); } catch (e) {}
   location.hash = "#/home";
@@ -348,6 +383,14 @@ Object.keys(ACCOUNTS).forEach(function (id) {
   b.onclick = function () { $("em").value = id; $("pw").value = PASSWORD; };
   $("chips").appendChild(b);
 });
+
+function tick() {
+  var now = new Date();
+  $("clockTime").textContent = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
+  $("clockDate").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+tick();
+setInterval(tick, 1000);
 
 window.addEventListener("hashchange", show);
 window.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.dataset.screen === "login") location.hash = "#/home"; });
