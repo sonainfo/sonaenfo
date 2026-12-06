@@ -467,7 +467,7 @@ const AC = [
   ['announce', 'Announce'], ['penedit', 'Manage penalties'], ['finedit', 'Edit finance'], ['examedit', 'Manage exam cell'],
   ['comment', 'Comment on cases'], ['close', 'Close / reopen cases'], ['propose', 'Propose decision'], ['decide', 'Announce case decision'],
   ['electionedit', 'Update election'], ['accedit', 'Edit access'], ['pgedit', 'Add website sections'], ['tktedit', 'Resolve help-desk tickets'],
-  ['lvedit', 'Approve leave']
+  ['lvedit', 'Manage holidays']
 ];
 // [department, head, employees, budget, spent before the portal]
 const D = [
@@ -612,7 +612,7 @@ const spentAll = () => DN.reduce((s, d) => s + spent(d), 0);
 const balance = () => S.total - spentAll() + income();
 
 /* ---------- storage: this browser, or shared data when opened inside Claude ---------- */
-const FLAGS = ['v3', 'v4', 'v5', 'v6', 'v8', 'v9', 'portalAdditionsV1', 'parliamentHead'];
+const FLAGS = ['v3', 'v4', 'v5', 'v6', 'v8', 'v9', 'v10', 'portalAdditionsV1', 'parliamentHead'];
 const DOCS = {
   users: () => ({ items: S.users }), cases: () => ({ items: S.cases }), pen: () => ({ items: S.pen }), ann: () => ({ items: S.ann }),
   ex: () => S.ex, chat: () => ({ items: S.chat }), log: () => ({ items: S.log }), fin: () => ({ total: S.total, bud: S.bud, tx: S.tx }),
@@ -627,8 +627,40 @@ const APPLY = {
   meta: d => FLAGS.forEach(k => { if (d[k] != null) S[k] = d[k]; })
 };
 
+/* ---------- cloud sync (any device, any browser) ----------
+   Setup (5 minutes, free):
+   1. console.firebase.google.com -> Create project -> Build -> Realtime Database -> Create database
+   2. Rules tab -> paste:  { "rules": { ".read": true, ".write": true } }  -> Publish
+   3. Copy the database URL and paste it below, adding /sonainfo.json at the end.
+      Example: 'https://my-project-default-rtdb.firebaseio.com/sonainfo.json'
+   Leave it '' to keep saving only in this browser.
+   WARNING: test-mode rules are open to anyone with the URL, and the data contains passwords.
+   Use this for a demo only. */
+const CLOUD_URL = '';
+let cloudT = null, lastRev = 0, needPush = false;
+function cloudPush() {
+  if (!CLOUD_URL || !READY) return;
+  clearTimeout(cloudT);
+  cloudT = setTimeout(() => {
+    S._rev = Date.now(); lastRev = S._rev;
+    fetch(CLOUD_URL, { method: 'PUT', body: JSON.stringify(S) }).catch(() => toast('Cloud sync failed. Check your connection.', 'bad'));
+  }, 600);
+}
+async function cloudPull(first) {
+  try {
+    const o = await (await fetch(CLOUD_URL, { cache: 'no-store' })).json();
+    if (o && Array.isArray(o.users)) {
+      if ((o._rev || 0) > lastRev) {
+        lastRev = o._rev; S = o; ensure();
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+        if (!first) refresh();
+      }
+    } else if (first) needPush = true; // cloud is empty: upload this device's data
+  } catch (e) { }
+}
+
 function save() {
-  if (!DB) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } return; }
+  if (!DB) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } cloudPush(); return; }
   if (!READY) return;
   for (const k in DOCS) {
     const b = DOCS[k](), j = JSON.stringify(b);
@@ -667,6 +699,13 @@ function ensure() {
     S.v9 = 1;
   }
   S.reg = S.reg || REG();
+  if (!S.v10) { // leave now goes to the Executive Assistant first
+    if (!S.users.some(u => u.office === 'Executive Assistant'))
+      S.users.push({ id: nid(S.users), name: 'Executive Assistant', email: 'ea@sonainfo.com', pw: 'admin', role: 'Executive Assistant', office: 'Executive Assistant',
+        perm: mk('dashboard cases penalties employees departments announcements exam election chat leave tickets complaint') });
+    S.lv.forEach(x => { x.h = x.h || []; if (!x.holder && x.st === 'Pending') x.holder = 'Executive Assistant'; });
+    S.v10 = 1;
+  }
   addCase1004();
   addNavyaCase();
 }
@@ -1033,8 +1072,9 @@ function topSearch(e) {
 }
 function pill() {
   const e = $('#pill'); if (!e) return;
-  e.innerHTML = `<i class="dot"></i>${DB ? 'Live sync' : 'Saved on this device'}`;
-  e.title = DB ? 'Every device sees the same data.' : 'Data is saved in this browser only.';
+  const live = DB || CLOUD_URL;
+  e.innerHTML = `<i class="dot"></i>${live ? 'Live sync' : 'Saved on this device'}`;
+  e.title = live ? 'Every device sees the same data.' : 'Data is saved in this browser only.';
 }
 function theme() {
   const r = document.documentElement;
@@ -1049,14 +1089,14 @@ function nItems() {
   const wk = w.getFullYear() + '-' + String(w.getMonth() + 1).padStart(2, '0') + '-' + String(w.getDate()).padStart(2, '0');
   mine().filter(c => c.st !== 'Closed').forEach(c => n.push(['scale', c.id + ' is with your office', c.title, 'cases']));
   if (can('tktedit')) { const o = S.tk.filter(x => x.st === 'Open').length; o && n.push(['lifebuoy', plural(o, 'open help-desk ticket'), 'Waiting for the IT Cell', 'tickets']); }
-  if (can('lvedit')) { const o = S.lv.filter(x => x.st === 'Pending').length; o && n.push(['calendar', plural(o, 'leave request') + ' to review', 'Waiting for your approval', 'leave']); }
+  { const o = S.lv.filter(lvMine).length; o && n.push(['calendar', plural(o, 'leave request') + ' waiting for you', 'Open Leave & holidays', 'leave']); }
   S.ex.sched.filter(x => x.date >= t && x.date <= wk).forEach(x => n.push(['pen', 'Exam this week: ' + x.sub, dd(x.date) + ', ' + x.hall, 'exam']));
   S.ann.slice(0, 2).forEach(a => n.push(['megaphone', a.title, a.by + ', ' + dd(a.date), 'announcements']));
   return n;
 }
 function bell() {
   const e = $('#bc'); if (!e || !ME) return;
-  const c = mine().filter(x => x.st !== 'Closed').length + (can('tktedit') ? S.tk.filter(x => x.st === 'Open').length : 0) + (can('lvedit') ? S.lv.filter(x => x.st === 'Pending').length : 0);
+  const c = mine().filter(x => x.st !== 'Closed').length + (can('tktedit') ? S.tk.filter(x => x.st === 'Open').length : 0) + S.lv.filter(lvMine).length;
   e.textContent = c || '';
   e.hidden = !c;
 }
@@ -1103,7 +1143,7 @@ const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good 
 V.dashboard = () => {
   const open = S.cases.filter(c => c.st !== 'Decision announced' && c.st !== 'Closed').length;
   const my = mine().filter(c => c.st !== 'Closed').length;
-  const lp = S.lv.filter(x => x.st === 'Pending' && (can('lvedit') || x.uid === ME.id)).length;
+  const lp = S.lv.filter(x => lvMine(x) || (x.st === 'Pending' && x.uid === ME.id)).length;
   const t = today(), up = S.ex.sched.filter(x => x.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
   const el = [...S.el.cands].sort((a, b) => b.votes - a.votes).slice(0, 3), tv = S.el.cands.reduce((s, x) => s + x.votes, 0);
   const ql = VW.filter(m => can(m[0]) && m[0] !== 'dashboard').slice(0, 8);
@@ -1523,21 +1563,39 @@ function elDeclare() {
 }
 
 /* ---------- leave & holidays ---------- */
+/* Flow: Employee -> Executive Assistant -> (Chairman | SEC Committee) -> Approved / Rejected
+   Executive Assistant: forward to Chairman, send to SEC, or reject
+   Chairman:            approve, reject, or send to SEC
+   SEC Committee:       approve or reject
+   Every step is saved in the request's history (x.h). */
 const dys = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5) + 1);
 const lvD = x => x.days || dys(x.from, x.to);
 const lvUsed = (uid, t) => S.lv.filter(x => x.uid === uid && x.type === t && x.st === 'Approved').reduce((a, x) => a + lvD(x), 0);
+const LV_OFFICES = ['Executive Assistant', 'Chairman', 'SEC Committee'];
+const lvMine = x => !!ME && x.st === 'Pending' && ME.office === (x.holder || 'Executive Assistant');
+const lvHist = (x, a, n) => { x.h = x.h || []; x.h.push({ t: now(), by: `${ME.name} (${ME.office})`, a, n: n || '' }); };
+// what each office may do with a request that is on its desk: [action, button label, button style]
+const LV_ACTS = {
+  'Executive Assistant': [['fwdChair', 'Forward to Chairman', 'btn-primary'], ['fwdSec', 'Send to SEC', ''], ['Rejected', 'Reject', 'btn-danger-ghost']],
+  'Chairman': [['Approved', 'Approve', 'btn-primary'], ['Rejected', 'Reject', 'btn-danger-ghost'], ['fwdSec', 'Send to SEC', '']],
+  'SEC Committee': [['Approved', 'Approve', 'btn-primary'], ['Rejected', 'Reject', 'btn-danger-ghost']]
+};
+const lvWhere = x => x.st === 'Pending' ? tag('With ' + (x.holder || 'Executive Assistant'), 'warn') : tag(x.st);
+const lvButtons = (x, cls = 'btn-sm ') => lvMine(x) ? (LV_ACTS[ME.office] || []).map(a => `<button class="btn ${cls}${a[2]}" onclick="lvAct(${x.id},'${a[0]}')">${a[1]}</button>`).join('') : '';
+
 V.leave = () => {
-  const ap = can('lvedit'), all = ap || ME.office === 'Chairman', l = S.lv.filter(x => all || x.uid === ME.id), t = today();
-  const h = [...S.hol].sort((a, b) => a.date.localeCompare(b.date));
-  return pageHead('Leave & holidays', 'Apply for leave, track approvals and see company holidays.', `${ap ? `<button class="btn" onclick="holForm()">${ic('plus')}Add holiday</button>` : ''}<button class="btn btn-primary" onclick="lvForm()">${ic('calendar')}Apply for leave</button>`) +
-    ledger([...Object.keys(LQ).map(k => [`${k} leave left`, `${LQ[k] - lvUsed(ME.id, k)}<span class="of"> of ${LQ[k]} days</span>`]), [all ? 'Waiting for approval' : 'My pending requests', l.filter(x => x.st === 'Pending').length, '', 1]]) +
+  const ap = can('lvedit'), all = ap || LV_OFFICES.includes(ME.office), l = S.lv.filter(x => all || x.uid === ME.id), t = today();
+  const h = [...S.hol].sort((a, b) => a.date.localeCompare(b.date)), decider = !!LV_ACTS[ME.office];
+  return pageHead('Leave & holidays', 'Leave goes to the Executive Assistant first, then to the Chairman or the SEC Committee for the final decision.', `${ap ? `<button class="btn" onclick="holForm()">${ic('plus')}Add holiday</button>` : ''}<button class="btn btn-primary" onclick="lvForm()">${ic('calendar')}Apply for leave</button>`) +
+    ledger([...Object.keys(LQ).map(k => [`${k} leave left`, `${LQ[k] - lvUsed(ME.id, k)}<span class="of"> of ${LQ[k]} days</span>`]),
+      [decider ? 'Waiting for you' : (all ? 'Pending requests' : 'My pending requests'), decider ? l.filter(lvMine).length : l.filter(x => x.st === 'Pending').length, '', 1]]) +
     `<div class="grid-2 grid-wide-left">
       ${panel(all ? 'All leave requests' : 'My leave requests', table(['Employee', 'Leave', 'Reason', 'Status', ''], [...l].reverse().map(x => `<tr>
           <td><b>${esc(x.name)}</b><small>${esc(x.office || '')}</small></td>
           <td>${esc(x.type)}${x.half && x.half !== 'Full day' ? ' (' + esc(x.half) + ')' : ''}<small>${dd(x.from)}${x.to !== x.from ? ' to ' + dd(x.to) : ''}, ${lvD(x)} day(s)</small></td>
           <td class="clip">${esc(x.reason)}</td>
-          <td>${tag(x.st)}${x.by ? `<small>by ${esc(x.by)}</small>` : ''}</td>
-          <td><div class="cell-actions"><button class="btn btn-sm btn-ghost" onclick="lvLetter(${x.id})">View</button>${ap && x.st === 'Pending' ? `<button class="btn btn-sm" onclick="lvAct(${x.id},'Approved')">Approve</button><button class="btn btn-sm btn-danger-ghost" onclick="lvAct(${x.id},'Rejected')">Reject</button>` : ''}</div></td>
+          <td>${lvWhere(x)}${x.by && x.st !== 'Pending' ? `<small>by ${esc(x.by)}</small>` : ''}</td>
+          <td><div class="cell-actions"><button class="btn btn-sm btn-ghost" onclick="lvLetter(${x.id})">View</button>${lvButtons(x)}</div></td>
         </tr>`), 'No leave requests yet. Use Apply for leave to send one.'))}
       ${panel('Holidays', `<ul class="rows">${h.map(x => `<li class="row${x.date < t ? ' past' : ''}"><div class="date-chip"><b>${new Date(x.date + 'T00:00').getDate()}</b><span>${new Date(x.date + 'T00:00').toLocaleDateString('en-GB', { month: 'short' })}</span></div><div class="grow"><b>${esc(x.name)}</b><small>${dd(x.date)}${x.date < t ? ', passed' : ''}</small></div>${ap ? `<button class="btn btn-sm btn-ghost danger" onclick="holDel(${x.id})" aria-label="Delete ${esc(x.name)}">${ic('trash')}</button>` : ''}</li>`).join('') || `<li>${empty('No holidays added.')}</li>`}</ul>`)}
     </div>`;
@@ -1558,24 +1616,48 @@ function lvForm() {
     if (v.contact && !/^[0-9+\-\s]{10,14}$/.test(v.contact)) { toast('Enter a valid phone number.', 'bad'); return; }
     const half = v.half !== 'Full day', days = half ? 0.5 : dys(v.from, v.to); if (half) v.to = v.from;
     if (LQ[v.type] && days > LQ[v.type] - lvUsed(ME.id, v.type)) { toast('Not enough ' + v.type + ' leave left.', 'bad'); return; }
-    S.lv.push({ id: nid(S.lv), uid: ME.id, name: ME.name, office: ME.office, ...v, empId: (v.empId || '').toUpperCase(), days, st: 'Pending', by: '', t: now() });
-    log('Leave applied: ' + v.from); save(); cm(); render(view); toast('Leave request sent to the HOD');
+    const x = { id: nid(S.lv), uid: ME.id, name: ME.name, office: ME.office, ...v, empId: (v.empId || '').toUpperCase(), days, st: 'Pending', holder: 'Executive Assistant', by: '', t: now(), h: [] };
+    lvHist(x, 'Leave applied', 'Sent to the Executive Assistant.');
+    S.lv.push(x);
+    log('Leave applied: ' + v.from); save(); cm(); render(view); toast('Leave request sent to the Executive Assistant');
   }, 'Send application');
 }
 function lvLetter(id) {
   const x = S.lv.find(l => l.id === id); if (!x) return;
   modal('Leave application', `<article class="letter">
-      <p><b>To,</b><br>The Head of Department<br>Sonainfo</p>
+      <p><b>To,</b><br>The Executive Assistant<br>Sonainfo</p>
       <p><b>Subject:</b> Application for ${esc(x.type)} leave</p>
       <p>Respected Sir / Madam,</p>
       <p>I request you to kindly grant me <b>${lvD(x)} day(s)</b> of ${esc(x.type)} leave${x.half && x.half !== 'Full day' ? ' (' + esc(x.half) + ')' : ''} from <b>${dd(x.from)}</b>${x.to !== x.from ? ' to <b>' + dd(x.to) + '</b>' : ''}.</p>
       <p><b>Reason:</b> ${esc(x.reason)}${x.handover ? '<br><b>Work handed over to:</b> ' + esc(x.handover) : ''}${x.contact ? '<br><b>Contact during leave:</b> ' + esc(x.contact) : ''}</p>
       <p>Thank you.</p>
       <p>Yours sincerely,<br><b>${esc(x.name)}</b><br>${esc(x.office || '')}${x.empId ? ', ' + esc(x.empId) : ''}<br><small>Applied on ${esc(x.t || '')}</small></p>
-      <p class="letter-status">Status: ${tag(x.st)}${x.by ? ' by ' + esc(x.by) : ''}</p>
-    </article>`, `<button class="btn" onclick="window.print()">${ic('printer')}Print</button><button class="btn btn-primary" onclick="cm()">Close</button>`, { size: 'wide' });
+      <p class="letter-status">Status: ${lvWhere(x)}${x.by && x.st !== 'Pending' ? ' by ' + esc(x.by) : ''}</p>
+      <h3 class="sub-head">Timeline</h3>
+      <ol class="timeline">${(x.h || []).map(s => `<li><b>${esc(s.a)}</b><small>${esc(s.by)}, ${esc(s.t)}</small>${s.n ? `<p>${esc(s.n)}</p>` : ''}</li>`).join('') || '<li><small>No steps recorded.</small></li>'}</ol>
+    </article>`, `${lvButtons(x, '')}<button class="btn" onclick="window.print()">${ic('printer')}Print</button><button class="btn btn-primary" onclick="cm()">Close</button>`, { size: 'wide' });
 }
-function lvAct(id, st) { if (!can('lvedit')) return; const x = S.lv.find(l => l.id === id); x.st = st; x.by = ME.name; log(`Leave ${st.toLowerCase()}: ${x.name}`); save(); render(view); toast('Leave ' + st.toLowerCase()); }
+// kind: 'fwdChair' | 'fwdSec' | 'Approved' | 'Rejected'
+function lvAct(id, kind) {
+  const x = S.lv.find(l => l.id === id);
+  if (!x || !lvMine(x) || !(LV_ACTS[ME.office] || []).some(a => a[0] === kind)) { toast('This request is not with your office.', 'bad'); return; }
+  const lab = { fwdChair: 'Forward to Chairman', fwdSec: 'Send to SEC Committee', Approved: 'Approve leave', Rejected: 'Reject leave' }[kind];
+  form(lab + ': ' + x.name, [{ k: 'n', l: kind === 'Rejected' ? 'Reason for rejecting' : 'Note (optional)', t: 'area' }], v => {
+    if (kind === 'Rejected' && !v.n) { toast('Write the reason for rejecting.', 'bad'); return; }
+    const y = S.lv.find(l => l.id === id);
+    if (!y || !lvMine(y)) { toast('This request has already moved.', 'bad'); cm(); render(view); return; }
+    if (kind === 'fwdChair' || kind === 'fwdSec') {
+      y.holder = kind === 'fwdChair' ? 'Chairman' : 'SEC Committee';
+      lvHist(y, 'Forwarded to ' + y.holder, v.n);
+      log(`Leave forwarded to ${y.holder}: ${y.name}`);
+    } else {
+      y.st = kind; y.by = `${ME.name} (${ME.office})`; y.holder = '';
+      lvHist(y, kind === 'Approved' ? 'Leave approved' : 'Leave rejected', v.n);
+      log(`Leave ${kind.toLowerCase()}: ${y.name}`);
+    }
+    save(); cm(); render(view); toast(kind === 'fwdChair' || kind === 'fwdSec' ? 'Sent to ' + y.holder : 'Leave ' + kind.toLowerCase());
+  }, lab, { danger: kind === 'Rejected' });
+}
 function holForm() { form('Add holiday', [{ k: 'name', l: 'Holiday name' }, { k: 'date', l: 'Date', t: 'date', v: today() }], v => { if (!v.name || !v.date) { toast('Add a name and date.', 'bad'); return; } S.hol.push({ id: nid(S.hol), ...v }); log('Holiday added: ' + v.name); save(); cm(); render(view); toast('Holiday added'); }, 'Add holiday'); }
 function holDel(id) { if (!can('lvedit')) return; ask('Delete this holiday?', () => { S.hol = S.hol.filter(x => x.id !== id); save(); render(view); toast('Holiday deleted'); }, 'Delete'); }
 
@@ -1608,7 +1690,7 @@ V.chat = () => {
       <div class="chat-main"><h2 id="ct">${esc(chName(CH.c))}</h2><div id="chatBox" class="chat-msgs" aria-live="polite"></div>
         <form class="chat-send" onsubmit="chSend();return false"><input id="ci" placeholder="Write a message" maxlength="1000" aria-label="Message" autocomplete="off"><button class="btn btn-primary" type="submit">${ic('send')}Send</button></form>
       </div></section>
-    <p class="hint">${DB ? 'Messages are shared with everyone using this portal.' : 'Messages are saved in this browser. Open the portal in another tab to try it.'}</p>`;
+    <p class="hint">${DB || CLOUD_URL ? 'Messages are shared with everyone using this portal.' : 'Messages are saved in this browser. Open the portal in another tab to try it.'}</p>`;
 };
 window.addEventListener('storage', e => {
   if (e.key !== KEY || !e.newValue || !ME || DB) return;
@@ -1763,7 +1845,7 @@ function delUser(id) {
 }
 function userForm() {
   if (!can('accedit')) return;
-  form('Add user', [{ k: 'name', l: 'Full name' }, { k: 'email', l: 'Email', t: 'email', ph: 'name@sonainfo.com' }, { k: 'pw', l: 'Password', v: 'admin' }, { k: 'role', l: 'Role' }, { k: 'office', l: 'Office they act as', o: [...OFF, 'Financial Team', 'IT Cell', 'Election Committee'] }], v => {
+  form('Add user', [{ k: 'name', l: 'Full name' }, { k: 'email', l: 'Email', t: 'email', ph: 'name@sonainfo.com' }, { k: 'pw', l: 'Password', v: 'admin' }, { k: 'role', l: 'Role' }, { k: 'office', l: 'Office they act as', o: [...OFF, 'Financial Team', 'IT Cell', 'Election Committee', 'Executive Assistant'] }], v => {
     if (!v.name || !v.email || !v.pw || !v.role) { toast('Fill in every field.', 'bad'); return; }
     if (!/@sonainfo\.com$/i.test(v.email)) { toast('The email must end with @sonainfo.com', 'bad'); return; }
     if (S.users.some(u => u.email.toLowerCase() === v.email.toLowerCase())) { toast('That email already has an account.', 'bad'); return; }
@@ -2051,8 +2133,9 @@ function bkPick() {
 /* ===== app.js ===== */
 /* =========================================================
    Sonainfo Portal: start-up
-   On GitHub Pages data lives in this browser (localStorage).
-   If the page is opened inside Claude with shared data, it syncs.
+   Data lives in this browser (localStorage). If CLOUD_URL is set
+   (see core.js) every device shares the same data. If the page is
+   opened inside Claude with shared data, it syncs that way instead.
    ========================================================= */
 
 function prepare() { ensure(); save(); }
@@ -2062,12 +2145,17 @@ function ready() {
   chips();
   pill();
   const sy = $('#sy');
-  if (sy) sy.textContent = DB ? 'Shared data is on. Every device sees the same cases, penalties and finance.' : '';
+  if (sy) sy.textContent = DB ? 'Shared data is on. Every device sees the same cases, penalties and finance.' : (CLOUD_URL ? 'Cloud sync is on. Every device sees the same data.' : '');
   try { const u = S.users.find(x => x.id === +sessionStorage.getItem('sona_u')); if (u) start(u, 1); } catch (e) { }
   route();
 }
 
-function offline() { loadLocal(); prepare(); ready(); }
+async function offline() {
+  loadLocal();
+  if (CLOUD_URL) await cloudPull(true);
+  prepare(); ready();
+  if (CLOUD_URL) { if (needPush) cloudPush(); setInterval(() => cloudPull(), 4000); }
+}
 
 function sync(db) {
   DB = db;
