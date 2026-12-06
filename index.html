@@ -45,10 +45,12 @@
     <div class="wrap site-nav-inner">
       <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
       <nav class="site-links" aria-label="Site">
+        <a href="#/home" onclick="return scrollToSection('about')">About</a>
         <a href="#/home" onclick="return scrollToSection('services')">The portal</a>
         <a href="#/home" onclick="return scrollToSection('departments')">Departments</a>
         <a href="#/home" onclick="return scrollToSection('process')">How a case moves</a>
         <a href="#/home" onclick="return scrollToSection('offices')">Offices</a>
+        <a href="#/home" onclick="return scrollToSection('faq')">FAQ</a>
       </nav>
       <a class="btn btn-primary" id="siteCta" href="#/signin"><i data-ic="lock"></i>Sign in</a>
     </div>
@@ -101,6 +103,30 @@
       </div>
     </section>
 
+    <section class="stats-strip" aria-label="Sonainfo at a glance">
+      <div class="wrap">
+        <ul class="stats">
+          <li><b data-count="emp">1,800</b><span>People</span></li>
+          <li><b data-count="dept">8</b><span>Departments</span></li>
+          <li><b>7</b><span>Offices with their own tools</span></li>
+          <li><b>6</b><span>Stages for every case</span></li>
+          <li><b>15 min</b><span>Idle auto sign-out</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <header class="section-head">
+        <h2>About Sonainfo</h2>
+        <p>One organisation, one portal. We work on three simple ideas, and the portal is how we keep to them every day.</p>
+      </header>
+      <ul class="pillars">
+        <li><span class="pillar-n">01</span><h3>People</h3><p>Every member, from any department, has a voice. Anyone can raise a concern, ask for leave or ask for help, and be sure someone is responsible for the answer.</p></li>
+        <li><span class="pillar-n">02</span><h3>Ideas</h3><p>Decisions, notices and exam and election updates are shared openly, so everyone works from the same facts and can bring better ways of doing things.</p></li>
+        <li><span class="pillar-n">03</span><h3>Impact</h3><p>Work is tracked from start to finish, with clear owners and dates, so that what we decide actually gets done and can be checked.</p></li>
+      </ul>
+    </section>
+
     <section class="band" id="services">
       <div class="wrap">
         <header class="section-head">
@@ -149,7 +175,36 @@
           <li><h3>Decision announced</h3><p>The decision is published to everyone as an announcement.</p></li>
           <li><h3>Closed</h3><p>The case is closed. It can be reopened if something changes.</p></li>
         </ol>
+        <ul class="promise">
+          <li><b>Acknowledged</b><span>You get a token number the moment a complaint is registered.</span></li>
+          <li><b>Handled in confidence</b><span>Only the offices working on a case can see it.</span></li>
+          <li><b>Decided in writing</b><span>Every decision is recorded and the outcome is announced.</span></li>
+          <li><b>Open to review</b><span>A closed case can be reopened if something changes.</span></li>
+        </ul>
       </div>
+    </section>
+
+    <section class="band" id="trust">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Built to be trusted</h2>
+          <p>A company portal holds sensitive work, so the basics are built in.</p>
+        </header>
+        <ul class="trust">
+          <li><i data-ic="shield"></i><h3>Role-based access</h3><p>Each office only sees the pages and actions its role needs. Finance, access and audit stay with the right people.</p></li>
+          <li><i data-ic="eye"></i><h3>Everything is logged</h3><p>Sign-ins, changes and decisions are written to an audit trail the IT Cell and Chairman can review.</p></li>
+          <li><i data-ic="clock"></i><h3>Automatic sign-out</h3><p>If you leave the portal idle for 15 minutes, it signs you out to protect your account.</p></li>
+          <li><i data-ic="download"></i><h3>Your data, backed up</h3><p>Records can be exported to Excel or Sheets, and the IT Cell can take a full backup at any time.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" id="news">
+      <header class="section-head">
+        <h2>Latest notices</h2>
+        <p>The newest announcements from the offices, shown here for everyone.</p>
+      </header>
+      <ul class="news" id="newsList"><li class="news-empty">Sign in to read all announcements.</li></ul>
     </section>
 
     <section class="wrap section" id="offices">
@@ -175,6 +230,21 @@
       </div>
     </section>
 
+    <section class="wrap section" id="faq">
+      <header class="section-head">
+        <h2>Questions people ask</h2>
+        <p>Quick answers before you sign in.</p>
+      </header>
+      <div class="faq">
+        <details><summary>How do I raise a complaint?</summary><p>Sign in, open <b>Register complaint</b>, choose the department, describe what happened and submit. You receive a token number to follow it.</p></details>
+        <details><summary>Who can see my complaint?</summary><p>Only the offices that handle it: the Disciplinary Committee, then the HOD or SEC Committee. Every view and change is recorded.</p></details>
+        <details><summary>How long does a case take?</summary><p>Each case moves through six stages and you can see the current stage and the full timeline at any time with your token number.</p></details>
+        <details><summary>I disagree with a decision. What now?</summary><p>Contact the office that announced it. A closed case can be reopened by the offices if new facts come to light.</p></details>
+        <details><summary>I forgot my password or cannot sign in.</summary><p>Ask the IT Cell. Once you are signed in you can raise a help-desk ticket, and until then ask your department head to contact the IT Cell.</p></details>
+        <details><summary>Which email do I use?</summary><p>Your official <b>name@sonainfo.com</b> account. Personal email addresses do not work.</p></details>
+      </div>
+    </section>
+
     <section class="wrap cta-band">
       <span><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#seal"/></svg></span>
       <div><h2>Already a member?</h2><p>Sign in with your official @sonainfo.com account.</p></div>
@@ -184,9 +254,19 @@
 
   <footer class="site-foot">
     <div class="wrap site-foot-inner">
-      <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
-      <p>People, ideas and impact.</p>
-      <p class="muted">© 2026 Sonainfo. For authorised members only.</p>
+      <div class="foot-brand">
+        <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
+        <p>People, ideas and impact.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#/home" onclick="return scrollToSection('about')">About</a>
+        <a href="#/home" onclick="return scrollToSection('services')">The portal</a>
+        <a href="#/home" onclick="return scrollToSection('departments')">Departments</a>
+        <a href="#/home" onclick="return scrollToSection('process')">How a case moves</a>
+        <a href="#/home" onclick="return scrollToSection('faq')">FAQ</a>
+        <a href="#/signin">Sign in</a>
+      </nav>
+      <p class="muted foot-copy">© 2026 Sonainfo. For authorised members only. Access is monitored and logged.</p>
     </div>
   </footer>
 </div>
@@ -318,6 +398,13 @@ if ("IntersectionObserver" in window) {
   });
 }
 
+function renderNews() {
+  var el = document.getElementById("newsList");
+  if (!el || typeof S === "undefined" || !S.ann || !S.ann.length) return;
+  el.innerHTML = S.ann.slice(0, 3).map(function (a) {
+    return '<li><time>' + dd(a.date) + '</time><div><h3>' + esc(a.title) + '</h3><p>' + esc(a.text || "") + '</p><small>' + esc(a.by || "") + '</small></div></li>';
+  }).join("");
+}
 // Chairman thumb button on the sign-in popup (demo behaviour kept as it was).
 function touchThumb() {
   if (!READY) return;
@@ -915,6 +1002,7 @@ function refresh() {
 
 function showLanding() {
   showScreen('site');
+  if (window.renderNews) renderNews();
   document.title = 'Sonainfo | People, ideas and impact';
   const cta = $('#siteCta');
   if (cta) cta.innerHTML = ME ? `${ic('home')}Open the portal` : `${ic('lock')}Sign in`;
