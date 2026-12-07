@@ -13,6 +13,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ---- additions: office-hours bar, timings, polish ---- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hours-bar{background:#111A33;color:#E8D9B0;font:500 13px/1.45 'Hanken Grotesk',system-ui,sans-serif;padding:9px 16px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;align-items:center;text-align:center;letter-spacing:.01em}
+.hours-bar b{color:#E0B455;font-weight:600}
+.hours-bar .sep{opacity:.35}
+.hours-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.hours-grid li{position:relative;padding:24px 20px 20px;border-radius:16px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.07);transition:transform .2s,box-shadow .2s,border-color .2s}
+.hours-grid li::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:#C9962E}
+.hours-grid li:hover{transform:translateY(-3px);border-color:#C9962E;box-shadow:0 10px 28px rgba(17,26,51,.14)}
+.hours-grid .hr-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.hours-grid h3{margin:6px 0 10px;font-size:18px}
+.hours-grid .hr-t{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600;color:#C9962E;margin:0 0 6px}
+.hours-grid p{margin:0}
+.services li,.pillars li{transition:transform .2s,box-shadow .2s}
+.services li:hover,.pillars li:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(17,26,51,.12)}
+:focus-visible{outline:2px solid #C9962E;outline-offset:2px}
+::selection{background:#C9962E;color:#111A33}
+</style>
 </head>
 <body data-screen="site">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -40,6 +60,11 @@
 
 <!-- ======================= PUBLIC SITE ======================= -->
 <div id="site">
+  <div class="hours-bar" role="note">
+    <span><b>Chairman</b> office hours: 9:30 PM &ndash; 3:00 AM</span><span class="sep">|</span>
+    <span><b>Rahul Sir</b>: available all day</span><span class="sep">|</span>
+    <span><b>Company</b>: Mon&ndash;Sat, 9:30 AM &ndash; 6:30 PM</span>
+  </div>
   <header class="site-nav">
     <div class="wrap site-nav-inner">
       <a class="brand" href="#/home" onclick="return scrollToSection('top')"><span class="mark">S</span><span>Sonainfo</span></a>
@@ -49,6 +74,7 @@
         <a href="#/home" onclick="return scrollToSection('departments')">Departments</a>
         <a href="#/home" onclick="return scrollToSection('process')">How a case moves</a>
         <a href="#/home" onclick="return scrollToSection('offices')">Offices</a>
+        <a href="#/home" onclick="return scrollToSection('timings')">Timings</a>
         <a href="#/home" onclick="return scrollToSection('faq')">FAQ</a>
       </nav>
       <div class="nav-clock"><time id="clockTime">--:--:--</time><span id="clockDate"></span></div>
@@ -209,14 +235,27 @@
           <figcaption><b>Satrunjay</b><span>Chairman</span></figcaption>
         </figure>
         <dl class="office-list">
-          <div><dt>SEC Committee</dt><dd>Handles serious complaints and security matters, imposes penalties, announces decisions and closes cases.</dd></div>
+          <div><dt>Chairman &middot; Satrunjay</dt><dd>Office hours 9:30 PM to 3:00 AM. Final approvals and oversight. Meetings are booked through the Executive Assistant.</dd></div>
+          <div><dt>Rahul Sir</dt><dd>Available all day. Reviews and approves leave requests forwarded by the Executive Assistant.</dd></div>
+          <div><dt>Executive Assistant &middot; Shivani</dt><dd>Receives every leave request first and forwards it to Rahul Sir, the Chairman or the SEC Committee.</dd></div>
+          <div><dt>SEC Committee</dt><dd>Eight members, led by Satrunjay. Handles serious complaints and security matters, imposes penalties, announces decisions and closes cases.</dd></div>
           <div><dt>Disciplinary Committee</dt><dd>Registers complaints, runs enquiries and proposes decisions to the HOD, SEC, Chairman or Exam Cell.</dd></div>
-          <div><dt>HOD Office</dt><dd>Reviews forwarded cases, takes and announces decisions, and approves leave.</dd></div>
+          <div><dt>HOD Office</dt><dd>Reviews forwarded cases, takes and announces decisions.</dd></div>
           <div><dt>Exam Cell</dt><dd>Schedules exams, publishes results and assigns invigilation duty.</dd></div>
           <div><dt>Election Committee</dt><dd>Records the vote count and declares election results.</dd></div>
           <div><dt>Financial Team</dt><dd>Manages the account, department budgets and transactions.</dd></div>
           <div><dt>IT Cell</dt><dd>Manages access, the help desk, backups and new sections of this portal.</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section class="band" id="timings">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Company timings and office hours</h2>
+          <p>When each office is available. To meet the Chairman, ask the Executive Assistant.</p>
+        </header>
+        <ul class="hours-grid" id="hoursList"></ul>
       </div>
     </section>
 
@@ -393,7 +432,7 @@ if ("IntersectionObserver" in window) {
 function renderNews() {
   var el = document.getElementById("newsList");
   if (!el || typeof S === "undefined" || !S.ann || !S.ann.length) return;
-  el.innerHTML = S.ann.slice(0, 3).map(function (a) {
+  el.innerHTML = S.ann.filter(function (a) { return !a.audience; }).slice(0, 3).map(function (a) {
     return '<li><time>' + dd(a.date) + '</time><div><h3>' + esc(a.title) + '</h3><p>' + esc(a.text || "") + '</p><small>' + esc(a.by || "") + '</small></div></li>';
   }).join("");
 }
@@ -471,13 +510,13 @@ const AC = [
 ];
 // [department, head, employees, budget, spent before the portal]
 const D = [
-  ['SEC Committee', 'Satrunjay', 60, 4000000, 2650000],
+  ['SEC Committee', 'Satrunjay', 8, 4000000, 2650000],
   ['Disciplinary Committee', 'Ashish', 45, 2500000, 1400000],
-  ['Financial Team', 'Neha Gupta', 120, 8000000, 5100000],
-  ['Script', 'Shivani', 420, 12000000, 7900000],
-  ['CEO Office', 'CEO', 25, 5000000, 3200000],
+  ['Financial Team', 'Neha Gupta', 132, 8000000, 5100000],
+  ['Script', 'Shivani', 440, 12000000, 7900000],
+  ['CEO Office', 'Shivani', 25, 5000000, 3200000],
   ['HOD', 'Akaya', 80, 6000000, 3800000],
-  ['Client Department', 'Client Dept Head', 380, 11000000, 6700000],
+  ['Client Department', 'Client Dept Head', 400, 11000000, 6700000],
   ['IT', 'Shivani', 670, 11500000, 7300000]
 ];
 const DN = D.map(d => d[0]);
@@ -487,6 +526,33 @@ const ST = ['Registered', 'Under Enquiry', 'Under Review', 'Action Taken', 'Deci
 const PT = ['Warning', 'Fine', 'Suspension', 'Termination'];
 const ANC = ['General', 'Exam', 'Policy', 'Urgent', 'Event'];
 const LQ = { Casual: 12, Sick: 10, Earned: 15 }; // yearly leave allowance
+
+// Company timings and office hours: [who, what, when, note]
+const HOURS = [
+  ['Company timing', 'Monday to Saturday', '9:30 AM – 6:30 PM', 'Lunch 1:30 – 2:15 PM. Sunday closed.'],
+  ['Chairman · Satrunjay', 'Office hours', '9:30 PM – 3:00 AM', 'Meetings are booked through the Executive Assistant.'],
+  ['Rahul Sir', 'Office hours', 'All day', 'Available throughout the day for approvals.'],
+  ['Executive Assistant · Shivani', 'Leave and appointments', '9:30 AM – 6:30 PM', 'Every leave request reaches her first.'],
+  ['IT Cell help desk', 'Support', '9:30 AM – 6:30 PM', 'For urgent issues raise a help-desk ticket.']
+];
+
+/* Access by role. Only the IT Cell gets every page and action (full admin).
+   Everyone else gets the common pages plus the tools of their own department. */
+const PERM_FOR = off => {
+  const B = 'dashboard announcements exam election chat leave tickets complaint';
+  return ({
+    'Chairman': B + ' cases penalties employees departments finance tokenbuyer sec dc hod announce caseall empall',
+    'SEC Committee': B + ' cases penalties employees departments sec penedit decide comment close forward review announce caseall',
+    'HOD': B + ' cases penalties employees departments hod review decide forward comment announce',
+    'Disciplinary Committee': B + ' cases penalties employees departments dc enquiry forward propose comment',
+    'Financial Team': B + ' penalties employees departments finance finedit',
+    'Exam Cell': B + ' employees departments examedit announce empall',
+    'Election Committee': B + ' employees departments electionedit announce empall',
+    'Executive Assistant': B + ' employees departments announce empall',
+    'Rahul Sir': B + ' employees departments empall',
+    'IT Cell': [...VW, ...AC].map(k => k[0]).join(' ') + ' caseall empall'
+  })[off];
+};
 
 /* ---------- seed data ---------- */
 const H = (by, a, n) => ({ t: '02 Oct 2026, 10:00', by, a, n });
@@ -590,6 +656,12 @@ const EMP = (() => {
   const R = ['Executive', 'Analyst', 'Associate', 'Senior Associate', 'Team Lead', 'Coordinator'];
   const o = []; let n = 1;
   D.forEach(d => { for (let i = 0; i < d[2]; i++) { o.push({ id: 'EMP' + String(n).padStart(4, '0'), name: F[r() * F.length | 0] + ' ' + L[r() * L.length | 0], dept: d[0], role: R[r() * R.length | 0] }); n++; } });
+  // SEC Committee: exactly 8 members, Satrunjay among them
+  const sec = o.filter(e => e.dept === 'SEC Committee');
+  sec.forEach(e => { e.role = 'SEC Member'; });
+  sec[0].name = 'Satrunjay'; sec[0].role = 'Chairman · SEC Member';
+  // Shivani: IT Head, Executive Assistant and CEO admin
+  const itHead = o.find(e => e.dept === 'IT'); itHead.name = 'Shivani'; itHead.role = 'IT Head · Executive Assistant · CEO Admin';
   return o;
 })();
 const who = id => { const e = EMP.find(x => x.id === id); return e ? `${e.name} (${e.id})` : (id || '—'); };
@@ -602,6 +674,12 @@ const V = {}; // page renderers, filled in by the view files
 
 const can = k => !!(ME && ME.perm && ME.perm[k]);
 const mine = () => ME ? S.cases.filter(c => c.holder === ME.office) : [];
+// a person sees a case only if their office handled it (or they hold the all-cases right)
+const visibleCase = c => !!ME && (can('caseall') || c.holder === ME.office || c.informed === ME.office || (c.h || []).some(x => (x.by || '').includes('(' + ME.office + ')')));
+const vcases = () => S.cases.filter(visibleCase);
+// announcements with an audience are shown only to that office (Chairman and IT Cell see all)
+const annVisible = a => !a.audience || (!!ME && (ME.office === 'IT Cell' || ME.office === 'Chairman' || [].concat(a.audience).includes(ME.office)));
+const annList = () => S.ann.filter(annVisible);
 const log = a => { S.log.unshift({ t: now(), a, u: ME ? ME.name : 'System' }); S.log = S.log.slice(0, 100); save(); };
 
 /* ---------- finance maths ---------- */
@@ -612,7 +690,7 @@ const spentAll = () => DN.reduce((s, d) => s + spent(d), 0);
 const balance = () => S.total - spentAll() + income();
 
 /* ---------- storage: this browser, or shared data when opened inside Claude ---------- */
-const FLAGS = ['v3', 'v4', 'v5', 'v6', 'v8', 'v9', 'v10', 'portalAdditionsV1', 'parliamentHead'];
+const FLAGS = ['v3', 'v4', 'v5', 'v6', 'v8', 'v9', 'v10', 'v11', 'portalAdditionsV1', 'parliamentHead'];
 const DOCS = {
   users: () => ({ items: S.users }), cases: () => ({ items: S.cases }), pen: () => ({ items: S.pen }), ann: () => ({ items: S.ann }),
   ex: () => S.ex, chat: () => ({ items: S.chat }), log: () => ({ items: S.log }), fin: () => ({ total: S.total, bud: S.bud, tx: S.tx }),
@@ -705,6 +783,31 @@ function ensure() {
         perm: mk('dashboard cases penalties employees departments announcements exam election chat leave tickets complaint') });
     S.lv.forEach(x => { x.h = x.h || []; if (!x.holder && x.st === 'Pending') x.holder = 'Executive Assistant'; });
     S.v10 = 1;
+  }
+  if (!S.v11) { // tighter access, Rahul Sir, 5 leave requests, timings and messages
+    S.users.forEach(u => { const p = PERM_FOR(u.office); if (p) u.perm = mk(p); });
+    const ea = S.users.find(u => u.office === 'Executive Assistant'); if (ea) ea.name = 'Shivani';
+    const itu = S.users.find(u => u.office === 'IT Cell'); if (itu) itu.name = 'Shivani (IT Head)';
+    if (!S.users.some(u => u.office === 'Rahul Sir'))
+      S.users.push({ id: nid(S.users), name: 'Rahul Sir', email: 'rahul@sonainfo.com', pw: 'admin', role: 'Rahul Sir', office: 'Rahul Sir', perm: mk(PERM_FOR('Rahul Sir')) });
+    const LR = (name, dept, type, from, to, reason, handover, contact) => ({
+      id: nid(S.lv), uid: 0, name, office: dept, empId: '', type, half: 'Full day', from, to, days: dys(from, to), reason, handover, contact,
+      st: 'Pending', holder: 'Rahul Sir', by: '', t: '07 Dec 2026, 09:05',
+      h: [{ t: '07 Dec 2026, 09:05', by: `${name} (${dept})`, a: 'Leave applied', n: 'Sent to the Executive Assistant.' },
+          { t: '07 Dec 2026, 10:20', by: 'Shivani (Executive Assistant)', a: 'Forwarded to Rahul Sir', n: 'Dates and work handover checked. Please review.' }]
+    });
+    [
+      LR('Aarav Sharma', 'IT', 'Sick', '2026-12-10', '2026-12-12', 'Viral fever and throat infection. The doctor has advised three days of complete rest, and the medical certificate is attached with this application.', 'Rohan Verma', '9812345670'),
+      LR('Riya Patel', 'Script', 'Casual', '2026-12-14', '2026-12-18', 'My elder sister’s wedding in Jaipur. I need to travel with my family and help with the ceremonies. All pending scripts will be finished and handed over before I leave.', 'Anjali Mehta', '9823456701'),
+      LR('Karan Mehta', 'Client Department', 'Emergency', '2026-12-15', '2026-12-16', 'My father is admitted for a planned surgery and I need to be with him at the hospital for the operation and the first days of recovery.', 'Vikram Rao', '9834567012'),
+      LR('Meera Iyer', 'Financial Team', 'Earned', '2026-12-21', '2026-12-22', 'Appointment at the consulate for my parents’ visa, which cannot be rescheduled. The month-end entries will be completed before I go, and I can be reached on phone for anything urgent.', 'Neha Gupta', '9845670123'),
+      LR('Deepak Nair', 'HOD', 'Earned', '2026-12-23', '2026-12-26', 'A family trip booked months ago, with tickets and hotel already confirmed. My work is handed over and all client calls for those days are covered.', 'Sanjay Joshi', '9856701234')
+    ].forEach(x => S.lv.push(x));
+    S.ann.unshift({ id: nid(S.ann), title: 'Message to the 8 SEC members: no 3-shift duty, follow company timing', text: 'Sir, please do not arrange duties in 3 shifts. Everyone follows the standard company timing: Monday to Saturday, 9:30 AM to 6:30 PM (lunch 1:30 to 2:15 PM, Sunday closed). Chairman office hours are 9:30 PM to 3:00 AM and Rahul Sir is available all day.', cat: 'Policy', pin: true, date: '2026-12-07', by: 'Executive Assistant', audience: 'SEC Committee' });
+    S.ann.unshift({ id: nid(S.ann), title: 'IT Cell: renewals need your approval', text: 'Sir, please allow us to go ahead with the renewals. Many items are due, including software licences, domains and security certificates. The mail has already been sent to you, sir. Kindly approve so that nothing expires.', cat: 'Urgent', pin: true, date: '2026-12-07', by: 'IT Cell', audience: 'Chairman' });
+    if (itu) S.chat.push({ id: nid(S.chat), ch: 'mgmt', uid: itu.id, name: itu.name, txt: 'Sir, please approve the renewals. Many items need to be renewed and the mail has been sent to you, sir.', t: Date.now() });
+    S.log.unshift({ t: now(), a: 'Access tightened by role, Rahul Sir added, 5 leave requests, timings and messages posted', u: 'System' });
+    S.v11 = 1;
   }
   addCase1004();
   addNavyaCase();
@@ -1091,7 +1194,7 @@ function nItems() {
   if (can('tktedit')) { const o = S.tk.filter(x => x.st === 'Open').length; o && n.push(['lifebuoy', plural(o, 'open help-desk ticket'), 'Waiting for the IT Cell', 'tickets']); }
   { const o = S.lv.filter(lvMine).length; o && n.push(['calendar', plural(o, 'leave request') + ' waiting for you', 'Open Leave & holidays', 'leave']); }
   S.ex.sched.filter(x => x.date >= t && x.date <= wk).forEach(x => n.push(['pen', 'Exam this week: ' + x.sub, dd(x.date) + ', ' + x.hall, 'exam']));
-  S.ann.slice(0, 2).forEach(a => n.push(['megaphone', a.title, a.by + ', ' + dd(a.date), 'announcements']));
+  annList().slice(0, 2).forEach(a => n.push(['megaphone', a.title, a.by + ', ' + dd(a.date), 'announcements']));
   return n;
 }
 function bell() {
@@ -1109,6 +1212,8 @@ function notif() {
 /* ---------- landing page ---------- */
 function scrollToSection(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; }
 function renderLanding() {
+  const hl = $('#hoursList');
+  if (hl) hl.innerHTML = HOURS.map(h => `<li><span class="hr-k">${esc(h[1])}</span><h3>${esc(h[0])}</h3><p class="hr-t">${esc(h[2])}</p><p>${esc(h[3])}</p></li>`).join('');
   const total = D.reduce((s, d) => s + d[2], 0), max = Math.max(...D.map(d => d[2]));
   document.querySelectorAll('[data-count="emp"]').forEach(e => e.textContent = total.toLocaleString('en-IN'));
   document.querySelectorAll('[data-count="dept"]').forEach(e => e.textContent = D.length);
@@ -1141,13 +1246,13 @@ window.addEventListener('hashchange', route);
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
 
 V.dashboard = () => {
-  const open = S.cases.filter(c => c.st !== 'Decision announced' && c.st !== 'Closed').length;
+  const open = vcases().filter(c => c.st !== 'Decision announced' && c.st !== 'Closed').length;
   const my = mine().filter(c => c.st !== 'Closed').length;
   const lp = S.lv.filter(x => lvMine(x) || (x.st === 'Pending' && x.uid === ME.id)).length;
   const t = today(), up = S.ex.sched.filter(x => x.date >= t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
   const el = [...S.el.cands].sort((a, b) => b.votes - a.votes).slice(0, 3), tv = S.el.cands.reduce((s, x) => s + x.votes, 0);
   const ql = VW.filter(m => can(m[0]) && m[0] !== 'dashboard').slice(0, 8);
-  const hi = S.cases.filter(c => c.sev === 'High' && c.st !== 'Decision announced' && c.st !== 'Closed');
+  const hi = vcases().filter(c => c.sev === 'High' && c.st !== 'Decision announced' && c.st !== 'Closed');
 
   const greet = `<section class="greet">
     <div>
@@ -1172,16 +1277,18 @@ V.dashboard = () => {
 
   const attention = can('cases') && hi.length ? panel(`${ic('alert')}Needs attention`, `<ul class="rows">${hi.map(c => `<li class="row"><div><b>${esc(c.id)}: ${esc(c.title)}</b><small>${esc(caseRoute(c))}, ${esc(c.st)}</small></div><button class="btn btn-sm" onclick="showCase('${esc(c.id)}')">Open</button></li>`).join('')}</ul>`, tag(plural(hi.length, 'high-severity case'), 'bad'), 'panel-alert') : '';
 
-  const stages = can('cases') ? panel('Cases by stage', `<div class="panel-body">${meter(ST.map(s => { const n = S.cases.filter(c => c.st === s).length; return [s, n / Math.max(1, S.cases.length) * 100, n]; }))}</div>`) : '';
+  const stages = can('cases') ? panel('Cases by stage', `<div class="panel-body">${meter(ST.map(s => { const n = vcases().filter(c => c.st === s).length; return [s, n / Math.max(1, vcases().length) * 100, n]; }))}</div>`) : '';
   const budgets = can('finance') ? panel('Department budget used', `<div class="panel-body">${meter(DN.map(d => { const p = Math.round(spent(d) / bud(d) * 100); return [d, p, p + '%', p > 100 ? 'bad' : p >= 80 ? 'warn' : '']; }))}</div>`, `<button class="btn btn-sm btn-ghost" onclick="go('finance')">Finance</button>`) : '';
   const activity = panel('Recent activity', `<ul class="rows">${S.log.slice(0, 6).map(l => `<li class="row"><div>${esc(l.a)}<small>${esc(l.u)}, ${esc(l.t)}</small></div></li>`).join('')}</ul>`, can('audit') ? `<button class="btn btn-sm btn-ghost" onclick="go('audit')">Audit log</button>` : '');
 
   const quick = panel('Quick access', `<div class="panel-body quick">${ql.map(m => `<a class="quick-link" href="#/${m[0]}">${ic(m[2])}<span>${m[1]}</span></a>`).join('')}</div>`);
-  const anns = panel('Latest announcements', `<ul class="rows">${S.ann.slice(0, 4).map(a => `<li class="row"><div><b>${a.pin ? ic('pin', 'ic-inline') : ''}${esc(a.title)}</b><small>${esc(a.by)}, ${dd(a.date)}</small></div>${tag(a.cat || 'General')}</li>`).join('') || `<li>${empty('No announcements yet.')}</li>`}</ul>`, `<button class="btn btn-sm btn-ghost" onclick="go('announcements')">View all</button>`);
+  const anns = panel('Latest announcements', `<ul class="rows">${annList().slice(0, 4).map(a => `<li class="row"><div><b>${a.pin ? ic('pin', 'ic-inline') : ''}${esc(a.title)}</b><small>${esc(a.by)}, ${dd(a.date)}</small></div>${tag(a.cat || 'General')}</li>`).join('') || `<li>${empty('No announcements yet.')}</li>`}</ul>`, `<button class="btn btn-sm btn-ghost" onclick="go('announcements')">View all</button>`);
   const exams = panel('Upcoming exams', `<ul class="rows">${up.map(x => `<li class="row"><div><b>${esc(x.sub)}</b><small>${esc(x.dept)}, ${esc(x.hall)}</small></div>${tag(dd(x.date), 'gold')}</li>`).join('') || `<li>${empty('No exams scheduled.')}</li>`}</ul>`, `<button class="btn btn-sm btn-ghost" onclick="go('exam')">Exam Cell</button>`);
   const elect = panel(S.el.declared ? 'Election result' : 'Election: top 3', `<div class="panel-body">${S.el.declared ? `<p class="elect-win">${ic('trophy')}<span><b>${esc(S.el.declared.name)}</b> won with ${S.el.declared.votes.toLocaleString('en-IN')} votes</span></p>` : ''}${tv ? meter(el.map(x => [x.name, x.votes / tv * 100, x.votes.toLocaleString('en-IN')])) : empty('Voting has not started yet.')}</div>`, `<button class="btn btn-sm btn-ghost" onclick="go('election')">Open</button>`);
 
-  return greet + figures + attention +
+  const hoursP = panel('Company timings and office hours', `<ul class="rows">${HOURS.map(h => `<li class="row"><div><b>${esc(h[0])}</b><small>${esc(h[1])}. ${esc(h[3])}</small></div>${tag(h[2], 'gold')}</li>`).join('')}</ul>`);
+
+  return greet + figures + hoursP + attention +
     `<div class="grid-2">${stages}${budgets}${activity}${quick}</div>` +
     `<div class="grid-3">${anns}${exams}${elect}</div>`;
 };
@@ -1199,7 +1306,7 @@ function caseRoute(c) {
 V.cases = () => {
   setTimeout(caseBody, 0);
   return pageHead('Cases', 'Every complaint, from registration to the final decision.', can('complaint') ? `<button class="btn btn-primary" onclick="complaintForm()">${ic('plus')}Register complaint</button>` : '') +
-    ledger(ST.map(s => [s, S.cases.filter(c => c.st === s).length])) +
+    ledger(ST.map(s => [s, vcases().filter(c => c.st === s).length])) +
     panel('All cases', `<div class="toolbar">
         <label class="search-field">${ic('search')}<input placeholder="Search by ID, title, person or department" value="${esc(CF.q)}" oninput="CF.q=this.value.toLowerCase();caseBody()" aria-label="Search cases"></label>
         <select onchange="CF.s=this.value;caseBody()" aria-label="Filter by stage">${['All', ...ST].map(s => `<option${CF.s === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
@@ -1209,7 +1316,7 @@ V.cases = () => {
 };
 function caseBody() {
   const b = $('#cb'); if (!b) return;
-  const l = S.cases.filter(c => (CF.s === 'All' || c.st === CF.s) && (!CF.m || c.holder === ME.office) &&
+  const l = vcases().filter(c => (CF.s === 'All' || c.st === CF.s) && (!CF.m || c.holder === ME.office) &&
     (c.id + c.title + c.against + c.dept + (c.token || '') + JSON.stringify(c.facts || '')).toLowerCase().includes(CF.q));
   b.innerHTML = l.map(c => `<tr onclick="showCase('${esc(c.id)}')"><td><b>${esc(c.id)}</b>${c.token ? `<small>${esc(c.token)}</small>` : ''}</td><td>${esc(c.title)}<small>${esc(c.dept)}, ${esc(who(c.against))}</small></td><td>${esc(c.holder)}</td><td>${tag(c.st)}</td><td>${tag(c.sev)}</td><td><button class="btn btn-sm" onclick="event.stopPropagation();showCase('${esc(c.id)}')">Open</button></td></tr>`).join('') ||
     `<tr><td colspan="6" class="empty-cell">No cases match. Change the filter or register a complaint.</td></tr>`;
@@ -1310,7 +1417,7 @@ function registerComplaint(v) {
   if (v.against && !EMP.some(e => e.id === v.against.toUpperCase())) { toast('No employee has that ID. Check the Employees page.', 'bad'); return false; }
   let token;
   do { token = 'CMP-' + today().replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8).toUpperCase(); } while (S.cases.some(c => c.token === token));
-  const c = { id: 'CASE-' + (1001 + S.cases.length), ...v, against: v.against ? v.against.toUpperCase() : '', token, st: 'Registered', holder: ME.office, h: [] };
+  const c = { id: 'CASE-' + (1001 + S.cases.length), ...v, against: v.against ? v.against.toUpperCase() : '', token, st: 'Registered', holder: can('cases') ? ME.office : 'Disciplinary Committee', h: [] };
   while (S.cases.some(x => x.id === c.id)) c.id = 'CASE-' + (+c.id.slice(5) + 1);
   hist(c, 'Complaint registered', v.desc);
   S.cases.push(c);
@@ -1405,19 +1512,23 @@ V.sec = () => offView('sec'); V.dc = () => offView('dc'); V.hod = () => offView(
 
 /* ---------- employees ---------- */
 const E = { q: '', d: 'All', p: 0, n: 20 };
+// people outside the all-staff offices see only their own department
+const OFFDEPT = { 'SEC Committee': 'SEC Committee', 'Disciplinary Committee': 'Disciplinary Committee', 'HOD': 'HOD', 'Financial Team': 'Financial Team' };
+const empScope = () => can('empall') ? null : (OFFDEPT[ME.office] || ME.office);
+const empOK = e => { const s = empScope(); return !s || e.dept === s; };
 V.employees = () => {
   setTimeout(empBody, 0);
-  return pageHead('Employees', `All ${EMP.length.toLocaleString('en-IN')} people across ${D.length} departments.`) +
+  return pageHead('Employees', empScope() ? `Your department: ${esc(empScope())}. Other departments are not shown.` : `All ${EMP.length.toLocaleString('en-IN')} people across ${D.length} departments.`) +
     panel('Directory', `<div class="toolbar">
         <label class="search-field">${ic('search')}<input placeholder="Name, ID or role" value="${esc(E.q)}" oninput="E.q=this.value;E.p=0;empBody()" aria-label="Search employees"></label>
-        <select onchange="E.d=this.value;E.p=0;empBody()" aria-label="Filter by department">${['All', ...DN].map(d => `<option${E.d === d ? ' selected' : ''}>${d}</option>`).join('')}</select>
+        <select onchange="E.d=this.value;E.p=0;empBody()" aria-label="Filter by department">${['All', ...(empScope() ? [empScope()] : DN)].map(d => `<option${E.d === d ? ' selected' : ''}>${d}</option>`).join('')}</select>
       </div>
       <div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Department</th></tr></thead><tbody id="eb"></tbody></table></div>
       <div class="pager" id="ep"></div>`);
 };
 function empBody() {
   const b = $('#eb'); if (!b) return;
-  const q = E.q.toLowerCase(), l = EMP.filter(e => (E.d === 'All' || e.dept === E.d) && (e.name + e.id + e.role).toLowerCase().includes(q));
+  const q = E.q.toLowerCase(), l = EMP.filter(e => empOK(e) && (E.d === 'All' || e.dept === E.d) && (e.name + e.id + e.role).toLowerCase().includes(q));
   const m = Math.max(0, Math.ceil(l.length / E.n) - 1); E.p = Math.max(0, Math.min(E.p, m));
   b.innerHTML = l.slice(E.p * E.n, E.p * E.n + E.n).map(e => `<tr><td class="mono-id">${e.id}</td><td><div class="person">${avatar(e.name, 'sm')}<b>${esc(e.name)}</b></div></td><td>${esc(e.role)}</td><td>${esc(e.dept)}</td></tr>`).join('') ||
     '<tr><td colspan="4" class="empty-cell">No employees match. Clear the search or pick another department.</td></tr>';
@@ -1428,18 +1539,26 @@ function empBody() {
 V.departments = () => {
   const fin = can('finance'), max = Math.max(...D.map(d => d[2]));
   return pageHead('Departments', 'Who leads each department, and how many people work there.') +
-    panel('', table(['Department', 'Head', '#People', 'Share of staff', ...(fin ? ['#Budget', 'Budget used'] : [])], D.map(d => {
+    panel('', table(['Department', 'Head', '#People', 'Share of staff', ...(fin ? ['#Budget', 'Budget used'] : []), 'Team'], D.map(d => {
       const p = Math.round(spent(d[0]) / bud(d[0]) * 100);
-      return `<tr><td><b>${esc(d[0])}</b></td><td><div class="person">${avatar(d[1], 'sm')}${esc(d[1])}</div></td><td class="num">${d[2]}</td><td class="bar-cell"><span class="meter-track"><span class="meter-fill" style="width:${d[2] / max * 100}%"></span></span></td>${fin ? `<td class="num">${inr(bud(d[0]))}</td><td class="bar-cell"><span class="meter-track"><span class="meter-fill ${p > 100 ? 'bad' : p >= 80 ? 'warn' : ''}" style="width:${Math.min(100, p)}%"></span></span><small>${p}%</small></td>` : ''}</tr>`;
+      return `<tr><td><b>${esc(d[0])}</b></td><td><div class="person">${avatar(d[1], 'sm')}${esc(d[1])}</div></td><td class="num">${d[2]}</td><td class="bar-cell"><span class="meter-track"><span class="meter-fill" style="width:${d[2] / max * 100}%"></span></span></td>${fin ? `<td class="num">${inr(bud(d[0]))}</td><td class="bar-cell"><span class="meter-track"><span class="meter-fill ${p > 100 ? 'bad' : p >= 80 ? 'warn' : ''}" style="width:${Math.min(100, p)}%"></span></span><small>${p}%</small></td>` : ''}<td>${deptBtn(d[0])}</td></tr>`;
     })));
 };
+
+function deptBtn(d) { const s = empScope(); return (!s || s === d) ? `<button class="btn btn-sm btn-ghost" onclick="deptTeam('${esc(d)}')">View team</button>` : ''; }
+function deptTeam(d) {
+  const l = EMP.filter(e => e.dept === d), top = l.slice(0, 20);
+  modal(d + ': team', `<p class="modal-intro">Showing ${top.length} of ${l.length} people.</p>` +
+    table(['ID', 'Name', 'Role'], top.map(e => `<tr><td class="mono-id">${e.id}</td><td><div class="person">${avatar(e.name, 'sm')}<b>${esc(e.name)}</b></div></td><td>${esc(e.role)}</td></tr>`)),
+    '<button class="btn btn-ghost" onclick="cm()">Close</button>', { size: 'wide' });
+}
 
 /* ---------- announcements ---------- */
 const AF = { c: 'All' };
 V.announcements = () => {
-  const cats = ['All', ...new Set(S.ann.map(a => a.cat || 'General'))];
+  const cats = ['All', ...new Set(annList().map(a => a.cat || 'General'))];
   if (!cats.includes(AF.c)) AF.c = 'All';
-  const list = [...S.ann].filter(a => AF.c === 'All' || (a.cat || 'General') === AF.c).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
+  const list = [...annList()].filter(a => AF.c === 'All' || (a.cat || 'General') === AF.c).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
   const ed = can('announce');
   return pageHead('Announcements', 'Notices, decisions and exam updates for everyone at Sonainfo.', ed ? `<button class="btn btn-primary" onclick="annForm()">${ic('plus')}New announcement</button>` : '') +
     `<div class="tabs" role="tablist">${cats.map(c => `<button role="tab" aria-selected="${AF.c === c}" class="${AF.c === c ? 'on' : ''}" onclick="AF.c='${esc(c)}';render(view)">${esc(c)}</button>`).join('')}</div>` +
@@ -1571,12 +1690,13 @@ function elDeclare() {
 const dys = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5) + 1);
 const lvD = x => x.days || dys(x.from, x.to);
 const lvUsed = (uid, t) => S.lv.filter(x => x.uid === uid && x.type === t && x.st === 'Approved').reduce((a, x) => a + lvD(x), 0);
-const LV_OFFICES = ['Executive Assistant', 'Chairman', 'SEC Committee'];
+const LV_OFFICES = ['Executive Assistant', 'Rahul Sir', 'Chairman', 'SEC Committee'];
 const lvMine = x => !!ME && x.st === 'Pending' && ME.office === (x.holder || 'Executive Assistant');
 const lvHist = (x, a, n) => { x.h = x.h || []; x.h.push({ t: now(), by: `${ME.name} (${ME.office})`, a, n: n || '' }); };
 // what each office may do with a request that is on its desk: [action, button label, button style]
 const LV_ACTS = {
-  'Executive Assistant': [['fwdChair', 'Forward to Chairman', 'btn-primary'], ['fwdSec', 'Send to SEC', ''], ['Rejected', 'Reject', 'btn-danger-ghost']],
+  'Executive Assistant': [['fwdRahul', 'Forward to Rahul Sir', 'btn-primary'], ['fwdChair', 'Forward to Chairman', ''], ['fwdSec', 'Send to SEC', ''], ['Rejected', 'Reject', 'btn-danger-ghost']],
+  'Rahul Sir': [['Approved', 'Approve', 'btn-primary'], ['Rejected', 'Reject', 'btn-danger-ghost'], ['fwdChair', 'Forward to Chairman', '']],
   'Chairman': [['Approved', 'Approve', 'btn-primary'], ['Rejected', 'Reject', 'btn-danger-ghost'], ['fwdSec', 'Send to SEC', '']],
   'SEC Committee': [['Approved', 'Approve', 'btn-primary'], ['Rejected', 'Reject', 'btn-danger-ghost']]
 };
@@ -1586,7 +1706,7 @@ const lvButtons = (x, cls = 'btn-sm ') => lvMine(x) ? (LV_ACTS[ME.office] || [])
 V.leave = () => {
   const ap = can('lvedit'), all = ap || LV_OFFICES.includes(ME.office), l = S.lv.filter(x => all || x.uid === ME.id), t = today();
   const h = [...S.hol].sort((a, b) => a.date.localeCompare(b.date)), decider = !!LV_ACTS[ME.office];
-  return pageHead('Leave & holidays', 'Leave goes to the Executive Assistant first, then to the Chairman or the SEC Committee for the final decision.', `${ap ? `<button class="btn" onclick="holForm()">${ic('plus')}Add holiday</button>` : ''}<button class="btn btn-primary" onclick="lvForm()">${ic('calendar')}Apply for leave</button>`) +
+  return pageHead('Leave & holidays', 'Leave goes to the Executive Assistant first, then to Rahul Sir, the Chairman or the SEC Committee for the final decision.', `${ap ? `<button class="btn" onclick="holForm()">${ic('plus')}Add holiday</button>` : ''}<button class="btn btn-primary" onclick="lvForm()">${ic('calendar')}Apply for leave</button>`) +
     ledger([...Object.keys(LQ).map(k => [`${k} leave left`, `${LQ[k] - lvUsed(ME.id, k)}<span class="of"> of ${LQ[k]} days</span>`]),
       [decider ? 'Waiting for you' : (all ? 'Pending requests' : 'My pending requests'), decider ? l.filter(lvMine).length : l.filter(x => x.st === 'Pending').length, '', 1]]) +
     `<div class="grid-2 grid-wide-left">
@@ -1641,13 +1761,13 @@ function lvLetter(id) {
 function lvAct(id, kind) {
   const x = S.lv.find(l => l.id === id);
   if (!x || !lvMine(x) || !(LV_ACTS[ME.office] || []).some(a => a[0] === kind)) { toast('This request is not with your office.', 'bad'); return; }
-  const lab = { fwdChair: 'Forward to Chairman', fwdSec: 'Send to SEC Committee', Approved: 'Approve leave', Rejected: 'Reject leave' }[kind];
+  const lab = { fwdRahul: 'Forward to Rahul Sir', fwdChair: 'Forward to Chairman', fwdSec: 'Send to SEC Committee', Approved: 'Approve leave', Rejected: 'Reject leave' }[kind];
   form(lab + ': ' + x.name, [{ k: 'n', l: kind === 'Rejected' ? 'Reason for rejecting' : 'Note (optional)', t: 'area' }], v => {
     if (kind === 'Rejected' && !v.n) { toast('Write the reason for rejecting.', 'bad'); return; }
     const y = S.lv.find(l => l.id === id);
     if (!y || !lvMine(y)) { toast('This request has already moved.', 'bad'); cm(); render(view); return; }
-    if (kind === 'fwdChair' || kind === 'fwdSec') {
-      y.holder = kind === 'fwdChair' ? 'Chairman' : 'SEC Committee';
+    if (kind.startsWith('fwd')) {
+      y.holder = { fwdRahul: 'Rahul Sir', fwdChair: 'Chairman', fwdSec: 'SEC Committee' }[kind];
       lvHist(y, 'Forwarded to ' + y.holder, v.n);
       log(`Leave forwarded to ${y.holder}: ${y.name}`);
     } else {
@@ -1655,7 +1775,7 @@ function lvAct(id, kind) {
       lvHist(y, kind === 'Approved' ? 'Leave approved' : 'Leave rejected', v.n);
       log(`Leave ${kind.toLowerCase()}: ${y.name}`);
     }
-    save(); cm(); render(view); toast(kind === 'fwdChair' || kind === 'fwdSec' ? 'Sent to ' + y.holder : 'Leave ' + kind.toLowerCase());
+    save(); cm(); render(view); toast(kind.startsWith('fwd') ? 'Sent to ' + y.holder : 'Leave ' + kind.toLowerCase());
   }, lab, { danger: kind === 'Rejected' });
 }
 function holForm() { form('Add holiday', [{ k: 'name', l: 'Holiday name' }, { k: 'date', l: 'Date', t: 'date', v: today() }], v => { if (!v.name || !v.date) { toast('Add a name and date.', 'bad'); return; } S.hol.push({ id: nid(S.hol), ...v }); log('Holiday added: ' + v.name); save(); cm(); render(view); toast('Holiday added'); }, 'Add holiday'); }
@@ -1829,8 +1949,8 @@ V.access = () => {
     `<p class="legend-note"><span class="key-pages">Pages a person can see</span><span class="key-actions">Actions a person can take</span></p>` +
     panel('', `<div class="table-wrap access-wrap"><table class="data access"><thead><tr><th class="sticky-col">User</th>${ks.map((k, i) => `<th class="c${i === VW.length ? ' split' : ''}${i >= VW.length ? ' act' : ''}"><span>${k[1]}</span></th>`).join('')}<th></th></tr></thead>
       <tbody>${S.users.map(u => `<tr><td class="sticky-col"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></td>${ks.map((k, i) =>
-        `<td class="c${i === VW.length ? ' split' : ''}"><input type="checkbox" aria-label="${esc(u.name)}: ${esc(k[1])}" ${u.perm[k[0]] ? 'checked' : ''} ${!ed || (u.id === 1 && (k[0] === 'access' || k[0] === 'dashboard')) ? 'disabled' : ''} onchange="setPerm(${u.id},'${k[0]}',this.checked)"></td>`).join('')}
-        <td>${u.id === 1 ? tag('Owner') : ed ? `<button class="btn btn-sm btn-ghost danger" onclick="delUser(${u.id})">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`) +
+        `<td class="c${i === VW.length ? ' split' : ''}"><input type="checkbox" aria-label="${esc(u.name)}: ${esc(k[1])}" ${u.perm[k[0]] ? 'checked' : ''} ${!ed || (u.office === 'IT Cell' && (k[0] === 'access' || k[0] === 'accedit' || k[0] === 'dashboard')) ? 'disabled' : ''} onchange="setPerm(${u.id},'${k[0]}',this.checked)"></td>`).join('')}
+        <td>${u.office === 'IT Cell' ? tag('Owner') : ed ? `<button class="btn btn-sm btn-ghost danger" onclick="delUser(${u.id})">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`) +
     (ed ? `<div class="danger-zone"><div><b>Reset all data</b><p>Puts every case, penalty, transaction and account back to the original sample data. Everyone is signed out.</p></div><button class="btn btn-danger" onclick="resetAll()">Reset all data</button></div>` : '');
 };
 function setPerm(id, k, on) {
@@ -1845,7 +1965,7 @@ function delUser(id) {
 }
 function userForm() {
   if (!can('accedit')) return;
-  form('Add user', [{ k: 'name', l: 'Full name' }, { k: 'email', l: 'Email', t: 'email', ph: 'name@sonainfo.com' }, { k: 'pw', l: 'Password', v: 'admin' }, { k: 'role', l: 'Role' }, { k: 'office', l: 'Office they act as', o: [...OFF, 'Financial Team', 'IT Cell', 'Election Committee', 'Executive Assistant'] }], v => {
+  form('Add user', [{ k: 'name', l: 'Full name' }, { k: 'email', l: 'Email', t: 'email', ph: 'name@sonainfo.com' }, { k: 'pw', l: 'Password', v: 'admin' }, { k: 'role', l: 'Role' }, { k: 'office', l: 'Office they act as', o: [...OFF, 'Financial Team', 'IT Cell', 'Election Committee', 'Executive Assistant', 'Rahul Sir'] }], v => {
     if (!v.name || !v.email || !v.pw || !v.role) { toast('Fill in every field.', 'bad'); return; }
     if (!/@sonainfo\.com$/i.test(v.email)) { toast('The email must end with @sonainfo.com', 'bad'); return; }
     if (S.users.some(u => u.email.toLowerCase() === v.email.toLowerCase())) { toast('That email already has an account.', 'bad'); return; }
@@ -1891,10 +2011,10 @@ function csv(n, h, rows) {
   log('Exported ' + n); toast('Downloaded ' + n + '.csv');
 }
 const EXP = {
-  cases: () => csv('cases', ['Case', 'Token', 'Title', 'Against', 'Department', 'Severity', 'Stage', 'With'], S.cases.map(c => [c.id, c.token || '', c.title, c.against, c.dept, c.sev, c.st, c.holder])),
+  cases: () => csv('cases', ['Case', 'Token', 'Title', 'Against', 'Department', 'Severity', 'Stage', 'With'], vcases().map(c => [c.id, c.token || '', c.title, c.against, c.dept, c.sev, c.st, c.holder])),
   penalties: () => csv('penalties', ['Member', 'Occurrences', 'Status', 'Total fine', 'Payment'], S.reg.map(p => [p.name, p.occ, p.status, p.fine, p.pay])),
   finance: () => csv('transactions', ['Date', 'Description', 'Department', 'Type', 'Amount'], S.tx.map(t => [t.d, t.n, t.dept, t.t, t.a])),
-  employees: () => csv('employees', ['ID', 'Name', 'Role', 'Department'], EMP.map(e => [e.id, e.name, e.role, e.dept])),
+  employees: () => csv('employees', ['ID', 'Name', 'Role', 'Department'], EMP.filter(empOK).map(e => [e.id, e.name, e.role, e.dept])),
   election: () => csv('election', ['Candidate', 'Votes'], S.el.cands.map(c => [c.name, c.votes]))
 };
 function exportM() {
