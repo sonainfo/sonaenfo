@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1656,8 +1656,43 @@ V.election = () => {
           <div class="ballot-main"><b>${esc(x.name)}${i === 0 && tv ? ` ${ic('trophy', 'ic-inline')}<span class="sr">leading</span>` : ''}</b><span class="meter-track"><span class="meter-fill" style="width:${tv ? x.votes / tv * 100 : 0}%"></span></span><small>${tv ? (x.votes / tv * 100).toFixed(1) : 0}% of votes</small></div>
           <div class="ballot-votes">${e && El.open ? `<label class="sr" for="v${x.id}">Votes for ${esc(x.name)}</label><input id="v${x.id}" type="number" min="0" value="${x.votes}" onchange="elVote(${x.id},this.value)">` : `<b>${x.votes.toLocaleString('en-IN')}</b>`}<small>votes</small></div>
         </li>`).join('')}</ol>`,
-      `<span class="hint">${El.at ? 'Updated ' + esc(El.at) + ' by ' + esc(El.by) : 'No votes yet'}</span>${e && !El.open && !El.declared ? `<button class="btn btn-sm btn-gold" onclick="elDeclare()">${ic('trophy')}Declare result</button>` : ''}`);
+      `<span class="hint">${El.at ? 'Updated ' + esc(El.at) + ' by ' + esc(El.by) : 'No votes yet'}</span>${e && !El.open && !El.declared ? `<button class="btn btn-sm btn-gold" onclick="elDeclare()">${ic('trophy')}Declare result</button>` : ''}`) +
+    electionRegistration();
 };
+function electionRegistration() {
+  const nowDate = new Date();
+  const deadline = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 14, 0, 0, 0);
+  const closed = nowDate >= deadline;
+  let registrations = [];
+  try { registrations = JSON.parse(localStorage.getItem('sonainfo_election_team_regs') || '[]'); } catch (e) {}
+  return panel('Team registration',
+    `<div class="panel-body">
+      <div class="callout ${closed ? 'bad' : 'gold'}"><p><b>${closed ? 'Registration is closed.' : 'Hard deadline: today at 2:00 PM.'}</b> Each team must have exactly 5 members. Enter only the team name and team leader’s name.</p></div>
+      <form onsubmit="submitElectionTeam(event)" class="form-grid">
+        <div class="field"><label for="teamName">Team name</label><input id="teamName" name="teamName" maxlength="80" required ${closed ? 'disabled' : ''} placeholder="Enter your team name"></div>
+        <div class="field"><label for="teamLeader">Team leader’s name</label><input id="teamLeader" name="teamLeader" maxlength="80" required ${closed ? 'disabled' : ''} placeholder="Enter team leader’s name"></div>
+        <button class="btn btn-primary" type="submit" ${closed ? 'disabled' : ''}>Submit registration</button>
+      </form>
+      <p class="hint">Registration submissions are stored in this browser only in this demo. A shared live registration portal requires a connected database.</p>
+      ${registrations.length ? `<h3 class="sub-head">Registrations saved on this browser</h3><ul>${registrations.map(r => `<li><b>${esc(r.team)}</b> — ${esc(r.leader)}</li>`).join('')}</ul>` : ''}
+    </div>`);
+}
+function submitElectionTeam(event) {
+  event.preventDefault();
+  const deadline = new Date(); deadline.setHours(14, 0, 0, 0);
+  if (new Date() >= deadline) { toast('Registration deadline has passed.', 'bad'); render(view); return; }
+  const team = document.getElementById('teamName').value.trim();
+  const leader = document.getElementById('teamLeader').value.trim();
+  if (!team || !leader) { toast('Enter both team name and team leader name.', 'bad'); return; }
+  let registrations = [];
+  try { registrations = JSON.parse(localStorage.getItem('sonainfo_election_team_regs') || '[]'); } catch (e) {}
+  if (registrations.some(r => r.team.toLowerCase() === team.toLowerCase())) { toast('That team name is already registered in this browser.', 'bad'); return; }
+  registrations.push({ team, leader, submittedAt: new Date().toISOString() });
+  localStorage.setItem('sonainfo_election_team_regs', JSON.stringify(registrations));
+  log('Election team registration: ' + team);
+  render(view);
+  toast('Team registration saved in this browser.');
+}
 function elVote(id, v) {
   if (!can('electionedit')) { toast('Only the Election Committee can edit votes.', 'bad'); return; }
   if (!S.el.open) { toast('Voting is closed. Reopen it to edit.', 'bad'); return; }
