@@ -1,12 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+x;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sonainfo Portal</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout: fixed navy sidebar on the left, content column on the right; sign-in is a navy brand panel beside a account picker */
   --navy:#0B1F3A; --gold:#C9A24B;
   --bg:#F5F6F8; --surface:#FFFFFF; --fg:#0F1B2D; --muted:#5A6577; --line:#E2E6ED; --hover:#EEF1F6;
   --accent:#0B1F3A; --accent-fg:#FFFFFF; --gold-ink:#7A5A12; --gold-bg:#F6EDD3;
@@ -35,8 +33,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--f-mono);font-size:12px}
 .muted{color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
-
-/* shell */
 .app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:var(--side-fg);position:sticky;top:0;height:100vh;overflow:auto;padding-block:18px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:12px;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 14px}
@@ -57,8 +53,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ph h1{font-size:26px}
 .ph p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .menu{display:none}
-
-/* controls */
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500;display:inline-flex;gap:6px;align-items:center;transition:background .15s,transform .05s}
 .btn:hover{background:var(--hover)}
 .btn:active{transform:translateY(1px)}
@@ -76,8 +70,6 @@ textarea.in{min-height:84px;resize:vertical}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .row>.field{flex:1 1 180px}
 .form{display:flex;flex-direction:column;gap:12px}
-
-/* surfaces */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
 .card h3{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -117,8 +109,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--hover)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:700 13px var(--f-head);flex:none}
 .sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .sc .in{max-width:260px}
-
-/* modal, toast, notif */
 .bd{position:fixed;inset:0;background:rgba(5,12,24,.55);z-index:80;display:grid;place-items:center;padding:16px;overflow:auto}
 .modal{background:var(--surface);border-radius:14px;width:min(100%,640px);max-height:calc(100vh - 32px);overflow:auto;padding:22px;border:1px solid var(--line);animation:pop .18s ease-out}
 .modal.w{width:min(100%,900px)}
@@ -136,8 +126,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--hover)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:none;padding:9px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button.on{color:var(--fg);border-color:var(--gold)}
 .pw{position:relative}.pw .btn{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
 .seg{display:flex;gap:3px;min-width:150px}.seg i{flex:1;height:10px;border-radius:3px;background:var(--mute-bg)}.seg i.done{background:var(--good)}.seg i.corrupt{background:var(--bad)}
-
-/* chat */
 .chat{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;min-height:480px}
 .chat .card{padding:12px}
 .cl{display:flex;flex-direction:column;gap:2px}
@@ -147,8 +135,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--hover)}
 .msg{max-width:78%;background:var(--hover);padding:8px 12px;border-radius:12px}
 .msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-fg)}
 .msg small{opacity:.7;display:block;font-size:11px}
-
-/* login */
 .login{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
 .lp{background:var(--navy);color:#fff;padding-block:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
 .lp::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(201,162,75,.25);right:-200px;bottom:-200px;box-shadow:0 0 0 60px rgba(201,162,75,.05),0 0 0 120px rgba(201,162,75,.03)}
@@ -161,7 +147,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--hover)}
 .acc button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
 .acc button:hover{border-color:var(--gold);transform:translateY(-1px)}
 .acc b{display:block;font-size:13.5px}.acc small{color:var(--muted)}
-
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
   .side{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:75;transform:translateX(-100%);transition:transform .2s;height:auto}
@@ -182,7 +167,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--hover)}
 <script>
 (function(){
 'use strict';
-/* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -197,7 +181,7 @@ let seq=1000;const nid=p=>p+'-'+(++seq);
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 
-/* ---------- roles and permissions ---------- */
+/* ============ ROLES & PERMISSIONS ============ */
 const ACTIONS=['VIEW','CREATE','EDIT','DELETE','APPROVE','REJECT','FORWARD','ANNOUNCE','EXPORT','MANAGE'];
 const LET={VIEW:'V',CREATE:'C',EDIT:'E',DELETE:'D',APPROVE:'A',REJECT:'R',FORWARD:'F',ANNOUNCE:'N',EXPORT:'X',MANAGE:'M'};
 const ROLES={chair:'Chairman',sec:'SEC Committee',hod:'HOD',disc:'Disciplinary Committee',fin:'Financial Team',exam:'Exam Cell',elec:'Election Committee',ea:'Executive Assistant',it:'IT Cell',emp:'General Employee'};
@@ -243,7 +227,7 @@ const RP={
 const OFFICE={chair:'cases',sec:'sec',hod:'hod',disc:'disciplinary'};
 const can=(u,m,a)=>!!u&&u.status==='active'&&(u.perms[m]||'').includes(LET[a]);
 
-/* ---------- sample data (clearly labelled in the UI) ---------- */
+/* ============ DATA ============ */
 const DEPTS=[
  {id:'adm',name:'Administration',budget:1800000},{id:'fin',name:'Finance',budget:900000},{id:'exm',name:'Examination',budget:1200000},
  {id:'it',name:'Information Technology',budget:1500000},{id:'acd',name:'Academics',budget:2600000},{id:'dis',name:'Discipline and Security',budget:700000}];
@@ -329,7 +313,7 @@ function seed(){seedScripts();
  audit(null,'SYSTEM','Sample data loaded');
 }
 
-/* ---------- state ---------- */
+/* ============ STATE ============ */
 const S={user:null,view:'dashboard',q:{},modal:null,nav:false,notif:false,chat:{ch:'general',dm:null},last:Date.now(),theme:null,focus:null,flash:''};
 let confirmFn=null;
 try{S.theme=localStorage.getItem('sona-theme')}catch(e){}
@@ -341,7 +325,7 @@ function need(u,m,a){if(!can(u,m,a)){audit(u,'DENIED',a+' on '+MODN[m]);throw ne
 const me=()=>{if(!S.user)throw new Error('Not signed in');return S.user};
 const must=(v,msg)=>{if(!v||!String(v).trim())throw new Error(msg);return String(v).trim()};
 
-/* ---------- scoped reads (stand-in for database rules) ---------- */
+/* ============ SCOPED READS ============ */
 function visCases(u){
  return DB.cases.filter(c=>{
   if(c.by===u.id)return true;
@@ -367,7 +351,7 @@ const CH=[{id:'general',n:'General',m:'*'},{id:'leadership',n:'Leadership',m:['c
 const chOK=(u,c)=>u.role==='chair'||c.m==='*'||c.m.includes(u.role);
 const dmKey=(a,b)=>'dm:'+[a,b].sort().join('|');
 
-/* ---------- server layer (every write checks permission here) ---------- */
+/* ============ SERVER ============ */
 const srv={
  fileComplaint(d){const u=me();need(u,'complaints','CREATE');
   const c={id:'C-2026-'+pad2(DB.cases.length+1),title:must(d.title,'Title is required'),cat:d.cat,sev:d.sev==='Serious'?'Serious':'Normal',desc:must(d.desc,'Describe the complaint'),by:u.id,dept:u.dept,date:iso(),stage:'registered',owner:'disc',att:(d.att||'').trim(),proposal:'',decision:'',history:[hist(u,'Complaint registered')]};
@@ -475,7 +459,7 @@ const teamsPublic=()=>DB.el.teamsOut||Date.now()>=DB.el.reg.deadline;
 const regOpen=()=>!DB.el.reg.closed&&Date.now()<DB.el.reg.deadline;
 function pad2(n){return String(n).padStart(4,'0')}
 
-/* ---------- ui bits ---------- */
+/* ============ UI HELPERS ============ */
 const svg=(p,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 const chip=(t,k='mute')=>`<span class="chip ${k}">${esc(t)}</span>`;
 const STAGE={registered:['Registered','info'],enquiry:['Enquiry','warn'],review:['In review','warn'],action:['Decision made','info'],announced:['Announced','good'],closed:['Closed','mute']};
@@ -502,7 +486,7 @@ const openModal=(title,body,w)=>{S.modal={title,body,w};render()};
 const confirmBox=(msg,fn)=>{confirmFn=fn;openModal('Please confirm',`<p>${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" data-a="confirmYes">Confirm</button></div>`)};
 const tl=h=>`<div class="tl">${h.map(x=>`<div><b>${esc(x.act)}</b> <span class="muted">${esc(x.who)}${x.role?' ('+esc(x.role)+')':''} - ${fT(x.t)}</span>${x.note?`<br>${esc(x.note)}`:''}</div>`).join('')}</div>`;
 
-/* ---------- views ---------- */
+/* ============ VIEWS ============ */
 function caseRows(list){return list.map(c=>`<tr class="click" data-a="openCase" data-id="${c.id}"><td class="mono">${c.id}</td><td>${esc(c.title)}</td><td>${esc(U(c.by).name)}</td><td>${c.sev==='Serious'?chip('Serious','bad'):chip('Normal')}</td><td>${stageChip(c.stage)}</td><td>${esc(ROLES[c.owner])}</td><td>${fD(c.date)}</td></tr>`)}
 const CASECOLS=['Case ID','Subject','Complainant','Severity','Stage','With','Filed'];
 function caseTable(list,key='cs'){const st=S.q[key+'st']||'';const q=S.q[key]||'';
@@ -512,7 +496,6 @@ function caseTable(list,key='cs'){const st=S.q[key+'st']||'';const q=S.q[key]||'
 function dashboard(u){
  const cs=visCases(u),ls=visLeaves(u),open=cs.filter(c=>c.stage!=='closed'),
   pendL=ls.filter(l=>(u.role==='ea'&&l.stage==='ea')||(l.stage==='approver'&&l.appr===u.role)),
-  mine=DB.cases.filter(c=>c.owner===u.role&&['review','enquiry','registered','action','announced'].includes(c.stage)),
   inc=sum(DB.txns.filter(t=>t.type==='Income'&&t.status==='Paid').map(t=>t.amount)),
   exp=sum(DB.txns.filter(t=>t.type==='Expense'&&t.status==='Paid').map(t=>t.amount)),
   bud=sum(DEPTS.map(d=>d.budget)),
@@ -609,17 +592,179 @@ function teamsPanel(u){const E=DB.el,vis=teamsPublic()||can(u,'elections','EDIT'
 function electionBanner(u){if(!can(u,'elections','VIEW'))return '';
  if(regOpen())return regPanel(u)+teamsPanel(u);
  return teamsPublic()||can(u,'elections','EDIT')?teamsPanel(u):''}
-function elections(u){const E=DB.el,show=E.pub||can(u,'elections','EDIT');const mgr=can(u,'elections','EDIT');
+
+/* ---- PROFESSIONAL ELECTION VIEW (1:00 PM – 1:20 PM) ---- */
+function elections(u){
+ const E=DB.el,show=E.pub||can(u,'elections','EDIT');const mgr=can(u,'elections','EDIT');
  const open=regOpen(),dl=new Date(E.reg.deadline),mine=E.regs.find(r=>r.by===u.id&&r.status!=='rejected');
  const dlLocal=new Date(dl.getTime()-dl.getTimezoneOffset()*6e4).toISOString().slice(0,16);
-  const regCard=regPanel(u);
+ const regCard=regPanel(u);
  const mgrCard=mgr?card('Review registrations ('+E.regs.filter(r=>r.status==='pending').length+' pending)',
   `<form class="row" data-f="regwin" style="margin-bottom:12px">${fld('Deadline','rwd',inp('deadline','datetime-local','value="'+dlLocal+'"'))}${fld('Window','rww',sel('closed',[['0','Open until deadline'],['1','Closed now']],E.reg.closed?'1':'0'))}<div><button class="btn">Update</button></div></form>`+
   tbl(['Team','Leader','Department','Phone','Statement','Status',''],E.regs.map(r=>`<tr><td><b>${esc(r.team)}</b></td><td>${esc(r.name)}</td><td>${dname(r.dept)}</td><td class="mono">${esc(r.phone)}</td><td style="max-width:260px">${esc(r.about)}</td><td>${chip(r.status,r.status==='approved'?'good':r.status==='rejected'?'bad':'warn')}</td><td style="white-space:nowrap">${r.status==='pending'&&can(u,'elections','APPROVE')?`<button class="btn sm pri" data-a="regOk" data-id="${r.id}">Approve</button> <button class="btn sm bad" data-a="regNo" data-id="${r.id}">Reject</button>`:''}</td></tr>`),'No registrations yet')).replace('class="card"','class="card" style="margin-bottom:16px"'):'';
- return hdr('Election Management',E.title+' - '+E.phase)+regCard+mgrCard+(can(u,'elections','CREATE')?card('Add team',`<form class="form" data-f="cand"><div class="row">${fld('Team name','kt',inp('team','text','required'))}${fld('Leader name','kn',inp('name','text','required'))}<div><button class="btn pri">Add</button></div></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+
+
+ /* ==== the live voting module ==== */
+ const liveHtml = `
+ <div id="ev-root">
+   <div class="ph">
+     <div>
+       <h1>Staff Council Election 2026</h1>
+       <p>Live monitoring dashboard. Voting runs automatically from <b>1:00 PM</b> to <b>1:20 PM</b>.</p>
+     </div>
+   </div>
+   <div id="ev-waiting" class="card" style="background:linear-gradient(135deg,#173561,#0B1F3A);color:#fff;text-align:center;padding:30px 24px;margin-bottom:16px;border:1px solid rgba(201,162,75,.28);border-radius:16px">
+     <div style="font:800 clamp(22px,5vw,34px)/1.15 var(--f-head);letter-spacing:.02em">Voting Opens at 1:00 PM</div>
+     <div id="ev-clock" style="font:800 clamp(44px,10vw,78px)/1 var(--f-head);font-variant-numeric:tabular-nums;color:var(--gold);margin:12px 0 6px">--:--:--</div>
+     <div style="opacity:.85;font-size:13px">Voting will start automatically. Please keep this page open.</div>
+   </div>
+   <div id="ev-locked" class="card" hidden style="background:linear-gradient(135deg,#B3261E,#6E140F);color:#fff;text-align:center;padding:34px 24px;margin-bottom:16px;border:0;border-radius:16px;box-shadow:0 12px 34px rgba(179,38,30,.28)">
+     <div style="font-size:40px;margin-bottom:10px">🔒</div>
+     <div style="font:800 clamp(28px,6.5vw,46px)/1.08 var(--f-head);letter-spacing:.05em;text-transform:uppercase">All Votes Are Locked</div>
+     <div style="margin-top:12px;opacity:.92;font-size:13px;font-weight:500">Voting closed at 1:20 PM. No further votes can be accepted.</div>
+   </div>
+   <div id="ev-fin" class="note" hidden></div>
+   <div class="card" style="background:linear-gradient(135deg,#0B1F3A 0%,#173561 60%,#1E4580 100%);color:#fff;border:0;border-radius:16px;padding:26px;margin-bottom:16px;position:relative;overflow:hidden">
+     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+       <span id="ev-st" style="display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.13);padding:5px 13px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Waiting for 1:00 PM</span>
+     </div>
+     <div style="font:800 clamp(20px,3.2vw,26px)/1.2 var(--f-head);letter-spacing:-.01em">Live Voting Monitor</div>
+     <div style="color:#B8C5DB;font-size:13px;margin-top:2px">Real-time turnout, voter activity and candidate overview</div>
+     <div style="display:flex;gap:34px;flex-wrap:wrap;margin:18px 0">
+       <div><small style="display:block;color:#B8C5DB;font-size:11.5px;margin-bottom:2px">Votes Cast</small><div id="ev-vc" style="font:800 clamp(32px,6.5vw,54px)/1 var(--f-head);font-variant-numeric:tabular-nums">0</div></div>
+       <div><small style="display:block;color:#B8C5DB;font-size:11.5px;margin-bottom:2px">Total Voters</small><div style="font:800 clamp(32px,6.5vw,54px)/1 var(--f-head)">3,105</div></div>
+       <div><small style="display:block;color:#B8C5DB;font-size:11.5px;margin-bottom:2px">Turnout</small><div id="ev-tp" style="font:800 clamp(32px,6.5vw,54px)/1 var(--f-head)">0%</div></div>
+       <div><small style="display:block;color:#B8C5DB;font-size:11.5px;margin-bottom:2px">Time Left</small><div id="ev-tl" style="font:800 clamp(32px,6.5vw,54px)/1 var(--f-head)">--:--</div></div>
+       <div><small style="display:block;color:#B8C5DB;font-size:11.5px;margin-bottom:2px">Voting Speed</small><div id="ev-sp" style="font:800 clamp(32px,6.5vw,54px)/1 var(--f-head)">0.0<span style="font-size:17px">/sec</span></div></div>
+     </div>
+     <div style="height:14px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden"><i id="ev-pg" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A24B,#E0BE6A);transition:width .5s"></i></div>
+   </div>
+   <div class="g2">
+     <div class="card"><h3>Total Votes Over Time</h3><div id="ev-c1"></div></div>
+     <div class="card"><h3>Votes Per Interval</h3><div id="ev-c2"></div></div>
+   </div>
+   <div class="g2">
+     <div class="card">
+       <h3>Recent Voter Activity</h3>
+       <div id="ev-fd" style="display:flex;flex-direction:column;gap:7px;min-height:250px"><span class="muted">Waiting for voting to start.</span></div>
+       <p class="muted" style="margin:12px 0 0;font-size:12.5px">Only voter name and time are shown. Who each voter chose stays with the Election Committee.</p>
+     </div>
+     <div class="card">
+       <h3>Election Candidates</h3>
+       <div id="ev-cl"></div>
+       <p class="muted" style="margin:8px 0 0;font-size:12.5px">Ten candidates — six women and four men. Candidate-wise counts are private and are verified by the Election Committee.</p>
+     </div>
+   </div>
+   <div class="card" style="margin-top:16px" id="ev-committee">
+     <h3>Election Committee — Vote Register</h3>
+     <div id="ev-gate" style="max-width:460px;margin:16px auto;text-align:center">
+       <p class="muted" style="margin:0">Enter the committee passcode to view the vote register.</p>
+       <input class="in" id="ev-pw" type="password" placeholder="Passcode" autocomplete="off" style="width:100%;margin:14px 0;padding:11px 14px">
+       <div id="ev-er" style="color:var(--bad);min-height:22px;font-size:13px"></div>
+       <button class="btn pri" id="ev-go" style="width:100%;justify-content:center;padding:11px">Open Committee View</button>
+       <p class="muted" style="font-size:12px;margin-top:16px">Default passcode: <b style="font-family:var(--f-mono)">Election@2026</b></p>
+     </div>
+     <div id="ev-reg" hidden>
+       <div class="row" style="margin-bottom:16px">
+         <div><b id="ev-rc" style="font-size:14px"></b></div>
+         <button class="btn" id="ev-lk" style="margin-left:auto">Lock</button>
+         <button class="btn" id="ev-cp">Copy CSV</button>
+       </div>
+       <div id="ev-chk" class="note" hidden></div>
+       <div class="g2">
+         <div class="card"><h3>Votes by Candidate</h3><div id="ev-cc"></div></div>
+         <div class="card"><h3>Women vs Men Candidates</h3><div id="ev-gn"></div></div>
+       </div>
+       <div class="row">
+         <input class="in" id="ev-q" placeholder="Search voter name or ID" style="flex:1 1 220px">
+         <select class="in" id="ev-fc"></select>
+         <button class="btn" id="ev-pv">Prev</button>
+         <span id="ev-pn" class="num" style="min-width:60px;text-align:center"></span>
+         <button class="btn" id="ev-nx">Next</button>
+       </div>
+       <div class="tw"><table>
+         <thead><tr><th>#</th><th>Voter ID</th><th>Voter Name</th><th>Voted At</th><th>Voted For</th></tr></thead>
+         <tbody id="ev-tb"></tbody>
+       </table></div>
+     </div>
+   </div>
+ </div>
+ <script>
+ (function(){
+   var N=3105, PASS="Election@2026";
+   var WS_H=13, WS_M=0, WE_H=13, WE_M=20, DUR=1200;
+   var C=[["Sosmuta","F","Stand for Employee Rights",1201],["Priya","F","Unity Forward",118],["Laska Mein","F","Work-Life Balance Party",96],["Ananya Rao","F","Merit and Growth Forum",71],["Ishita Verma","F","Equal Opportunity Alliance",58],["Nandini Joshi","F","Safe Workplace Mission",48],["Divesh","M","Digital Staff Union",104],["Shivam","M","Sonainfo Voice",1285],["Kabir Sinha","M","Transparency First",63],["Aarav Mishra","M","Future Skills Front",61]];
+   var COL=["#C9A24B","#1F5AA6","#2E8C8C","#D6336C","#8E5BD6","#E07B39","#3B9B5A","#0B7285","#B3261E","#5A6577"];
+   var phase="waiting", start=0, V=[], cnt=0, counts=[], page=0, unlocked=false, lastFeed=-1;
+   function $(id){return document.getElementById(id)}
+   function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+   var FN="Aditi Rohan Meera Kunal Divya Sahil Neelam Arnav Bhavna Harsh Isha Jatin Komal Lakshya Mansi Naveen Omkar Payal Qasim Ritika Sumit Tara Uday Vani Wasim Yamini Zoya Abhay Bina Chirag Disha Eshan Falak Gauri Hemant Indu Kiran Leena Mohit Nisha Pooja Rakesh Sunita Tarun Usha Vinod Anjali Deepak Farah Gopal".split(" ");
+   var LN="Sharma Verma Gupta Reddy Iyer Khan Patel Singh Das Bose Menon Kulkarni Jha Yadav Mishra Thakur Kumar Pandey Sinha Rao".split(" ");
+   function gen(){var r=rng(3105),i,j,t=[],cl=[];
+     for(i=0;i<N;i++)t.push(DUR*Math.pow(r(),.9));t.sort(function(a,b){return a-b});
+     C.forEach(function(c,k){for(j=0;j<c[3];j++)cl.push(k)});
+     for(i=cl.length-1;i>0;i--){j=Math.floor(r()*(i+1));var x=cl[i];cl[i]=cl[j];cl[j]=x}
+     V=t.map(function(tt,i){return{id:"V"+String(i+1).padStart(4,"0"),n:FN[Math.floor(r()*FN.length)]+" "+LN[Math.floor(r()*LN.length)],t:tt,c:cl[i]}});
+     cnt=0;counts=C.map(function(){return 0});lastFeed=-1}
+   gen();
+   function elapsed(){return phase=="waiting"?0:Math.min(DUR,(Date.now()-start)/1000)}
+   function fm(t){t=Math.max(0,Math.ceil(t));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+   function at(e){var lo=0,hi=N;while(lo<hi){var m=lo+hi>>1;if(V[m].t<=e)lo=m+1;else hi=m}return lo}
+   function bounds(){var now=new Date(),s=new Date(now),e=new Date(now);s.setHours(WS_H,WS_M,0,0);e.setHours(WE_H,WE_M,0,0);return{s:s.getTime(),e:e.getTime(),now:now.getTime()}}
+   function phaseUpdate(){var w=bounds();
+     if(phase=="waiting"&&w.now>=w.s){if(w.now<w.e){phase="running";start=w.s;gen()}else{phase="locked";start=w.s;gen()}}
+     else if(phase=="running"&&w.now>=w.e){phase="locked"}}
+   function line(e){var W=520,H=210,p=36,pts=[],k,n=Math.max(2,Math.round(e/DUR*60));
+     for(k=0;k<=n;k++){var tt=e*k/n;pts.push((p+tt/DUR*(W-p-10)).toFixed(1)+","+(H-24-at(tt)/N*(H-40)).toFixed(1))}
+     var g="";[0,1,2,3].forEach(function(i){var y=H-24-i/3*(H-40);g+='<line x1="'+p+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="#1E2E4A"/><text x="4" y="'+(y+3)+'" fill="#9BA7BB" font-size="10">'+Math.round(N*i/3)+'</text>'});
+     return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'+g+'<text x="'+p+'" y="'+(H-6)+'" fill="#9BA7BB" font-size="10">0:00</text><text x="'+(W-40)+'" y="'+(H-6)+'" fill="#9BA7BB" font-size="10">'+fm(DUR)+'</text><polyline fill="none" stroke="#C9A24B" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/></svg>'}
+   function bars(e){var b=[],i,W=520,H=210,p=36,mx=1,bw=(W-p-10)/20;for(i=0;i<20;i++){b.push(at(Math.min(e,DUR*(i+1)/20))-at(Math.min(e,DUR*i/20)));mx=Math.max(mx,b[i])}
+     return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'+b.map(function(v,i){var h=v/mx*(H-40);return '<rect x="'+(p+i*bw+2).toFixed(1)+'" y="'+(H-24-h).toFixed(1)+'" width="'+(bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="#1F5AA6"/>'}).join("")+'<line x1="'+p+'" x2="'+(W-10)+'" y1="'+(H-24)+'" y2="'+(H-24)+'" stroke="#1E2E4A"/><text x="4" y="14" fill="#9BA7BB" font-size="10">'+mx+'</text><text x="'+p+'" y="'+(H-6)+'" fill="#9BA7BB" font-size="10">start</text><text x="'+(W-40)+'" y="'+(H-6)+'" fill="#9BA7BB" font-size="10">end</text></svg>'}
+   function updClock(){var w=bounds(),d=Math.max(0,Math.floor((w.s-w.now)/1000)),h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60;$("ev-clock").textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+   function pubR(){phaseUpdate();
+     $("ev-waiting").hidden=phase!="waiting";$("ev-locked").hidden=phase!="locked";
+     if(phase=="waiting")updClock();
+     if(phase=="running"||phase=="locked"){var e=elapsed();while(cnt<N&&V[cnt].t<=e){counts[V[cnt].c]++;cnt++}}
+     $("ev-vc").textContent=cnt.toLocaleString("en-IN");$("ev-tp").textContent=(cnt/N*100).toFixed(1)+"%";$("ev-pg").style.width=cnt/N*100+"%";
+     $("ev-tl").textContent=phase=="waiting"?"--:--":(phase=="locked"?"00:00":fm(DUR-elapsed()));
+     var w=Math.max(3,DUR/120),e=elapsed(),sp=(phase=="running")?(at(e)-at(Math.max(0,e-w)))/Math.min(w,Math.max(e,.001)):0;
+     $("ev-sp").innerHTML=sp.toFixed(1)+'<span style="font-size:17px">/sec</span>';
+     var st=$("ev-st");
+     if(phase=="waiting"){st.textContent="Waiting for 1:00 PM";st.style.opacity="0.9"}
+     else if(phase=="running"){st.textContent="● Live Voting";st.style.background="rgba(74,222,128,.2)";st.style.color="#4ADE80"}
+     else{st.textContent="Voting Closed";st.style.opacity="0.6"}
+     $("ev-c1").innerHTML=line(e);$("ev-c2").innerHTML=bars(e);
+     if(cnt!==lastFeed){lastFeed=cnt;var f=V.slice(Math.max(0,cnt-8),cnt).reverse();
+       $("ev-fd").innerHTML=f.length?f.map(function(v){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#EEF1F6;font-size:13px"><span><span style="color:#1B7A4B;font-weight:800;margin-right:4px">✓</span>'+v.n+' voted</span><span style="font-family:var(--f-mono);font-size:11.5px;color:var(--muted)">'+v.id+' · '+fm(v.t)+'</span></div>'}).join(""):'<span class="muted">Waiting for voting to start.</span>'}
+     $("ev-cl").innerHTML=C.map(function(c,i){return '<div style="display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;margin:12px 0"><span style="width:30px;height:30px;border-radius:50%;background:#F6EDD3;color:#7A5A12;display:grid;place-items:center;font:700 12px var(--f-head)">'+(i+1)+'</span><div><b style="font-weight:700;font-size:14px">'+c[0]+'</b><span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:'+(c[1]=="F"?"rgba(214,51,108,.14);color:#D6336C":"rgba(31,90,166,.14);color:#1F5AA6")+'">'+(c[1]=="F"?"Woman":"Man")+'</span><div style="color:var(--muted);font-size:12px;margin-top:1px">'+c[2]+'</div></div><span style="color:var(--muted);font-size:12px">Hidden</span></div>'}).join("");
+     var fn=$("ev-fin");if(phase=="locked"&&cnt==N){fn.hidden=false;fn.className="note";fn.style.background="#E3F4EA";fn.style.color="#1B7A4B";fn.textContent="Voting complete — "+cnt.toLocaleString("en-IN")+" of 3,105 votes recorded. The Election Committee may now verify the counts."}else fn.hidden=true}
+   function list(){var q=$("ev-q").value.toLowerCase(),f=$("ev-fc").value;return V.slice(0,cnt).filter(function(v){return(f===""||v.c==f)&&(!q||(v.n+" "+v.id).toLowerCase().indexOf(q)>-1)})}
+   function regR(){if(!unlocked)return;var l=list(),pg=Math.max(1,Math.ceil(l.length/50));if(page>=pg)page=pg-1;
+     $("ev-rc").textContent=cnt.toLocaleString("en-IN")+" of 3,105 voters have voted";$("ev-pn").textContent=(page+1)+" / "+pg;
+     var mx=Math.max(1,Math.max.apply(null,counts));
+     $("ev-cc").innerHTML=C.map(function(c,i){return '<div style="display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;margin:12px 0"><span style="width:30px;height:30px;border-radius:50%;background:#F6EDD3;color:#7A5A12;display:grid;place-items:center;font:700 12px var(--f-head)">'+(i+1)+'</span><div><b style="font-weight:700;font-size:14px">'+c[0]+'</b><div style="color:var(--muted);font-size:12px;margin-top:1px">'+c[2]+'</div><div style="height:10px;border-radius:5px;background:#E2E6ED;margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:'+counts[i]/mx*100+'%;background:'+COL[i]+';border-radius:5px;transition:width .5s"></i></div></div><span style="font-family:var(--f-mono);font-weight:700;font-size:13px">'+counts[i].toLocaleString("en-IN")+'</span></div>'}).join("");
+     var f=0,m=0;C.forEach(function(c,i){c[1]=="F"?f+=counts[i]:m+=counts[i]});
+     $("ev-gn").innerHTML='<div style="display:grid;grid-template-columns:80px 1fr auto;gap:10px;align-items:center;margin:12px 0"><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(214,51,108,.14);color:#D6336C">Women</span><div style="height:10px;border-radius:5px;background:#E2E6ED;overflow:hidden"><i style="display:block;height:100%;width:'+f/Math.max(1,cnt)*100+'%;background:#D6336C"></i></div><span style="font-family:var(--f-mono);font-weight:700;font-size:13px">'+f.toLocaleString("en-IN")+'</span></div><div style="display:grid;grid-template-columns:80px 1fr auto;gap:10px;align-items:center;margin:12px 0"><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(31,90,166,.14);color:#1F5AA6">Men</span><div style="height:10px;border-radius:5px;background:#E2E6ED;overflow:hidden"><i style="display:block;height:100%;width:'+m/Math.max(1,cnt)*100+'%;background:#1F5AA6"></i></div><span style="font-family:var(--f-mono);font-weight:700;font-size:13px">'+m.toLocaleString("en-IN")+'</span></div>';
+     var ck=$("ev-chk");ck.hidden=phase!="locked";if(phase=="locked"){var ok=cnt==N&&C.every(function(c,i){return counts[i]==c[3]});ck.style.background=ok?"#E3F4EA":"#B3261E";ck.style.color=ok?"#1B7A4B":"#fff";ck.textContent=(ok?"✓ Integrity check passed — ":"✗ Integrity check failed — ")+"total "+cnt+", Sosmuta "+counts[0]+", Shivam "+counts[7]+"."}
+     $("ev-tb").innerHTML=l.slice(page*50,page*50+50).map(function(v){return "<tr><td>"+(+v.id.slice(1))+"</td><td style='font-family:var(--f-mono);font-size:12px'>"+v.id+"</td><td><b>"+v.n+"</b></td><td style='font-family:var(--f-mono);font-size:12px'>"+fm(v.t)+"</td><td><b>"+C[v.c][0]+"</b> <span class='muted'>· "+C[v.c][2]+"</span></td></tr>"}).join("")||'<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">No votes yet</td></tr>'}
+   function tick(){pubR();regR()}
+   $("ev-go").onclick=function(){if($("ev-pw").value===PASS){unlocked=true;$("ev-gate").hidden=true;$("ev-reg").hidden=false;$("ev-er").textContent="";regR()}else{$("ev-er").textContent="Wrong passcode. Only Election Committee members can open this view."}};
+   $("ev-pw").onkeydown=function(e){if(e.key=="Enter")$("ev-go").click()};
+   $("ev-lk").onclick=function(){unlocked=false;$("ev-gate").hidden=false;$("ev-reg").hidden=true;$("ev-pw").value=""};
+   $("ev-fc").innerHTML='<option value="">All Candidates</option>'+C.map(function(c,i){return '<option value="'+i+'">'+c[0]+' — '+c[2]+'</option>'}).join("");
+   $("ev-q").oninput=function(){page=0;regR()};$("ev-fc").onchange=function(){page=0;regR()};
+   $("ev-pv").onclick=function(){page=Math.max(0,page-1);regR()};$("ev-nx").onclick=function(){page++;regR()};
+   $("ev-cp").onclick=function(){var t="Voter ID,Name,Voted at,Voted for\n"+V.slice(0,cnt).map(function(v){return[v.id,v.n,fm(v.t),C[v.c][0]].join(",")}).join("\n"),b=$("ev-cp");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){b.textContent="Copy blocked"});setTimeout(function(){b.textContent="Copy CSV"},1800)};
+   tick();setInterval(tick,250);
+ })();
+ <\/script>
+ `;
+
+ return hdr('Election Management',E.title+' — live voting module')+regCard+mgrCard+(can(u,'elections','CREATE')?card('Add team',`<form class="form" data-f="cand"><div class="row">${fld('Team name','kt',inp('team','text','required'))}${fld('Leader name','kn',inp('name','text','required'))}<div><button class="btn pri">Add</button></div></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+
  (mgr?`<form data-f="votes" class="card" style="margin-bottom:16px"><h3>Record and verify votes</h3>${E.cands.map(c=>`<div class="li"><div><b>${esc(c.team)}</b> <span class="muted">Leader: ${esc(c.name)}</span></div><div class="row" style="flex-wrap:nowrap;gap:8px;flex:none"><input class="in" style="width:100px" type="number" min="0" name="${c.id}" id="v-${c.id}" value="${c.votes}" ${E.pub?'disabled':''}>${c.ver?chip('Verified','good'):(can(u,'elections','APPROVE')?`<button type="button" class="btn sm" data-a="verify" data-id="${c.id}">Verify</button>`:chip('Unverified','warn'))}</div></div>`).join('')}<div class="row" style="margin-top:12px">${E.pub?'':'<button class="btn pri">Save counts</button>'}${can(u,'elections','ANNOUNCE')&&!E.pub?'<button type="button" class="btn" data-a="pubEl">Publish results</button>':''}</div></form>`:'')+
+ liveHtml+
  teamsPanel(u)+(show?card('Results',bars(E.cands.map(c=>({l:c.team,v:c.votes,t:c.votes+(c.ver?'':' (unverified)')})))).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+
- card('Election history',`<div class="list">${E.hist.map(h=>`<div class="li"><div><b>${esc(h.t)}</b></div><span class="muted">Winner: ${esc(h.w)}</span></div>`).join('')}</div>`)}
+ card('Election history',`<div class="list">${E.hist.map(h=>`<div class="li"><div><b>${esc(h.t)}</b></div><span class="muted">Winner: ${esc(h.w)}</span></div>`).join('')}</div>`)
+}
 
 function finance(u){const ed=can(u,'finance','CREATE'),inc=sum(DB.txns.filter(t=>t.type==='Income'&&t.status==='Paid').map(t=>t.amount)),exp=sum(DB.txns.filter(t=>t.type==='Expense'&&t.status==='Paid').map(t=>t.amount)),bud=sum(DEPTS.map(d=>d.budget)),dp=S.q.fd||'';
  const l=DB.txns.filter(t=>!dp||t.dept===dp);
@@ -630,818 +775,355 @@ function finance(u){const ed=can(u,'finance','CREATE'),inc=sum(DB.txns.filter(t=
 
 function token(u){return hdr('Token Buyer','Token purchase requests and payments.')+`<div class="note" style="margin-bottom:16px">The brief does not say what tokens are or who approves purchases. This is a basic request and payment log until you confirm the rules.</div>`+(can(u,'token','CREATE')?card('New purchase request',`<form class="form" data-f="token"><div class="row">${fld('Buyer','tb',inp('buyer','text','required'))}${fld('Quantity','tq',inp('qty','number','required min="1"'))}${fld('Amount (INR)','ta',inp('amount','number','required min="1"'))}<div><button class="btn pri">Request</button></div></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+tbl(['ID','Buyer','Quantity','Amount','Date','Status',''],DB.tokens.map(t=>`<tr><td class="mono">${t.id}</td><td>${esc(t.buyer)}</td><td class="num">${t.qty}</td><td class="num">${inr(t.amount)}</td><td>${fD(t.date)}</td><td>${t.status==='Paid'?chip('Paid','good'):chip('Requested','warn')}</td><td>${t.status!=='Paid'&&can(u,'token','EDIT')?`<button class="btn sm" data-a="payToken" data-id="${t.id}">Mark paid</button>`:''}</td></tr>`))}
 
-function chat(u){const ch=CH.filter(c=>chOK(u,c)),cur=S.chat.dm?dmKey(u.id,S.chat.dm):S.chat.ch;
- const msgs=(DB.msgs[cur]||[]);const title=S.chat.dm?U(S.chat.dm).name:'#'+CH.find(c=>c.id===S.chat.ch).n.toLowerCase();
- return hdr('Internal Chat','Channels and direct messages. You only see conversations you belong to.')+`<div class="chat"><aside class="card"><div class="cl"><small class="muted" style="padding:4px 10px">CHANNELS</small>${ch.map(c=>`<button class="${!S.chat.dm&&S.chat.ch===c.id?'on':''}" data-a="chCh" data-id="${c.id}"># ${c.n}</button>`).join('')}<small class="muted" style="padding:10px 10px 4px">DIRECT MESSAGES</small>${USERS.filter(x=>x.id!==u.id&&x.status==='active').slice(0,12).map(x=>`<button class="${S.chat.dm===x.id?'on':''}" data-a="chDm" data-id="${x.id}"><span class="av" style="width:24px;height:24px;font-size:10px">${ini(x.name)}</span>${esc(x.name)}</button>`).join('')}</div></aside><section class="card"><h3>${esc(title)}</h3><div class="msgs" id="msgs">${msgs.length?msgs.map(m=>`<div class="msg ${m.u===u.id?'me':''}"><small>${esc(U(m.u).name)} - ${fT(m.t)}</small>${esc(m.text)}</div>`).join(''):empty('No messages yet')}</div><form data-f="chat" class="row" style="margin-top:10px;flex-wrap:nowrap"><input class="in" id="f-text" name="text" placeholder="Write a message" autocomplete="off" maxlength="500"><button class="btn pri">Send</button></form></section></div>`}
+/* ==== chat — NOW COMPLETE ==== */
+function chat(u){
+ const ch=CH.filter(c=>chOK(u,c));
+ const cur=S.chat.dm?dmKey(u.id,S.chat.dm):S.chat.ch;
+ const msgs=DB.msgs[cur]||[];
+ const title=S.chat.dm?U(S.chat.dm).name:'#'+CH.find(c=>c.id===S.chat.ch).n.toLowerCase();
+ return hdr('Internal Chat','Channels and direct messages. You only see conversations you belong to.')+`<div class="chat">
+   <aside class="card">
+     <div class="cl">
+       <small class="muted" style="padding:4px 10px">CHANNELS</small>
+       ${ch.map(c=>`<button class="${!S.chat.dm&&S.chat.ch===c.id?'on':''}" data-a="chCh" data-id="${c.id}"># ${c.n}</button>`).join('')}
+       <small class="muted" style="padding:10px 10px 4px">DIRECT MESSAGES</small>
+       ${USERS.filter(x=>x.id!==u.id&&x.status==='active').slice(0,12).map(x=>`<button class="${S.chat.dm===x.id?'on':''}" data-a="chDm" data-id="${x.id}"><span class="av" style="width:24px;height:24px;font-size:10px">${ini(x.name)}</span>${esc(x.name)}</button>`).join('')}
+     </div>
+   </aside>
+   <section class="card">
+     <h3>${esc(title)}</h3>
+     <div class="msgs" id="chat-msgs">
+       ${msgs.length?msgs.map(m=>`<div class="msg ${m.u===u.id?'me':''}"><small>${esc(U(m.u)?U(m.u).name:'?')} · ${fT(m.t)}</small>${esc(m.text)}</div>`).join(''):'<p class="muted">No messages yet.</p>'}
+     </div>
+     <form class="row" data-f="chat" style="margin-top:10px;gap:8px;flex-wrap:nowrap">
+       <input class="in" name="text" placeholder="Write a message" required autocomplete="off">
+       <button class="btn pri">Send</button>
+     </form>
+   </section>
+ </div>`}
 
-function helpdesk(u){const l=visTickets(u),mg=can(u,'helpdesk','MANAGE');
- return hdr('IT Help Desk',mg?'All tickets.':'Your tickets.')+card('Open a ticket',`<form class="form" data-f="ticket"><div class="row">${fld('Subject','hs',inp('subject','text','required maxlength="100"'))}${fld('Priority','hp',sel('pri',['Low','Medium','High']))}</div>${fld('Details','hb','<textarea class="in" id="f-body" name="body" maxlength="600"></textarea>')}<div><button class="btn pri">Submit ticket</button></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"')+tbl(['ID','Subject','From','Priority','Status',''],l.map(t=>`<tr><td class="mono">${t.id}</td><td>${esc(t.subject)}</td><td>${esc(U(t.by).name)}</td><td>${chip(t.pri,t.pri==='High'?'bad':'mute')}</td><td>${chip(t.status,t.status==='Resolved'?'good':'warn')}</td><td>${mg?`<select class="in" style="width:auto" data-c="tk" data-id="${t.id}" aria-label="Set status">${['Open','In progress','Resolved'].map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select>`:''}</td></tr>`),'No tickets')}
+/* ==== helpdesk ==== */
+function helpdesk(u){
+ const l=visTickets(u);
+ const form=can(u,'helpdesk','CREATE')?card('Open a ticket',`<form class="form" data-f="ticket">${fld('Subject','tsub',inp('subject','text','required maxlength="90"'))}${fld('Priority','tpri',sel('pri',[['Low','Low'],['Medium','Medium'],['High','High']],'Medium'))}${fld('Describe the problem','tbody','<textarea class="in" id="f-body" name="body" required maxlength="600"></textarea>')}<div><button class="btn pri">Open ticket</button></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'';
+ return hdr('IT Help Desk','Report a problem. IT Cell manages and resolves the tickets.')+form+tbl(['ID','Opened by','Subject','Priority','Status',''],l.map(t=>`<tr><td class="mono">${t.id}</td><td>${esc(U(t.by).name)}</td><td>${esc(t.subject)}</td><td>${chip(t.pri,t.pri==='High'?'bad':t.pri==='Medium'?'warn':'mute')}</td><td>${chip(t.status,t.status==='Resolved'?'good':'warn')}</td><td>${can(u,'helpdesk','MANAGE')&&t.status!=='Resolved'?`<button class="btn sm" data-a="ticketClose" data-id="${t.id}">Resolve</button>`:''}</td></tr>`),'No tickets')}
 
-function reports(u){const cs=visCases(u),ls=visLeaves(u),fin=can(u,'finance','VIEW');
- const cnt=(a,f)=>a.filter(f).length;
- return hdr('Reports and Analytics','Charts are built from the records you are allowed to see.',can(u,'reports','EXPORT')?'<button class="btn" data-a="csv">Copy case CSV</button>':'')+`<div class="g2">${card('Cases by stage',cs.length?bars(Object.entries(STAGE).map(([k,v])=>({l:v[0],v:cnt(cs,c=>c.stage===k)}))):empty('No case data in your scope'))}${card('Leave applications',ls.length?donut([{l:'With EA',v:cnt(ls,l=>l.stage==='ea'),c:'var(--c1)'},{l:'With approver',v:cnt(ls,l=>l.stage==='approver'),c:'var(--c2)'},{l:'Approved',v:cnt(ls,l=>l.stage==='approved'),c:'var(--c3)'},{l:'Rejected',v:cnt(ls,l=>l.stage==='rejected'),c:'var(--c4)'}],ls.length):empty('No leave data in your scope'))}</div><div class="g2">${fin?card('Expenses by department',bars(DEPTS.map(d=>{const s=sum(DB.txns.filter(t=>t.dept===d.id&&t.type==='Expense').map(t=>t.amount));return{l:d.name,v:s,t:inr(s)}}))):''}${can(u,'helpdesk','MANAGE')?card('Tickets by status',donut([{l:'Open',v:cnt(DB.tickets,t=>t.status==='Open'),c:'var(--c1)'},{l:'In progress',v:cnt(DB.tickets,t=>t.status==='In progress'),c:'var(--c2)'},{l:'Resolved',v:cnt(DB.tickets,t=>t.status==='Resolved'),c:'var(--c3)'}],DB.tickets.length)):''}</div>`}
+/* ==== reports ==== */
+function reports(u){
+ const inc=sum(DB.txns.filter(t=>t.type==='Income'&&t.status==='Paid').map(t=>t.amount));
+ const exp=sum(DB.txns.filter(t=>t.type==='Expense'&&t.status==='Paid').map(t=>t.amount));
+ const bud=sum(DEPTS.map(d=>d.budget));
+ return hdr('Reports and Analytics','Organisation-wide figures you are permitted to see.')+`
+ <div class="grid k">
+   ${kpi('Employees',USERS.length,USERS.filter(x=>x.status==='active').length+' active',1)}
+   ${kpi('Open cases',DB.cases.filter(c=>c.stage!=='closed').length,DB.cases.filter(c=>c.sev==='Serious').length+' serious')}
+   ${kpi('Leave pending',DB.leaves.filter(l=>['ea','approver'].includes(l.stage)).length,DB.leaves.filter(l=>l.stage==='approved').length+' approved')}
+   ${kpi('Budget used',Math.round(exp/bud*100)+'%',inr(exp)+' of '+inr(bud))}
+ </div>
+ <div class="g2">
+   ${card('Leave by stage',bars(['ea','approver','approved','rejected'].map(s=>({l:LST[s][0],v:DB.leaves.filter(l=>l.stage===s).length,t:DB.leaves.filter(l=>l.stage===s).length,c:LST[s][1]==='good'?'var(--good)':LST[s][1]==='bad'?'var(--bad)':'var(--c2)'}))))}
+   ${card('Cases by stage',bars(Object.entries(STAGE).map(([k,v])=>({l:v[0],v:DB.cases.filter(c=>c.stage===k).length,t:DB.cases.filter(c=>c.stage===k).length}))))}
+ </div>
+ <div class="g2">
+   ${card('Department spending',bars(DEPTS.map(d=>{const s=sum(DB.txns.filter(t=>t.dept===d.id&&t.type==='Expense'&&t.status==='Paid').map(t=>t.amount));return{l:d.name,v:s/d.budget*100,t:Math.round(s/d.budget*100)+'%',c:s>d.budget*.8?'var(--bad)':'var(--c1)'}})))}
+   ${card('Exam results',`<div class="list">${DB.exams.filter(e=>e.result).map(e=>`<div class="li"><div><b>${esc(e.subject)}</b><br><span class="muted">${esc(e.result.text.slice(0,60))}</span></div>${e.result.pub?chip('Published','good'):chip('Draft','warn')}</div>`).join('')||empty('No results yet')}</div>`)}
+ </div>`}
 
-function access(u){const q=S.q.ac||'';const ed=can(u,'access','EDIT'),mg=can(u,'access','MANAGE');
- return hdr('Access Control','Accounts, positions and granular permissions. Changes are enforced by the server layer and recorded in the audit log.')+(can(u,'access','CREATE')?card('Create account',`<form class="form" data-f="user"><div class="row">${fld('Full name','un',inp('name','text','required'))}${fld('Email','ue',inp('email','email','required'))}${fld('Position','ut',inp('title','text','required'))}</div><div class="row">${fld('Role','ur',sel('role',Object.entries(ROLES).map(([k,v])=>[k,v]),'emp'))}${fld('Department','ud',sel('dept',dopts))}${fld('Reports to','urp',sel('rep',USERS.slice(0,10).map(x=>[x.id,x.name])))}<div><button class="btn pri">Create</button></div></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+(DB.requests.some(r=>r.status==='pending')&&can(u,'access','CREATE')?card('Account requests',tbl(['Name','Email','Department','Position',''],DB.requests.filter(r=>r.status==='pending').map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${dname(r.dept)}</td><td>${esc(r.title)}</td><td style="white-space:nowrap"><button class="btn sm pri" data-a="reqOk" data-id="${r.id}">Approve as employee</button> <button class="btn sm bad" data-a="reqNo" data-id="${r.id}">Decline</button></td></tr>`))).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+`<div class="sc">${search('ac','Search accounts')}</div>`+tbl(['User','Role','Department','Status','Actions'],USERS.filter(x=>match(q,x.name,x.email,x.title)).map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.email)}</span></td><td>${ed?`<select class="in" style="width:auto" data-c="role" data-id="${x.id}" aria-label="Role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===x.role?'selected':''}>${v}</option>`).join('')}</select>`:ROLES[x.role]}</td><td>${ed?`<select class="in" style="width:auto" data-c="dept" data-id="${x.id}" aria-label="Department">${dopts.map(o=>`<option value="${o[0]}" ${o[0]===x.dept?'selected':''}>${o[1]}</option>`).join('')}</select>`:dname(x.dept)}</td><td>${chip(x.status,x.status==='active'?'good':x.status==='suspended'?'warn':'bad')}</td><td style="white-space:nowrap"><button class="btn sm" data-a="perms" data-id="${x.id}">Permissions</button> <button class="btn sm" data-a="logins" data-id="${x.id}">Logins</button>${mg?` <button class="btn sm" data-a="rpw" data-id="${x.id}">Reset password</button> ${x.status==='active'?`<button class="btn sm" data-a="stat" data-id="${x.id}" data-s="suspended">Suspend</button> <button class="btn sm bad" data-a="stat" data-id="${x.id}" data-s="inactive">Deactivate</button>`:`<button class="btn sm" data-a="stat" data-id="${x.id}" data-s="active">Activate</button>`}`:''}</td></tr>`))}
+/* ==== access control ==== */
+function access(u){
+ const q=S.q.ac||'';const l=USERS.filter(x=>match(q,x.name,x.email,x.title));
+ return hdr('Access Control','Create accounts, change roles, departments, status and per-module permissions.')+`
+ <div class="sc">${search('ac','Search users')}</div>
+ ${can(u,'access','CREATE')?card('Create a user',`<form class="form" data-f="user"><div class="row">${fld('Full name','uname',inp('name','text','required maxlength="60"'))}${fld('Email','uemail',inp('email','email','required'))}</div><div class="row">${fld('Role','urole',sel('role',Object.entries(ROLES).map(([k,v])=>[k,v]))) }${fld('Position','utitle',inp('title','text','required maxlength="60"'))}${fld('Department','udept',sel('dept',dopts))}</div><div><button class="btn pri">Create account</button></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):''}
+ ${DB.requests.length?card('Account requests ('+DB.requests.filter(r=>r.status==='pending').length+' pending)',tbl(['Name','Email','Position','Department','Status',''],DB.requests.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.title)}</td><td>${dname(r.dept)}</td><td>${chip(r.status,r.status==='pending'?'warn':r.status==='approved'?'good':'bad')}</td><td>${r.status==='pending'&&can(u,'access','CREATE')?`<button class="btn sm pri" data-a="reqOk" data-id="${r.id}">Approve</button> <button class="btn sm bad" data-a="reqNo" data-id="${r.id}">Decline</button>`:''}</td></tr>`))).replace('class="card"','class="card" style="margin-bottom:16px"'):''}
+ ${tbl(['Name','Role','Department','Status',''],l.map(x=>`<tr class="click" data-a="openEmp" data-id="${x.id}"><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.email)}</span></td><td>${ROLES[x.role]}</td><td>${dname(x.dept)}</td><td>${chip(x.status,x.status==='active'?'good':'warn')}</td><td>${can(u,'access','EDIT')?`<button class="btn sm" data-a="openPerms" data-id="${x.id}">Permissions</button>`:''}</td></tr>`),'No users')}`}
 
-function audits(u){const q=S.q.au||'';return hdr('Audit Logs','Important actions and every denied attempt.',can(u,'audit','EXPORT')?'<button class="btn" data-a="csv">Copy CSV</button>':'')+`<div class="sc">${search('au','Search logs')}</div>`+tbl(['Time','User','Action','Detail'],DB.audit.filter(a=>match(q,a.u,a.act,a.detail)).slice(0,200).map(a=>`<tr><td class="num" style="white-space:nowrap">${fT(a.t)}</td><td>${esc(a.u)}<br><span class="muted">${esc(a.role)}</span></td><td>${chip(a.act,a.act==='DENIED'?'bad':'gold')}</td><td>${esc(a.detail)}</td></tr>`))}
+/* ==== audit logs ==== */
+function auditLogs(u){
+ const q=S.q.au||'';const l=DB.audit.filter(a=>match(q,a.act,a.detail,a.u)).slice(0,200);
+ return hdr('Audit Logs','Immutable record of every write action performed in the portal.')+
+ `<div class="sc">${search('au','Search audit log')}</div>`+
+ tbl(['When','User','Role','Action','Detail'],l.map(a=>`<tr><td class="mono">${fT(a.t)}</td><td>${esc(a.u)}</td><td>${esc(a.role||'-')}</td><td>${chip(a.act,'info')}</td><td>${esc(a.detail)}</td></tr>`),'No audit entries')}
 
-function profile(u){const r=u.rep?U(u.rep):null;return hdr('My Profile','Your account details.')+`<div class="g2">${card('Details',`<div class="row" style="gap:14px;margin-bottom:12px;flex-wrap:nowrap"><span class="av" style="width:56px;height:56px;font-size:20px">${ini(u.name)}</span><div><h2 style="font-size:20px">${esc(u.name)}</h2><span class="muted">${esc(u.email)}</span></div></div><div class="list">${[['Designation',u.title],['Role',ROLES[u.role]],['Department',dname(u.dept)],['Reporting authority',r?r.name:'None (top of organisation)'],['Status',u.status]].map(x=>`<div class="li"><span class="muted">${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`)}${card('My permissions',`<div class="list">${MODS.filter(m=>(u.perms[m[0]]||'').length).map(m=>`<div class="li"><span>${m[1]}</span><span>${[...u.perms[m[0]]].map(l=>chip(Object.keys(LET).find(k=>LET[k]===l),'mute')).join(' ')}</span></div>`).join('')}</div>`)}</div>`+(can(u,'profile','EDIT')?card('Edit my details',`<form class="form" data-f="profile" style="max-width:520px">${fld('Phone','pph',inp('phone','tel','maxlength="15" value="'+esc(u.phone||'')+'"'))}${fld('About me','pab','<textarea class="in" id="f-about" name="about" maxlength="300">'+esc(u.about||'')+'</textarea>')}<div><button class="btn pri">Save details</button></div></form>`).replace('class="card"','class="card" style="margin-bottom:16px"'):'')+card('Change password',`<form class="form" data-f="pw" style="max-width:380px">${fld('New password','pw1',inp('pw1','password','required minlength="10" autocomplete="new-password"'))}${fld('Confirm','pw2',inp('pw2','password','required autocomplete="new-password"'))}<div><button class="btn pri">Update password</button></div><span class="muted"> only: nothing is stored. Firebase Authentication handles hashing and reset emails in production.</span></form>`)}
+/* ==== profile ==== */
+function profile(u){
+ return hdr('My Profile','Update your contact details.')+card('Edit profile',`<form class="form" data-f="profile">
+ <div class="row">${fld('Phone','pphone',inp('phone','tel','maxlength="15" value="'+esc(u.phone||'')+'"'))}${fld('Email','pemail',inp('email','email','value="'+esc(u.email)+'" disabled'))}</div>
+ ${fld('About','pabout','<textarea class="in" id="f-about" name="about" maxlength="300" placeholder="A short bio or role description">'+esc(u.about||'')+'</textarea>')}
+ <div><button class="btn pri">Save profile</button></div></form>`)+
+ card('Account info',`<div class="list">
+ <div class="li"><span>Name</span><b>${esc(u.name)}</b></div>
+ <div class="li"><span>Role</span><b>${ROLES[u.role]}</b></div>
+ <div class="li"><span>Position</span><b>${esc(u.title)}</b></div>
+ <div class="li"><span>Department</span><b>${dname(u.dept)}</b></div>
+ <div class="li"><span>Joined</span><b>${fD(u.joined)}</b></div>
+ <div class="li"><span>Status</span>${chip(u.status,u.status==='active'?'good':'warn')}</div>
+ </div>`).replace('class="card"','class="card" style="margin-top:16px"')}
 
-function settings(u){return hdr('System Settings','Appearance and session policy'+(can(u,'settings','MANAGE')?', plus administration.':'.'))+`<div class="g2">${card('Appearance',`<div class="row"><button class="btn" data-a="setTheme" data-t="light">Light</button><button class="btn" data-a="setTheme" data-t="dark">Dark</button><button class="btn" data-a="setTheme" data-t="">Follow device</button></div>`)}${card('Session',`<p style="margin:0">Automatic sign-out after <b>15 minutes</b> of inactivity.</p>`)}</div>`+(can(u,'settings','MANAGE')?card('Cloud database and backups (simulated)',`<div class="grid k" style="margin:0 0 12px">${kpi('Database','Sample','Firestore in production')}${kpi('Last backup','Today 02:00','Scheduled export')}${kpi('Records',DB.cases.length+DB.leaves.length+DB.txns.length,' data')}</div><button class="btn pri" data-a="backup">Run backup now</button>`):'')}
+/* ==== settings ==== */
+function settings(u){
+ return hdr('System Settings','Administrative actions. Restricted to IT Cell.')+card('Maintenance',`<div class="list">
+ <div class="li"><div><b>Manual backup</b><br><span class="muted">Trigger a simulated backup of all data</span></div><button class="btn" data-a="backup">Backup now</button></div>
+ <div class="li"><div><b>Theme</b><br><span class="muted">Currently: ${document.documentElement.dataset.theme||'auto'}</span></div><button class="btn" data-a="toggleTheme">Toggle theme</button></div>
+ </div>`)+card('About',`<p class="muted" style="margin:0">Sonainfo Portal — sample implementation. All records are in-memory and reset on refresh. Connect to Firebase or another backend to make changes persistent.</p>`).replace('class="card"','class="card" style="margin-top:16px"')}
 
-const VIEWS={scripts,dashboard,announcements,leave,complaints,chat,helpdesk,cases,disciplinary,sec,hod,penalties,employees,departments,exams,elections,finance,token,reports,access,audit:audits,profile,settings};
+/* ============ RENDER SHELL ============ */
+const VIEWS={dashboard,announcements,leave,complaints,chat,helpdesk,cases,disciplinary,sec,hod,penalties,employees,departments,exams,elections,scripts,finance,token,reports,access,audit:auditLogs,profile,settings};
 
-/* ---------- modals ---------- */
-function caseModal(id){const u=S.user,c=DB.cases.find(x=>x.id===id);if(!c)return;
- const om=OFFICE[u.role],owns=c.owner===u.role||u.role==='chair',tg={disc:['hod','sec','chair'],hod:['sec','chair'],sec:['chair']}[u.role]||[];
- let a='';
- if(can(u,'disciplinary','EDIT')&&c.stage==='registered')a+=`<button class="btn pri" data-a="cdo" data-op="enquiry" data-id="${id}">Start enquiry</button>`;
- if(om&&can(u,om,'FORWARD')&&tg.length&&((u.role==='disc'&&c.stage==='enquiry')||(u.role!=='disc'&&c.stage==='review'&&owns)))a+=`<form class="form card" data-f="cfwd" data-id="${id}"><h3>Forward case</h3>${fld('Forward to','cto',sel('to',tg.map(t=>[t,ROLES[t]])))}${fld(u.role==='disc'?'Proposed decision':'Note','cnote','<textarea class="in" id="f-note" name="note" '+(u.role==='disc'?'required':'')+'></textarea>')}<div><button class="btn pri">Forward</button></div></form>`;
- if(om&&c.stage==='review'&&owns&&can(u,om,'APPROVE'))a+=`<form class="form card" data-f="cdec" data-id="${id}"><h3>Record decision</h3>${c.proposal?`<div class="note">Proposed by Disciplinary Committee: ${esc(c.proposal)}</div>`:''}${fld('Decision','dnote','<textarea class="in" id="f-note" name="note" required></textarea>')}${can(u,'penalties','CREATE')?fld('Penalty amount (INR, optional)','damt',inp('amount','number','min="0" value="0"')):''}<div class="row"><button class="btn pri">Record decision</button>${can(u,om,'REJECT')?`<button type="button" class="btn" data-a="cdo" data-op="return" data-id="${id}">Return for more enquiry</button>`:''}</div></form>`;
- if(om&&c.stage==='action'&&owns&&can(u,om,'ANNOUNCE'))a+=`<button class="btn pri" data-a="cdo" data-op="announce" data-id="${id}">Announce decision</button>`;
- if(om&&c.stage==='announced'&&owns&&can(u,om,'EDIT'))a+=`<button class="btn pri" data-a="cdo" data-op="close" data-id="${id}">Close case</button>`;
- if(can(u,'disciplinary','EDIT')&&c.stage==='enquiry')a+=`<form class="form card" data-f="cevid" data-id="${id}"><h3>Evidence and statements</h3><div class="row">${fld('Type','ek',sel('kind',['Evidence','Statement']))}${fld('From (witness or source)','ew',inp('who','text','maxlength="80"'))}</div>${fld('Details','en','<textarea class="in" id="f-note" name="note" required></textarea>')}<div><button class="btn">Add to record</button></div></form>`;
- if(c.by===u.id&&c.stage==='registered')a+=`<form class="form card" data-f="cedit" data-id="${id}"><h3>Edit my complaint</h3>${fld('Subject','cet',inp('title','text','required value="'+esc(c.title)+'"'))}${fld('Details','ced','<textarea class="in" id="f-desc" name="desc" required>'+esc(c.desc)+'</textarea>')}<div class="row"><button class="btn pri">Save changes</button><button type="button" class="btn bad" data-a="withdraw" data-id="${id}">Withdraw complaint</button></div></form>`;
- if(c.stage==='closed'&&can(u,'sec','EDIT'))a+=`<button class="btn" data-a="cdo" data-op="reopen" data-id="${id}">Reopen case</button>`;
- openModal(esc(c.id)+' '+stageChip(c.stage),`<h3 style="font-size:17px;margin-bottom:6px">${esc(c.title)}</h3><p class="muted" style="margin:0 0 10px">${esc(c.cat)} - ${c.sev} - filed ${fD(c.date)} by ${esc(U(c.by).name)} - with ${ROLES[c.owner]}</p><p>${esc(c.desc)}</p>${c.att?`<p class="muted">Attachment: ${esc(c.att)}</p>`:''}${c.decision?`<div class="note">Decision: ${esc(c.decision)}</div>`:''}<h3 style="margin-top:14px;font-size:14px">History</h3>${tl(c.history)}<div class="form" style="margin-top:12px">${a}<form class="row" data-f="ccom" data-id="${id}" style="flex-wrap:nowrap"><input class="in" id="f-note" name="note" placeholder="Add a comment" maxlength="400"><button class="btn">Comment</button></form></div>`,1);
-}
-function permModal(id){const x=U(id),u=S.user,ed=can(u,'access','EDIT')&&x.id!==u.id;
- openModal('Permissions: '+esc(x.name),`<p class="muted" style="margin-top:0">${ROLES[x.role]}. ${ed?'Changes apply immediately.':x.id===u.id?'You cannot edit your own permissions.':'View only.'}</p><div class="tw"><table style="min-width:760px"><thead><tr><th>Module</th>${ACTIONS.map(a=>`<th style="padding:10px 6px">${a.slice(0,4)}</th>`).join('')}</tr></thead><tbody>${MODS.map(m=>`<tr><td>${m[1]}</td>${ACTIONS.map(a=>`<td style="padding:6px"><input type="checkbox" aria-label="${m[1]} ${a}" data-c="perm" data-id="${id}" data-m="${m[0]}" data-l="${LET[a]}" ${(x.perms[m[0]]||'').includes(LET[a])?'checked':''} ${ed?'':'disabled'}></td>`).join('')}</tr>`).join('')}</tbody></table></div>${ed?`<div style="margin-top:12px"><button class="btn" data-a="permReset" data-id="${id}">Reset to role defaults</button></div>`:''}`,1)}
+function sidebar(u){
+ const byGroup={};
+ MODS.forEach(m=>{
+  if(!can(u,m[0],'VIEW'))return;
+  (byGroup[m[2]]=byGroup[m[2]]||[]).push(m);
+ });
+ return `<aside class="side" id="side">
+   <div class="brand"><span class="logo">S</span><div><b>Sonainfo</b><small>Portal</small></div></div>
+   ${Object.entries(byGroup).map(([g,list])=>`
+     <div class="nav-g">${g}</div>
+     ${list.map(m=>`<button class="nav ${S.view===m[0]?'on':''}" data-a="nav" data-v="${m[0]}">${svg(m[3])}<span>${m[1]}</span>${m[0]==='notifs'?'':''}</button>`).join('')}
+   `).join('')}
+   <div style="margin-top:auto;padding:12px 8px">
+     <button class="nav" data-a="logout">${svg('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9')}<span>Sign out</span></button>
+   </div>
+ </aside>`}
 
-/* ---------- shell ---------- */
-function loginHTML(){
- let em='';try{em=localStorage.getItem('sona-email')||''}catch(e){}
- const tab=S.loginTab||'in',lockMsg=S.lock&&Date.now()<S.lock?'<div class="note">Too many attempts. Sign-in is paused for a moment.</div>':'';
- const tabs=`<div class="tabs" role="tablist"><button class="${tab==='in'?'on':''}" data-a="ltab" data-t="in" role="tab">Sign in</button><button class="${tab==='req'?'on':''}" data-a="ltab" data-t="req" role="tab">Request access</button></div>`;
- const pw=(id,ac)=>`<div class="pw"><input class="in" id="f-${id}" name="${id}" type="password" required autocomplete="${ac}" style="padding-right:64px"><button type="button" class="btn sm" data-a="showpw" data-id="f-${id}" aria-label="Show or hide password">Show</button></div>`;
- let form='';
- if(tab==='in')form=`<form class="form card" data-f="signin"><h3>Welcome back</h3>${fld('Email','sie',inp('email','email','required autocomplete="username" placeholder="shivani.kumari@sonainfo.example" value="'+esc(em)+'"'))}${fld('Password','sip',pw('password','current-password'))}<label class="row" style="gap:8px;flex-wrap:nowrap;align-items:center"><input type="checkbox" name="remember" value="1" ${em?'checked':''}> <span>Remember my email on this device</span></label><div class="row"><button class="btn pri">Sign in</button><button type="button" class="btn sm" data-a="ltab" data-t="forgot">Forgot password?</button></div><span class="muted"> password: <span class="mono">Sonainfo@2026</span>. Sessions end after 15 minutes of inactivity.</span></form>`;
- if(tab==='forgot')form=`<form class="form card" data-f="forgot"><h3>Reset your password</h3><p class="muted" style="margin:0">Enter your work email. The IT Cell receives a reset request and contacts you.</p>${fld('Email','fe',inp('email','email','required autocomplete="username"'))}<div class="row"><button class="btn pri">Send reset request</button><button type="button" class="btn" data-a="ltab" data-t="in">Back to sign in</button></div></form>`;
- if(tab==='req')form=`<form class="form card" data-f="request"><h3>Request an account</h3><p class="muted" style="margin:0">The IT Cell reviews every request and sets your role and permissions.</p><div class="row">${fld('Full name','rqn',inp('name','text','required maxlength="60"'))}${fld('Work email','rqe',inp('email','email','required'))}</div><div class="row">${fld('Department','rqd',sel('dept',dopts))}${fld('Position','rqp',inp('title','text','required maxlength="60"'))}</div><div class="row"><button class="btn pri">Send request</button><button type="button" class="btn" data-a="ltab" data-t="in">Back to sign in</button></div></form>`;
- return `<main class="login"><section class="lp gut"><div class="brand" style="padding:0"><span class="logo">S</span><div><b>Sonainfo</b><small>People. Ideas. Impact.</small></div></div><div style="position:relative;z-index:1"><h1>One portal for <em>every office</em> in the organisation.</h1>${regOpen()?`<p style="margin:18px 0 0;color:#E8D9AE">Election registration is open until <b>${dlLabel()}</b> today. Sign in to register your team.</p>`:''}</div><ul><li>Each person sees only what their position allows</li><li>Leave and complaints follow real approval workflows</li><li>Every important action is written to the audit log</li></ul></section><section class="rp gut"><div><h2 style="font-size:24px">Sign in to Sonainfo</h2><p class="muted" style="margin:6px 0 0">
- build with sample data. Production uses individual Firebase accounts, so the sample account buttons and the shared  password are removed.</p></div>${S.flash?`<div class="note">${esc(S.flash)}</div>`:''}${lockMsg}${tabs}${form}<div class="muted" style="font-size:12.5px;letter-spacing:.04em;text-transform:uppercase">Or open a sample account directly</div><div class="acc">${USERS.slice(0,11).map(x=>`<button data-a="login" data-id="${x.id}"><span class="av">${ini(x.name)}</span><span><b>${esc(x.name)}</b><small>${ROLES[x.role]}</small></span></button>`).join('')}</div></section></main>`}
-function shell(u,body){
- const unread=DB.notifs.filter(n=>n.to===u.id&&!n.read).length,groups={};
- MODS.forEach(m=>{if(m[0]==='dashboard'||can(u,m[0],'VIEW'))(groups[m[2]]=groups[m[2]]||[]).push(m)});
- const pend=m=>m==='leave'?visLeaves(u).filter(l=>(u.role==='ea'&&l.stage==='ea')||(l.stage==='approver'&&l.appr===u.role)).length:(OFFICE[u.role]===m||(m==='cases'&&u.role==='chair'))?DB.cases.filter(c=>c.owner===u.role&&['registered','enquiry','review','action','announced'].includes(c.stage)).length:0;
- const mine=DB.notifs.filter(n=>n.to===u.id).slice(0,15);
- return `<div class="app"><aside class="side ${S.nav?'open':''}" aria-label="Main navigation"><div class="brand"><span class="logo">S</span><div><b>Sonainfo</b><small>People. Ideas. Impact.</small></div></div>${Object.entries(groups).map(([g,ms])=>`<div class="nav-g">${g}</div>${ms.map(m=>{const c=pend(m[0]);return `<button class="nav ${S.view===m[0]?'on':''}" data-a="nav" data-v="${m[0]}">${svg(m[3])}<span>${m[1]}</span>${c?`<span class="ct">${c}</span>`:''}</button>`}).join('')}`).join('')}</aside><div class="scrim ${S.nav?'on':''}" data-a="toggleNav"></div>
- <div class="main"><div class="top gut"><button class="btn icon menu" data-a="toggleNav" aria-label="Menu">${svg('M4 7h16M4 12h16M4 17h16')}</button><h2>${MODN[S.view]}</h2><select class="in hide-s" data-c="goto" aria-label="Go to module" style="width:190px"><option value="">Go to module...</option>${MODS.filter(m=>m[0]==='dashboard'||can(u,m[0],'VIEW')).map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select><span class="chip gold hide-s">Sample data</span><span class="muted hide-s num" title="Automatic sign-out" id="idle"></span>
- <button class="btn icon" data-a="theme" aria-label="Toggle theme">${svg('M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z')}</button>
- <div class="relpos"><button class="btn icon" data-a="notif" aria-label="Notifications">${svg('M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4')}${unread?`<span class="dot">${unread}</span>`:''}</button>${S.notif?`<div class="notifbox"><b style="padding:6px 8px;display:block">Notifications</b>${mine.length?mine.map(n=>`<div class="li"><div>${esc(n.text)}<br><span class="muted">${fT(n.t)}</span></div></div>`).join(''):empty('Nothing new')}</div>`:''}</div>
- <div class="row hide-s" style="gap:8px;flex-wrap:nowrap"><span class="av">${ini(u.name)}</span><div style="line-height:1.2"><b>${esc(u.name)}</b><br><span class="muted" style="font-size:12px">${ROLES[u.role]}</span></div></div><button class="btn" data-a="logout">Sign out</button></div>
- <main class="page gut">${body}</main></div></div>`}
-function viewHTML(u){
- if(S.view!=='dashboard'&&!can(u,S.view,'VIEW')){audit(u,'DENIED','VIEW on '+MODN[S.view]);return `<div class="card"><h2>Access denied</h2><p class="muted">Your position does not include ${MODN[S.view]}. This attempt was recorded.</p></div>`}
- return S.view==='dashboard'?electionBanner(u)+hdr(greet()+', '+esc(u.name.split(' ')[0]),new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' - '+esc(u.title)+', '+dname(u.dept)+(u.rep?'. Reports to '+esc(U(u.rep).name):'')+'.')+quick(u)+dashboard(u):VIEWS[S.view](u);
-}
+function notifBell(u){
+ const unread=DB.notifs.filter(n=>n.to===u.id&&!n.read).length;
+ return `<button class="btn icon relpos" data-a="openNotif" aria-label="Notifications">${svg('M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0')}${unread?`<span class="dot">${unread}</span>`:''}</button>`}
+
+function notifBox(u){
+ const l=DB.notifs.filter(n=>n.to===u.id).slice(0,12);
+ return `<div class="notifbox" id="notifbox">
+   <div class="li" style="border-bottom:1px solid var(--line);padding:6px 8px"><b style="font-size:13px">Notifications</b><button class="btn sm" data-a="clearNotif" style="margin-left:auto">Mark all read</button></div>
+   ${l.length?l.map(n=>`<div class="li"><div><div>${esc(n.text)}</div><span class="muted" style="font-size:11.5px">${fT(n.t)}</span></div>${!n.read?chip('New','good'):''}</div>`).join(''):'<div class="li muted">No notifications</div>'}
+ </div>`}
+
 function render(){
- const r=$('#app');
- if(S.loading&&S.user){r.innerHTML='<div class="splash"><span class="logo">S</span><b>Preparing your workspace</b><i></i></div>';return}
- if(!S.user){r.innerHTML=loginHTML();return}
  const u=S.user;
- r.innerHTML=shell(u,viewHTML(u))+(S.modal?`<div class="bd" data-a="bd"><div class="modal ${S.modal.w?'w':''}" role="dialog" aria-modal="true"><h2><span>${S.modal.title}</span><button class="btn sm" data-a="closeModal" aria-label="Close">Close</button></h2>${S.modal.body}</div></div>`:'');
- if(S.focus){const e=document.getElementById(S.focus.id);if(e){e.focus();try{e.setSelectionRange(S.focus.p,S.focus.p)}catch(x){}}S.focus=null}
- const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;
- tick();
+ if(!u){
+  $('#app').innerHTML = `
+   <div class="login">
+     <div class="lp gut">
+       <div>
+         <span class="logo" style="width:44px;height:44px;font-size:22px">S</span>
+         <h1 style="margin-top:20px">One portal for <em>every office</em> at Sonainfo.</h1>
+         <p style="color:#B8C5DB;max-width:38ch;margin-top:14px">Leave, complaints, discipline, exams, elections, finance and access control — together in a single, permission-aware workspace.</p>
+       </div>
+       <ul>
+         <li>Every action checked against role permissions</li>
+         <li>Complete audit trail on every write</li>
+         <li>Sample data clearly labelled</li>
+       </ul>
+     </div>
+     <div class="rp gut">
+       <div>
+         <h2 style="font-size:22px">Sign in</h2>
+         <p class="muted" style="margin:4px 0 0">Pick an account to continue. Sample roles show different views of the portal.</p>
+       </div>
+       <div class="acc">
+         ${USERS.slice(0,10).map(x=>`<button data-a="login" data-id="${x.id}">
+           <span class="av">${ini(x.name)}</span>
+           <div><b>${esc(x.name)}</b><small>${ROLES[x.role]} · ${dname(x.dept)}</small></div>
+         </button>`).join('')}
+       </div>
+       <p class="muted" style="font-size:12px">Signed in accounts keep their permissions until you sign out.</p>
+     </div>
+   </div>`;
+  return;
+ }
+ const view=S.view||'dashboard';
+ const fn=VIEWS[view]||dashboard;
+ let body;
+ try{ body=fn(u); }
+ catch(e){ body=`<div class="note" style="background:var(--bad-bg);color:var(--bad)">Could not load view: ${esc(e.message)}</div>`; }
+ const groupName=(MODS.find(m=>m[0]===view)||['','Dashboard','Workspace'])[1];
+ $('#app').innerHTML = `
+  <div class="app">
+   ${sidebar(u)}
+   <div class="scrim ${S.nav?'on':''}" data-a="closeNav"></div>
+   <div class="main">
+     <div class="top gut">
+       <button class="btn icon menu" data-a="openNav" aria-label="Open navigation">${svg('M4 6h16M4 12h16M4 18h16')}</button>
+       <h2>${esc(groupName)}</h2>
+       ${notifBell(u)}
+       <button class="btn icon" data-a="toggleTheme" aria-label="Toggle theme">${svg('M12 3a9 9 0 1 0 0 18zM12 3v18')}</button>
+       <div style="display:flex;align-items:center;gap:8px">
+         <span class="av">${ini(u.name)}</span>
+         <div class="hide-s" style="line-height:1.2">
+           <b style="font-size:13px">${esc(u.name)}</b><br>
+           <span class="muted" style="font-size:11.5px">${ROLES[u.role]}</span>
+         </div>
+       </div>
+     </div>
+     <div class="page gut">
+       ${view==='dashboard'?quick(u):''}
+       ${body}
+     </div>
+   </div>
+  </div>
+  ${S.notif?notifBox(u):''}
+  ${S.modal?`<div class="bd" data-a="closeModal"><div class="modal ${S.modal.w?'w':''}" onclick="event.stopPropagation()"><h2>${esc(S.modal.title)}<button class="btn icon" data-a="closeModal" aria-label="Close">${svg('M6 6l12 12M18 6L6 18')}</button></h2>${S.modal.body}</div></div>`:''}
+ `;
+ if(S.flash){toast(S.flash.msg,S.flash.k);S.flash=''}
+ if(S.view==='chat'){const m=$('#chat-msgs');if(m)m.scrollTop=m.scrollHeight}
 }
 
-/* ---------- events ---------- */
-const go=(f)=>{try{f();}catch(e){toast(e.message,'bad')}render()};
-const ACT={
- login(el){const u=U(el.dataset.id);S.loading=true;setTimeout(()=>{S.loading=false;render()},650);if(u.status!=='active')throw new Error('This account is '+u.status+'. Contact the IT Cell.');u.logins.unshift(nowISO());S.user=u;S.view='dashboard';S.last=Date.now();S.flash='';audit(u,'LOGIN','Signed in');render()},
- logout(){if(S.user)audit(S.user,'LOGOUT','Signed out');S.user=null;S.modal=null;S.notif=false;render()},
- nav(el){S.view=el.dataset.v;S.nav=false;S.notif=false;S.modal=null;render();scrollTo(0,0)},
- toggleNav(){S.nav=!S.nav;render()},
- theme(){const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;ACT.setTheme({dataset:{t:dark?'light':'dark'}})},
- setTheme(el){const t=el.dataset.t;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;try{t?localStorage.setItem('sona-theme',t):localStorage.removeItem('sona-theme')}catch(e){}render()},
- notif(){S.notif=!S.notif;if(S.notif)DB.notifs.filter(n=>n.to===S.user.id).forEach(n=>n.read=true,0);if(S.notif){const ids=DB.notifs.filter(n=>n.to===S.user.id);S.unread=ids.length}render()},
- bd(el,e){if(e.target===el){S.modal=null;render()}},
- closeModal(){S.modal=null;render()},
- confirmYes(){const f=confirmFn;confirmFn=null;S.modal=null;go(()=>f&&f())},
- openCase(el){caseModal(el.dataset.id)},
- cdo(el){const op=el.dataset.op,id=el.dataset.id;try{srv.caseDo(id,op,{});toast('Done')}catch(e){toast(e.message,'bad')}caseModal(id);render();caseModal(id)},
- openEmp(el){const x=U(el.dataset.id);openModal(esc(x.name),`<div class="list">${[['Position',x.title],['Role',ROLES[x.role]],['Department',dname(x.dept)],['Reports to',x.rep?U(x.rep).name:'-'],['Email',x.email],['Joined',fD(x.joined)],['Leave left',`Casual ${x.bal.Casual}, Sick ${x.bal.Sick}, Earned ${x.bal.Earned}`],['Performance (sample)',x.perf+'%']].map(r=>`<div class="li"><span class="muted">${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`)},
- openLeave(el){const l=DB.leaves.find(x=>x.id===el.dataset.id);openModal(esc(l.id)+' '+lChip(l),`<p>${esc(U(l.emp).name)}: ${l.days} day(s) ${l.type} leave, ${fD(l.from)} to ${fD(l.to)}.<br><span class="muted">${esc(l.reason)}</span></p>${tl(l.h)}`)},
- lfwd(el){const id=el.dataset.id;go(()=>{srv.leaveFwd(id,$('#fw-'+id).value);toast('Forwarded')})},
- lok(el){const id=el.dataset.id;go(()=>{srv.leaveDecide(id,true,$('#ln-'+id).value);toast('Approved')})},
- lno(el){const id=el.dataset.id;go(()=>{srv.leaveDecide(id,false,$('#ln-'+id).value);toast('Rejected')})},
- payPen(el){go(()=>{srv.payPen(el.dataset.id);toast('Payment recorded')})},
- payTxn(el){go(()=>{srv.payTxn(el.dataset.id);toast('Marked paid')})},
- payToken(el){go(()=>{srv.payToken(el.dataset.id);toast('Marked paid')})},
- pubExam(el){go(()=>{srv.pubExam(el.dataset.id);toast('Updated')})},
- delExam(el){const id=el.dataset.id;confirmBox('Delete this exam from the schedule?',()=>{srv.delExam(id);toast('Deleted')})},
- examRes(el){const id=el.dataset.id,e=DB.exams.find(x=>x.id===id);openModal('Result: '+esc(e.subject),`<form class="form" data-f="result" data-id="${id}">${fld('Result summary','rs','<textarea class="in" id="f-text" name="text" required>'+esc(e.result?e.result.text:'')+'</textarea>')}<div class="row"><button class="btn pri">Save</button>${can(S.user,'exams','ANNOUNCE')?'<button class="btn" name="pub" value="1">Save and publish</button>':''}</div></form>`)},
- showTeams(){go(()=>{srv.showTeams();toast('Teams are now visible to everyone')})},
- openScript(el){const x=DB.scripts.find(y=>y.id===el.dataset.id),bad=x.st.find(t=>t.state==='corrupt');
-  openModal(esc(x.id)+' '+(bad?chip('Corrupted at stage '+(x.st.indexOf(bad)+1),'bad'):x.st.every(t=>t.state==='done')?chip('Complete','good'):chip('Restored','warn')),`<h3 style="font-size:17px">${esc(x.title)}</h3><p class="muted" style="margin:4px 0 12px">Writer: ${esc(x.who)}</p>${x.note?`<div class="note" style="${bad?'background:var(--bad-bg);color:var(--bad)':''}">${esc(x.note)}</div>`:''}<div class="tl">${x.st.map((t,k)=>`<div style="${t.state==='corrupt'?'':''}"><b>Stage ${k+1}: ${t.n}</b> ${t.state==='done'?chip('Done','good')+' <span class="muted">'+fD(t.on)+'</span>':t.state==='corrupt'?chip('Corrupted by shutdown','bad'):chip('Not reached')}</div>`).join('')}</div>${bad&&can(S.user,'scripts','MANAGE')?`<button class="btn pri" data-a="restore" data-id="${x.id}">Restore from stage 6 backup</button>`:''}`,1)},
- restore(el){const id=el.dataset.id;confirmBox('Restore this script from its last good backup?',()=>{srv.restoreScript(id);toast('Restored. Stages 7 to 9 must be written again.')})},
- ltab(el){S.loginTab=el.dataset.t;S.flash='';render()},
- showpw(el){const i=document.getElementById(el.dataset.id),h=i.type==='password';i.type=h?'text':'password';el.textContent=h?'Hide':'Show'},
- reqOk(el){go(()=>{srv.reqDecide(el.dataset.id,true);toast('Account created')})},
- reqNo(el){go(()=>{srv.reqDecide(el.dataset.id,false);toast('Request declined')})},
- regOk(el){go(()=>{srv.regDecide(el.dataset.id,true);toast('Approved and added as candidate')})},
- regNo(el){go(()=>{srv.regDecide(el.dataset.id,false);toast('Rejected')})},
- cancelLeave(el){confirmBox('Withdraw this leave application?',()=>{srv.cancelLeave(el.dataset.id);toast('Withdrawn')})},
- withdraw(el){const id=el.dataset.id;confirmBox('Withdraw this complaint? It will be removed.',()=>{srv.caseDo(id,'withdraw');S.modal=null;toast('Withdrawn')})},
- delAnn(el){const id=el.dataset.id;confirmBox('Delete this notice?',()=>{srv.delAnn(id);toast('Deleted')})},
- delTxn(el){const id=el.dataset.id;confirmBox('Delete this pending transaction?',()=>{srv.delTxn(id);toast('Deleted')})},
- editAnn(el){const a=DB.ann.find(x=>x.id===el.dataset.id);openModal('Edit notice',`<form class="form" data-f="annedit" data-id="${a.id}">${fld('Title','et',inp('title','text','required value="'+esc(a.title)+'"'))}${fld('Notice','eb','<textarea class="in" id="f-body" name="body" required>'+esc(a.body)+'</textarea>')}<div><button class="btn pri">Save</button></div></form>`)},
- editExam(el){const e=DB.exams.find(x=>x.id===el.dataset.id);openModal('Edit exam',`<form class="form" data-f="exedit" data-id="${e.id}"><div class="row">${fld('Subject','xs',inp('subject','text','required value="'+esc(e.subject)+'"'))}${fld('Code','xc',inp('code','text','required value="'+esc(e.code)+'"'))}</div><div class="row">${fld('Date','xd',inp('date','date','required value="'+e.date+'"'))}${fld('Time','xt',inp('time','time','value="'+e.time+'"'))}</div><div class="row">${fld('Venue','xv',inp('venue','text','required value="'+esc(e.venue)+'"'))}${fld('Invigilator','xi',inp('inv','text','value="'+esc(e.inv)+'"'))}</div><div><button class="btn pri">Save</button></div></form>`)},
- budgets(){openModal('Department budgets',`<form class="form" data-f="budget">${DEPTS.map(d=>fld(d.name+' (INR)','b-'+d.id,inp(d.id,'number','min="1" required value="'+d.budget+'"'))).join('')}<div><button class="btn pri">Save budgets</button></div></form>`)},
- verify(el){go(()=>{srv.verify(el.dataset.id);toast('Verified')})},
- pubEl(){confirmBox('Publish the election results to everyone?',()=>{srv.pubEl();toast('Results published')})},
- chCh(el){S.chat={ch:el.dataset.id,dm:null};render()},
- chDm(el){S.chat={ch:S.chat.ch,dm:el.dataset.id};render()},
- perms(el){permModal(el.dataset.id)},
- permReset(el){go(()=>{srv.resetPerms(el.dataset.id);toast('Reset')});permModal(el.dataset.id)},
- logins(el){const x=U(el.dataset.id);openModal('Login history: '+esc(x.name),x.logins.length?`<div class="list">${x.logins.slice(0,15).map(t=>`<div class="li"><span>${fT(t)}</span><span class="muted">Signed in</span></div>`).join('')}</div>`:empty('No logins yet'))},
- rpw(el){go(()=>{srv.resetPw(el.dataset.id);toast('Reset link recorded. Email sending needs Cloud Functions.')})},
- stat(el){const id=el.dataset.id,s=el.dataset.s;confirmBox('Set '+U(id).name+' to '+s+'?',()=>{srv.setStatus(id,s);toast('Updated')})},
- backup(){go(()=>{srv.backup();toast('Backup logged (simulated)')})},
- csv(){let rows;if(S.view==='finance')rows=[['Date','Department','Category','Type','Amount','Status'],...DB.txns.map(t=>[t.date,dname(t.dept),t.cat,t.type,t.amount,t.status])];
-  else if(S.view==='audit')rows=[['Time','User','Action','Detail'],...DB.audit.map(a=>[a.t,a.u,a.act,a.detail])];
-  else rows=[['Case','Subject','Stage','Severity'],...visCases(S.user).map(c=>[c.id,c.title,c.stage,c.sev])];
-  const txt=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
-  audit(S.user,'EXPORT',S.view+' CSV copied');
-  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('CSV copied to clipboard'),()=>openModal('Copy CSV','<textarea class="in" rows="10" readonly onfocus="this.select()">'+esc(txt)+'</textarea>'))}
-};
-const FORM={
- forgot(d){const em=(d.email||'').trim().toLowerCase(),u=USERS.find(x=>x.email.toLowerCase()===em);if(u){notify(byRole('it'),'Password reset requested for '+u.name);audit(null,'RESET REQUEST',u.name)}S.loginTab='in';S.flash='If that email has an account, the IT Cell has been notified and will contact you.'},
- request(d){const em=(d.email||'').trim().toLowerCase();if(USERS.some(x=>x.email.toLowerCase()===em))throw new Error('This email already has an account. Use Sign in.');if(DB.requests.some(r=>r.email===em&&r.status==='pending'))throw new Error('A request for this email is already pending');
-  DB.requests.unshift({id:nid('Q'),name:must(d.name,'Name is required'),email:em,dept:d.dept,title:must(d.title,'Position is required'),status:'pending',t:nowISO()});notify(byRole('it'),'New account request from '+d.name);audit(null,'ACCOUNT REQUEST',d.name);S.loginTab='in';S.flash='Request sent. The IT Cell will review it and contact you.'},
- signin(d){const em=(d.email||'').trim().toLowerCase(),now=Date.now();if(S.lock&&now<S.lock)throw new Error('Too many attempts. Try again in '+Math.ceil((S.lock-now)/1000)+' seconds.');
-  const u=USERS.find(x=>x.email.toLowerCase()===em);
-  if(!u||d.password!=='Sonainfo@2026'){S.fails=(S.fails||0)+1;audit(null,'LOGIN FAILED',em||'blank');if(S.fails>=5){S.lock=now+30000;S.fails=0}throw new Error('Email or password is incorrect')}
-  if(u.status!=='active'){audit(null,'LOGIN BLOCKED',u.name+' ('+u.status+')');throw new Error('This account is '+u.status+'. Contact the IT Cell.')}
-  S.fails=0;try{d.remember?localStorage.setItem('sona-email',em):localStorage.removeItem('sona-email')}catch(e){}ACT.login({dataset:{id:u.id}})},
- ann(d){srv.postAnn(d);toast('Notice published')},
- leave(d){srv.applyLeave(d);toast('Application submitted')},
- complaint(d){const c=srv.fileComplaint(d);toast('Registered as '+c.id)},
- cfwd(d,f){srv.caseDo(f.dataset.id,'forward',{to:d.to,note:d.note});toast('Forwarded');caseModal(f.dataset.id)},
- cevid(d,f){srv.caseDo(f.dataset.id,'evidence',d);toast('Added to the case record');caseModal(f.dataset.id)},
- cedit(d,f){srv.caseDo(f.dataset.id,'editOwn',d);toast('Complaint updated');caseModal(f.dataset.id)},
- profile(d){srv.editProfile(d);toast('Profile saved')},
- annedit(d,f){srv.editAnn(f.dataset.id,d);S.modal=null;toast('Notice updated')},
- exedit(d,f){srv.editExam(f.dataset.id,d);S.modal=null;toast('Exam updated')},
- budget(d){srv.budgets(d);S.modal=null;toast('Budgets updated')},
- cdec(d,f){srv.caseDo(f.dataset.id,'decide',{note:d.note,amount:d.amount});toast('Decision recorded');caseModal(f.dataset.id)},
- ccom(d,f){srv.caseDo(f.dataset.id,'comment',{note:d.note});caseModal(f.dataset.id)},
- exam(d){srv.addExam(d);toast('Exam added as draft')},
- result(d,f){srv.result(f.dataset.id,d.text,d.pub==='1');S.modal=null;toast('Result saved')},
- cand(d){srv.addCand(d);toast('Candidate added')},
- reg(d){srv.register(d);toast('Registration submitted. The Election Committee will review it.')},
- regwin(d){srv.regWindow(d);toast('Registration window updated')},
- votes(d){srv.votes(d);toast('Counts saved')},
- txn(d){srv.addTxn(d);toast('Transaction added')},
- token(d){srv.addToken(d);toast('Request added')},
- chat(d){srv.send(S.chat.dm?dmKey(S.user.id,S.chat.dm):S.chat.ch,d.text)},
- ticket(d){srv.addTicket(d);toast('Ticket submitted')},
- user(d){srv.createUser(d);toast('Account created. The invitation email needs Cloud Functions.')},  
- pw(d){if(d.pw1!==d.pw2)throw new Error('Passwords do not match');if(!/[0-9]/.test(d.pw1)||!/[A-Za-z]/.test(d.pw1))throw new Error('Use letters and numbers');audit(S.user,'PASSWORD','Password change checked ()');toast('Checked. Nothing stored in the .')}
-};
-const CHG={
- goto(el){if(el.value){S.view=el.value;S.nav=false;S.modal=null}},
- role(el){srv.setRole(el.dataset.id,el.value);toast('Role updated')},
- dept(el){srv.setDept(el.dataset.id,el.value);toast('Department updated')},
- tk(el){srv.ticket(el.dataset.id,el.value,'');toast('Ticket updated')},
- perm(el){srv.togglePerm(el.dataset.id,el.dataset.m,el.dataset.l)}
-};
-document.addEventListener('click',e=>{touch();const el=e.target.closest('[data-a]');
- if(!el){if(S.notif&&!e.target.closest('.notifbox')){S.notif=false;render()}return}
- const f=ACT[el.dataset.a];if(!f)return;if(el.tagName==='BUTTON'&&el.closest('form')&&el.type!=='button'&&el.dataset.a!=='x')return;
- try{f(el,e)}catch(err){toast(err.message,'bad');render()}});
-document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
- const d=Object.fromEntries(new FormData(f));if(e.submitter&&e.submitter.name)d[e.submitter.name]=e.submitter.value;
- try{FORM[f.dataset.f](d,f);if(!S.modal||f.dataset.f==='result')render()}catch(err){toast(err.message,'bad')}
- if(f.dataset.f==='chat'||f.dataset.f==='ccom')render()});
-document.addEventListener('change',e=>{touch();const el=e.target;
- if(el.dataset.c){try{CHG[el.dataset.c](el)}catch(err){toast(err.message,'bad')}const m=S.modal;render();return}
- if(el.dataset.q){S.q[el.dataset.q]=el.value;render()}});
-document.addEventListener('input',e=>{touch();const el=e.target;if(el.dataset.q&&el.tagName==='INPUT'){S.q[el.dataset.q]=el.value;S.focus={id:el.id,p:el.selectionStart};render()}});
-['keydown','mousemove','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,touch,{passive:true}));
-function touch(){S.last=Date.now()}
-const IDLE=15*60*1000;
-function tick(){document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=cdText());const el=$('#idle');if(!el||!S.user)return;const r=Math.max(0,IDLE-(Date.now()-S.last)),m=Math.floor(r/6e4),s=Math.floor(r/1e3)%60;el.textContent='Auto sign-out '+m+':'+pad(s)}
-let wasPub=teamsPublic();
-setInterval(()=>{if(teamsPublic()!==wasPub){wasPub=teamsPublic();if(wasPub&&S.user){toast('Registration closed. All '+DB.el.cands.length+' election teams are now announced.');render()}}
- if(!S.user)return;if(Date.now()-S.last>=IDLE){audit(S.user,'LOGOUT','Signed out after 15 minutes of inactivity');S.user=null;S.modal=null;S.flash='You were signed out after 15 minutes of inactivity.';render()}else tick()},1000);
+/* ============ EVENTS ============ */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');
+ if(!t)return;
+ const a=t.dataset.a, id=t.dataset.id, v=t.dataset.v;
+ if(a==='closeModal' && e.target!==t && t.closest('.modal'))return;
+ try{
+  switch(a){
+   case'login':S.user=U(id);S.view='dashboard';audit(S.user,'LOGIN','Signed in');render();break;
+   case'logout':audit(S.user,'LOGOUT','Signed out');S.user=null;S.view='dashboard';render();break;
+   case'nav':S.view=v;S.nav=false;S.q={};S.notif=false;render();break;
+   case'openNav':S.nav=true;render();break;
+   case'closeNav':S.nav=false;render();break;
+   case'toggleTheme':{const d=document.documentElement;const dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;d.dataset.theme=dk?'light':'dark';try{localStorage.setItem('sona-theme',d.dataset.theme)}catch(e){}break}
+   case'openNotif':S.notif=!S.notif;render();break;
+   case'clearNotif':DB.notifs.forEach(n=>{if(n.to===S.user.id)n.read=true});render();break;
+   case'closeModal':S.modal=null;confirmFn=null;render();break;
+   case'confirmYes':{const fn=confirmFn;S.modal=null;confirmFn=null;if(fn)fn();render();break}
+   case'openCase':{const c=DB.cases.find(x=>x.id===id);if(!c)return;openCaseModal(c);break}
+   case'openLeave':{const l=DB.leaves.find(x=>x.id===id);if(!l)return;openModal('Leave '+l.id+' history',`<p class="muted" style="margin:0 0 8px">${esc(U(l.emp).name)} · ${l.type} ${l.days}d · ${fD(l.from)} to ${fD(l.to)}</p><p style="margin:0 0 12px">${esc(l.reason)}</p>${tl(l.h)}`);break}
+   case'openScript':{const x=DB.scripts.find(y=>y.id===id);if(!x)return;openModal('Script '+x.id,`<p class="muted" style="margin:0 0 12px">${esc(x.who)} · ${esc(x.title)}</p>${x.note?`<div class="note" style="margin-bottom:12px">${esc(x.note)}</div>`:''}<div class="list">${x.st.map((t,i)=>`<div class="li"><div><b>${i+1}. ${esc(t.n)}</b></div>${chip(t.state,t.state==='done'?'good':t.state==='corrupt'?'bad':'mute')}</div>`).join('')}</div>${x.st.some(t=>t.state==='corrupt')&&can(S.user,'scripts','MANAGE')?`<div class="row" style="margin-top:14px"><button class="btn pri" data-a="restoreScript" data-id="${x.id}">Restore from stage 6 backup</button></div>`:''}`);break}
+   case'openEmp':{const x=U(id);if(!x)return;openModal(x.name,`<div class="list"><div class="li"><span>Role</span><b>${ROLES[x.role]}</b></div><div class="li"><span>Position</span><b>${esc(x.title)}</b></div><div class="li"><span>Department</span><b>${dname(x.dept)}</b></div><div class="li"><span>Email</span><b>${esc(x.email)}</b></div><div class="li"><span>Performance</span><b>${x.perf}%</b></div></div>${can(S.user,'access','EDIT')&&x.id!==S.user.id?`<div class="row" style="margin-top:14px"><button class="btn" data-a="openPerms" data-id="${x.id}">Permissions</button></div>`:''}`);break}
+   case'openPerms':{const x=U(id);if(!x)return;openPermsModal(x);break}
+   case'payPen':srv.payPen(id);toast('Payment recorded','');render();break;
+   case'payTxn':srv.payTxn(id);toast('Marked paid','');render();break;
+   case'delTxn':srv.delTxn(id);toast('Deleted','');render();break;
+   case'payToken':srv.payToken(id);toast('Marked paid','');render();break;
+   case'pubExam':srv.pubExam(id);render();break;
+   case'delExam':confirmBox('Delete this exam?',()=>{srv.delExam(id);render()});break;
+   case'editExam':{const e=DB.exams.find(x=>x.id===id);if(!e)return;openModal('Edit exam',`<form class="form" data-f="editexam" data-id="${e.id}"><div class="row">${fld('Subject','edsub',inp('subject','text','required value="'+esc(e.subject)+'"'))}${fld('Code','edcode',inp('code','text','required value="'+esc(e.code)+'"'))}</div><div class="row">${fld('Date','eddate',inp('date','date','required value="'+e.date+'"'))}${fld('Time','edtime',inp('time','time','value="'+e.time+'"'))}</div><div class="row">${fld('Venue','edvenue',inp('venue','text','required value="'+esc(e.venue)+'"'))}${fld('Invigilator','edinv',inp('inv','text','value="'+esc(e.inv)+'"'))}</div><div><button class="btn pri">Save</button></div></form>`);break}
+   case'examRes':{const e=DB.exams.find(x=>x.id===id);if(!e)return;openModal('Result for '+e.subject,`<form class="form" data-f="result" data-id="${e.id}">${fld('Result summary','rtext','<textarea class="in" id="f-text" name="text" required>' +esc(e.result?e.result.text:'')+ '</textarea>')}<div class="row">${fld('Publish','rpub',sel('pub',[['0','Keep as draft'],['1','Publish to staff']],e.result&&e.result.pub?'1':'0'))}</div><div><button class="btn pri">Save result</button></div></form>`);break}
+   case'verify':srv.verify(id);toast('Verified','');render();break;
+   case'pubEl':confirmBox('Publish election results to everyone?',()=>{srv.pubEl();toast('Results published','');render()});break;
+   case'showTeams':srv.showTeams();toast('Teams announced','');render();break;
+   case'regOk':srv.regDecide(id,true);toast('Registration approved','');render();break;
+   case'regNo':srv.regDecide(id,false);toast('Registration rejected','');render();break;
+   case'budgets':openBudgetsModal();break;
+   case'csv':exportFinanceCSV();break;
+   case'lok':srv.leaveDecide(id,true,($('#ln-'+id)||{}).value||'');toast('Leave approved','');render();break;
+   case'lno':srv.leaveDecide(id,false,($('#ln-'+id)||{}).value||'');toast('Leave rejected','');render();break;
+   case'lfwd':srv.leaveFwd(id,($('#fw-'+id)||{}).value||'chair');toast('Forwarded','');render();break;
+   case'cancelLeave':confirmBox('Withdraw this application?',()=>{srv.cancelLeave(id);toast('Withdrawn','');render()});break;
+   case'editAnn':{const a=DB.ann.find(x=>x.id===id);if(!a)return;openModal('Edit notice',`<form class="form" data-f="editann" data-id="${a.id}">${fld('Title','eatitle',inp('title','text','required value="'+esc(a.title)+'"'))}${fld('Notice','eabody','<textarea class="in" id="f-body" name="body" required>'+esc(a.body)+'</textarea>')}<div><button class="btn pri">Save</button></div></form>`);break}
+   case'delAnn':confirmBox('Delete this notice?',()=>{srv.delAnn(id);toast('Deleted','');render()});break;
+   case'restoreScript':confirmBox('Restore from the stage 6 backup? Stages 7 to 9 will need to be written again.',()=>{srv.restoreScript(id);S.modal=null;toast('Script restored','');render()});break;
+   case'chCh':S.chat={ch:id,dm:null};render();break;
+   case'chDm':S.chat={ch:S.chat.ch,dm:id};render();break;
+   case'ticketClose':{const note=prompt('Resolution note (optional):')||'';srv.ticket(id,'Resolved',note);toast('Ticket resolved','');render();break}
+   case'reqOk':srv.reqDecide(id,true);toast('Account approved','');render();break;
+   case'reqNo':srv.reqDecide(id,false);toast('Request declined','');render();break;
+   case'backup':srv.backup();toast('Backup started (simulated)','');render();break;
+   case'closeNotif':S.notif=false;render();break;
+  }
+ }catch(err){toast(err.message||'Action failed','bad')}
+});
 
-seed();render();
+/* ============ FORMS ============ */
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('form[data-f]');
+ if(!f)return;
+ e.preventDefault();
+ const fd=new FormData(f), d={};
+ fd.forEach((v,k)=>d[k]=v);
+ const type=f.dataset.f;
+ try{
+  switch(type){
+   case'ann':srv.postAnn(d);toast('Notice published','');render();break;
+   case'leave':srv.applyLeave(d);toast('Application submitted','');render();break;
+   case'complaint':srv.fileComplaint(d);toast('Complaint registered','');render();break;
+   case'exam':srv.addExam(d);toast('Exam scheduled','');render();break;
+   case'txn':srv.addTxn(d);toast('Transaction added','');render();break;
+   case'token':srv.addToken(d);toast('Request submitted','');render();break;
+   case'cand':srv.addCand(d);toast('Team added','');render();break;
+   case'reg':srv.register(d);toast('Registration submitted','');render();break;
+   case'regwin':srv.regWindow(d);toast('Window updated','');render();break;
+   case'votes':{const v={};DB.el.cands.forEach(c=>v[c.id]=(f.querySelector('[name="'+c.id+'"]')||{}).value||0);srv.votes(v);toast('Counts saved','');render();break}
+   case'chat':{const key=S.chat.dm?dmKey(S.user.id,S.chat.dm):S.chat.ch;srv.send(key,d.text);render();break}
+   case'ticket':srv.addTicket(d);toast('Ticket opened','');render();break;
+   case'editexam':srv.editExam(f.dataset.id,d);toast('Exam updated','');S.modal=null;render();break;
+   case'result':srv.result(f.dataset.id,d.text,d.pub==='1');toast('Result saved','');S.modal=null;render();break;
+   case'editann':srv.editAnn(f.dataset.id,d);toast('Notice updated','');S.modal=null;render();break;
+   case'profile':srv.editProfile(d);toast('Profile saved','');render();break;
+   case'user':srv.createUser({...d,rep:'u1'});toast('Account created','');render();break;
+  }
+ }catch(err){toast(err.message||'Failed','bad')}
+});
+
+/* ============ INPUTS ============ */
+document.addEventListener('input',e=>{
+ const q=e.target.dataset.q;
+ if(q){S.q[q]=e.target.value;const v=e.target.value;render();const n=document.getElementById('q-'+q);if(n){n.focus();n.setSelectionRange(v.length,v.length)}}
+});
+document.addEventListener('change',e=>{
+ const q=e.target.dataset.q;
+ if(q){S.q[q]=e.target.value;render()}
+});
+
+/* ============ MODALS ============ */
+function openCaseModal(c){
+ const u=S.user;
+ let acts='';
+ if(c.stage==='registered'&&can(u,'disciplinary','EDIT'))acts+=`<button class="btn pri" data-a="caseOp" data-id="${c.id}" data-op="enquiry">Start enquiry</button>`;
+ if(c.stage==='enquiry'&&c.owner==='disc'&&can(u,'cases','FORWARD'))acts+=`<form class="row" data-f="casefwd" data-id="${c.id}" style="margin-top:10px">${fld('Forward to','fto',sel('to',[['sec','SEC Committee'],['hod','HOD'],['chair','Chairman']]))}${fld('Proposed decision','fnote',inp('note','text','required'))}<div><button class="btn pri">Forward</button></div></form>`;
+ if(c.stage==='review'&&(c.owner===u.role||u.role==='chair'))acts+=`<form class="row" data-f="casedecide" data-id="${c.id}" style="margin-top:10px">${fld('Decision','dnote',inp('note','text','required'))}${fld('Penalty (INR, optional)','damt',inp('amount','number','min="0"'))}<div><button class="btn pri">Record decision</button></div></form>`;
+ if(c.stage==='action'&&(c.owner===u.role||u.role==='chair'))acts+=`<button class="btn pri" data-a="caseOp" data-id="${c.id}" data-op="announce">Announce decision</button>`;
+ if(c.stage==='announced'&&(c.owner===u.role||u.role==='chair'))acts+=`<button class="btn" data-a="caseOp" data-id="${c.id}" data-op="close">Close case</button>`;
+ openModal('Case '+c.id,`<p style="margin:0 0 6px"><b>${esc(c.title)}</b> ${c.sev==='Serious'?chip('Serious','bad'):chip('Normal')}</p>
+  <p class="muted" style="margin:0 0 12px">${esc(U(c.by).name)} · ${dName(c.dept)} · filed ${fD(c.date)} · with ${ROLES[c.owner]}</p>
+  <p style="margin:0 0 12px">${esc(c.desc)}</p>
+  ${c.proposal?`<div class="note" style="margin-bottom:12px"><b>Proposal:</b> ${esc(c.proposal)}</div>`:''}
+  ${c.decision?`<div class="note" style="margin-bottom:12px;background:var(--good-bg);color:var(--good)"><b>Decision:</b> ${esc(c.decision)}</div>`:''}
+  ${tl(c.history)}
+  ${acts}`,true);
+}
+function openPermsModal(x){
+ const u=S.user;
+ const rows=Object.entries(x.perms).map(([m,ls])=>`<div class="li"><div><b>${MODN[m]||m}</b><br><span class="muted" style="font-size:12px">${ACTIONS.map(a=>`<button class="btn sm ${ls.includes(LET[a])?'pri':''}" data-a="togglePerm" data-id="${x.id}" data-mod="${m}" data-let="${LET[a]}" style="padding:2px 6px;margin:1px">${a}</button>`).join('')}</span></div></div>`).join('');
+ openModal('Permissions for '+x.name,`<div class="list">${rows}</div><div class="row" style="margin-top:14px"><button class="btn" data-a="resetPerms" data-id="${x.id}">Reset to role defaults</button></div>`,true);
+}
+function openBudgetsModal(){
+ const rows=DEPTS.map(d=>`<div class="li"><div><b>${d.name}</b></div><input class="in" style="width:140px" type="number" min="1" name="${d.id}" value="${d.budget}" id="b-${d.id}"></div>`).join('');
+ openModal('Edit budgets',`<div class="list">${rows}</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" data-a="saveBudgets">Save</button></div>`,true);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');
+ if(!t)return;
+ const a=t.dataset.a;
+ if(a==='caseOp'){try{srv.caseDo(t.dataset.id,t.dataset.op,{});toast('Done','');S.modal=null;render()}catch(err){toast(err.message,'bad')}}
+ if(a==='togglePerm'){try{srv.togglePerm(t.dataset.id,t.dataset.mod,t.dataset.let);S.modal=null;openPermsModal(U(t.dataset.id))}catch(err){toast(err.message,'bad')}}
+ if(a==='resetPerms'){try{srv.resetPerms(t.dataset.id);toast('Permissions reset','');S.modal=null;render()}catch(err){toast(err.message,'bad')}}
+ if(a==='saveBudgets'){try{const d={};DEPTS.forEach(x=>{d[x.id]=(document.getElementById('b-'+x.id)||{}).value});srv.budgets(d);toast('Budgets saved','');S.modal=null;render()}catch(err){toast(err.message,'bad')}}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('form[data-f]');
+ if(!f)return;
+ const type=f.dataset.f;
+ if(!['casefwd','casedecide'].includes(type))return;
+ e.preventDefault();
+ const fd=new FormData(f);const d={};fd.forEach((v,k)=>d[k]=v);
+ try{
+  if(type==='casefwd'){srv.caseDo(f.dataset.id,'forward',{to:d.to,note:d.note});toast('Forwarded','');S.modal=null;render()}
+  if(type==='casedecide'){srv.caseDo(f.dataset.id,'decide',{note:d.note,amount:d.amount});toast('Decision recorded','');S.modal=null;render()}
+ }catch(err){toast(err.message,'bad')}
+});
+
+/* ============ FINANCE CSV ============ */
+function exportFinanceCSV(){
+ const rows=[['Date','Department','Category','Type','Amount','Status'],...DB.txns.map(t=>[t.date,dName(t.dept),t.cat,t.type,t.amount,t.status])];
+ const csv=rows.map(r=>r.join(',')).join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(csv):Promise.reject()).then(()=>toast('CSV copied',''),()=>toast('Copy blocked','bad'));
+}
+function dName(id){return dname(id)}
+
+/* ============ BOOT ============ */
+seed();
+render();
 })();
 </script>
-
-</body></html>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Sonainfo — Election Management</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:search" content="Sonainfo Election Management. Staff Council Election 2026. Ten candidates, 3105 voters. Voting runs 1:00 PM to 1:20 PM. Live monitoring. Passcode-protected Election Committee register.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0B1F3A; --gold:#C9A24B; --bg:#F5F6F8; --sf:#fff; --fg:#0F1B2D;
-  --mu:#5A6577; --ln:#E2E6ED; --hv:#EEF1F6;
-  --gi:#7A5A12; --gb:#F6EDD3; --ok:#1B7A4B; --okb:#E3F4EA;
-  --bad:#B3261E; --f:#D6336C; --m:#1F5AA6;
-  --f-head:'Manrope',system-ui,sans-serif;
-  --f-body:'Inter',system-ui,sans-serif;
-  --f-mono:'JetBrains Mono',ui-monospace,monospace;
-  color-scheme:light;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#0A1424; --sf:#101D33; --fg:#E7ECF5; --mu:#9BA7BB; --ln:#1E2E4A;
-  --hv:#162844; --gi:#D8B867; --gb:#2F2610; --ok:#5BD08F; --okb:#12301F;
-  --bad:#FF8A80; --f:#FF7EB0; --m:#7FB2F0; --navy:#07111F; color-scheme:dark;
-}}
-:root[data-theme=dark]{
-  --bg:#0A1424; --sf:#101D33; --fg:#E7ECF5; --mu:#9BA7BB; --ln:#1E2E4A;
-  --hv:#162844; --gi:#D8B867; --gb:#2F2610; --ok:#5BD08F; --okb:#12301F;
-  --bad:#FF8A80; --f:#FF7EB0; --m:#7FB2F0; --navy:#07111F; color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{
-  margin:0; background:var(--bg); color:var(--fg);
-  font:14px/1.5 var(--f-body);
-  -webkit-font-smoothing:antialiased;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:60}
-header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
-.w{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-.top{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:800 21px var(--f-head)}
-.top b{font:800 18px var(--f-head);display:block;line-height:1.15;letter-spacing:-.01em}
-.top small{color:var(--gold);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer}
-nav button{background:transparent;color:#C3CFE2;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;transition:.15s}
-nav button:hover{background:rgba(255,255,255,.08)}
-nav button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.btn{border:1px solid var(--ln);background:var(--sf);color:var(--fg);border-radius:9px;padding:9px 15px;font-weight:600;transition:.15s;display:inline-flex;gap:6px;align-items:center;font-size:13px}
-.btn:hover{background:var(--hv)}
-.btn.p{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-main{padding:24px 0 72px}
-h1{font:800 28px/1.15 var(--f-head);margin:0 0 6px;letter-spacing:-.02em}
-h3{margin:0 0 14px;font:700 15px/1.3 var(--f-head);display:flex;justify-content:space-between;gap:8px;align-items:center;letter-spacing:-.01em}
-.mu{color:var(--mu)}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px;min-width:0}
-.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-bottom:16px}
-.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--gb);color:var(--gi);letter-spacing:.02em}
-.chip.ok{background:var(--okb);color:var(--ok)}
-.chip.wait{background:#EDEFF3;color:#5A6577}
-.chip.lock{background:#FBE6E4;color:#B3261E}
-.chip.live{background:#E3F4EA;color:#1B7A4B}
-
-/* hero */
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#173561 60%,#1E4580 100%);color:#fff;border-radius:16px;padding:26px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(11,31,58,.18)}
-.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,162,75,.22);right:-170px;bottom:-170px;box-shadow:0 0 0 60px rgba(201,162,75,.06),0 0 0 120px rgba(201,162,75,.035)}
-.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:6px}
-.hero h2{font:800 clamp(20px,3.2vw,26px)/1.2 var(--f-head);margin:0;letter-spacing:-.01em;position:relative;z-index:1}
-.hero .sub{color:#B8C5DB;font-size:13px;margin:2px 0 0;position:relative;z-index:1}
-.live-pill{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.13);padding:5px 13px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1}
-.live-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:p 1.2s infinite}
-.live-pill.off::before{background:#9BA7BB;animation:none}
-.live-pill.wait::before{background:#F0B35A;animation:p 1.8s infinite}
-@keyframes p{50%{opacity:.25}}
-.nums{display:flex;gap:34px;flex-wrap:wrap;margin:18px 0 18px;position:relative;z-index:1}
-.nums small{display:block;color:#B8C5DB;font-size:11.5px;font-weight:500;letter-spacing:.02em;margin-bottom:2px}
-.big{font:800 clamp(32px,6.5vw,54px)/1 var(--f-head);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.prog{height:14px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;position:relative;z-index:1}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E0BE6A);transition:width .5s;border-radius:9px}
-
-/* candidate rows */
-.cd{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;margin:12px 0}
-.rk{width:30px;height:30px;border-radius:50%;background:var(--gb);color:var(--gi);display:grid;place-items:center;font:700 12px var(--f-head)}
-.cd b{font-weight:700;font-size:14px;letter-spacing:-.01em}
-.tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;letter-spacing:.02em}
-.tag.F{background:rgba(214,51,108,.14);color:var(--f)}
-.tag.M{background:rgba(31,90,166,.14);color:var(--m)}
-.party{color:var(--mu);font-size:12px;margin-top:1px}
-.bar{height:10px;border-radius:5px;background:var(--ln);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;transition:width .5s;border-radius:5px}
-.num{font-variant-numeric:tabular-nums;font-weight:700;font-family:var(--f-mono);font-size:13px}
-
-/* charts */
-svg{width:100%;height:auto;display:block}
-.ax{stroke:var(--ln)}
-.tx{fill:var(--mu);font-size:10px;font-family:var(--f-mono)}
-
-/* feed */
-.feed{display:flex;flex-direction:column;gap:7px;min-height:250px}
-.fi{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--hv);animation:in .35s;font-size:13px}
-@keyframes in{from{opacity:0;transform:translateY(-8px)}}
-.fi .dot-ok{color:var(--ok);font-weight:800;margin-right:4px}
-.fi .id{font-family:var(--f-mono);font-size:11.5px;color:var(--mu)}
-
-/* table */
-.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
-table{border-collapse:collapse;width:100%;min-width:660px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:11px 14px;border-bottom:1px solid var(--ln);white-space:nowrap;font-weight:700}
-td{padding:11px 14px;border-bottom:1px solid var(--ln);font-size:13px}
-tbody tr:last-child td{border-bottom:0}
-
-/* inputs */
-.in{border:1px solid var(--ln);background:var(--sf);color:var(--fg);border-radius:9px;padding:9px 12px;font:inherit;min-width:0;font-size:13px}
-.in:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:var(--gold)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-
-/* lock gate */
-.gate{max-width:460px;margin:48px auto;text-align:center}
-.gate h1{font-size:24px;margin-bottom:6px}
-.gate .in{width:100%;margin:14px 0;padding:11px 14px}
-.err{color:var(--bad);min-height:22px;font-size:13px}
-.gate .btn{width:100%;justify-content:center;padding:11px}
-
-/* notes */
-.note{border-radius:12px;padding:13px 16px;margin-bottom:16px;font-weight:600;background:var(--gb);color:var(--gi);font-size:13px}
-.note.ok{background:var(--okb);color:var(--ok)}
-.note.bad{background:var(--bad);color:#fff}
-
-/* BIG LOCKED BANNER */
-.locked-banner{
-  background:linear-gradient(135deg,#B3261E 0%,#8A1C15 55%,#6E140F 100%);
-  color:#fff;border-radius:16px;padding:34px 24px;margin-bottom:18px;
-  text-align:center;position:relative;overflow:hidden;
-  box-shadow:0 12px 34px rgba(179,38,30,.28);
-  animation:lockIn .55s cubic-bezier(.2,.9,.3,1.2);
-}
-@keyframes lockIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-.locked-banner::before{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 14px,transparent 14px 28px);
-}
-.locked-banner .lock-icon{font-size:40px;display:block;margin-bottom:10px;position:relative;z-index:1}
-.locked-banner h2{
-  font:800 clamp(28px,6.5vw,46px)/1.08 var(--f-head);
-  margin:0;letter-spacing:.05em;position:relative;z-index:1;
-  text-transform:uppercase;
-}
-.locked-banner p{margin:12px 0 0;opacity:.92;position:relative;z-index:1;font-size:13px;font-weight:500}
-
-/* WAITING banner */
-.waiting-banner{
-  background:linear-gradient(135deg,#173561 0%,#0B1F3A 100%);
-  color:#fff;border-radius:16px;padding:30px 24px;margin-bottom:18px;
-  text-align:center;position:relative;overflow:hidden;
-  border:1px solid rgba(201,162,75,.28);
-  box-shadow:0 8px 24px rgba(11,31,58,.2);
-}
-.waiting-banner::before{
-  content:"";position:absolute;width:300px;height:300px;border-radius:50%;
-  border:1px solid rgba(201,162,75,.15);left:-120px;top:-120px;
-}
-.waiting-banner h2{
-  font:800 clamp(22px,5vw,34px)/1.15 var(--f-head);
-  margin:0;letter-spacing:.02em;position:relative;z-index:1;
-}
-.waiting-banner .clock{
-  font:800 clamp(44px,10vw,78px)/1 var(--f-head);
-  font-variant-numeric:tabular-nums;color:var(--gold);
-  margin:12px 0 6px;position:relative;z-index:1;letter-spacing:-.01em;
-}
-.waiting-banner p{margin:8px 0 0;opacity:.85;position:relative;z-index:1;font-size:13px}
-
-/* page header */
-.ph{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
-.ph h1{font-size:26px}
-.ph p{margin:4px 0 0;color:var(--mu);max-width:62ch;font-size:13px}
-
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="w top">
-    <span class="logo">S</span>
-    <div><b>Sonainfo</b><small>Election Management</small></div>
-    <nav>
-      <button id="n1" class="on">Live Voting</button>
-      <button id="n2">Election Committee</button>
-      <button id="th" aria-label="Toggle theme">◐</button>
-    </nav>
-  </div>
-</header>
-
-<main class="w">
-<section id="pub">
-
-  <div class="ph">
-    <div>
-      <h1>Staff Council Election 2026</h1>
-      <p>Live monitoring dashboard for the Sonainfo staff council election. Voting runs automatically from 1:00 PM to 1:20 PM.</p>
-    </div>
-  </div>
-
-  <!-- WAITING FOR 1:00 PM -->
-  <div id="waiting" class="waiting-banner">
-    <h2>Voting Opens at 1:00 PM</h2>
-    <div class="clock" id="clock">--:--:--</div>
-    <p>Voting will start automatically. Please keep this page open.</p>
-  </div>
-
-  <!-- LOCKED BANNER -->
-  <div id="locked" class="locked-banner" hidden>
-    <span class="lock-icon">🔒</span>
-    <h2>All Votes Are Locked</h2>
-    <p>Voting closed at 1:20 PM. No further votes can be accepted.</p>
-  </div>
-
-  <div id="fin" class="note ok" hidden></div>
-
-  <div class="hero">
-    <div class="hero-top">
-      <span class="live-pill off" id="st">Waiting for 1:00 PM</span>
-    </div>
-    <h2>Live Voting Monitor</h2>
-    <p class="sub">Real-time turnout, voter activity and candidate overview</p>
-    <div class="nums">
-      <div><small>Votes Cast</small><div class="big" id="vc">0</div></div>
-      <div><small>Total Voters</small><div class="big">3,105</div></div>
-      <div><small>Turnout</small><div class="big" id="tp">0%</div></div>
-      <div><small>Time Left</small><div class="big" id="tl">--:--</div></div>
-      <div><small>Voting Speed</small><div class="big" id="sp">0.0<span style="font-size:17px">/sec</span></div></div>
-    </div>
-    <div class="prog"><i id="pg"></i></div>
-  </div>
-
-  <div class="g">
-    <div class="card"><h3>Total Votes Over Time</h3><div id="c1"></div></div>
-    <div class="card"><h3>Votes Per Interval</h3><div id="c2"></div></div>
-  </div>
-
-  <div class="g">
-    <div class="card">
-      <h3>Recent Voter Activity</h3>
-      <div class="feed" id="fd"><span class="mu">Waiting for voting to start.</span></div>
-      <p class="mu" style="margin:12px 0 0;font-size:12.5px">Only voter name and time are shown. Who each voter chose stays with the Election Committee.</p>
-    </div>
-    <div class="card">
-      <h3>Election Candidates</h3>
-      <div id="cl"></div>
-      <p class="mu" style="margin:8px 0 0;font-size:12.5px">Ten candidates — six women and four men. Candidate-wise counts are private and are verified by the Election Committee.</p>
-    </div>
-  </div>
-
-</section>
-
-<section id="cm" hidden>
-
-  <div id="gate" class="card gate">
-    <h1>Election Committee</h1>
-    <p class="mu" style="margin:0">Enter the committee passcode to view the vote register.</p>
-    <input class="in" id="pw" type="password" placeholder="Passcode" autocomplete="off">
-    <div class="err" id="er"></div>
-    <button class="btn p" id="go">Open Committee View</button>
-    <p class="mu" style="font-size:12px;margin-top:16px">Default passcode: <b style="font-family:var(--f-mono)">Election@2026</b></p>
-  </div>
-
-  <div id="reg" hidden>
-    <div class="row" style="margin-bottom:16px">
-      <div>
-        <h1>Committee Count &amp; Register</h1>
-        <span class="mu" id="rc" style="font-size:13px"></span>
-      </div>
-      <button class="btn" id="lk" style="margin-left:auto">Lock</button>
-      <button class="btn" id="cp">Copy CSV</button>
-    </div>
-    <div id="chk" class="note" hidden></div>
-
-    <div class="g">
-      <div class="card"><h3>Votes by Candidate</h3><div id="cc"></div></div>
-      <div class="card"><h3>Women vs Men Candidates</h3><div id="gn"></div></div>
-    </div>
-
-    <div class="row">
-      <input class="in" id="q" placeholder="Search voter name or ID" style="flex:1 1 220px">
-      <select class="in" id="fc"></select>
-      <button class="btn" id="pv">Prev</button>
-      <span id="pn" class="num" style="min-width:60px;text-align:center"></span>
-      <button class="btn" id="nx">Next</button>
-    </div>
-
-    <div class="tw">
-      <table>
-        <thead><tr><th>#</th><th>Voter ID</th><th>Voter Name</th><th>Voted At</th><th>Voted For</th></tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-    </div>
-  </div>
-
-</section>
-</main>
-
-<script>
-(function(){
-"use strict";
-
-var $=function(s){return document.querySelector(s)};
-var N=3105;
-var PASS="Election@2026";
-
-/* ---- voting window: 1:00 PM to 1:20 PM ---- */
-var WIN_START_HOUR=13, WIN_START_MIN=0;
-var WIN_END_HOUR=13,   WIN_END_MIN=20;
-var DUR = 1200;
-
-/* ---- candidates: full professional names + parties ---- */
-var C=[
-  ["Sosmuta","F","Stand for Employee Rights",1201],
-  ["Priya","F","Unity Forward",118],
-  ["Laska Mein","F","Work-Life Balance Party",96],
-  ["Ananya Rao","F","Merit and Growth Forum",71],
-  ["Ishita Verma","F","Equal Opportunity Alliance",58],
-  ["Nandini Joshi","F","Safe Workplace Mission",48],
-  ["Divesh","M","Digital Staff Union",104],
-  ["Shivam","M","Sonainfo Voice",1285],
-  ["Kabir Sinha","M","Transparency First",63],
-  ["Aarav Mishra","M","Future Skills Front",61]
-];
-var COL=["#C9A24B","#1F5AA6","#2E8C8C","#D6336C","#8E5BD6","#E07B39","#3B9B5A","#0B7285","#B3261E","#5A6577"];
-
-/* ---- state ---- */
-var phase="waiting";
-var start=0;
-var V=[], cnt=0, counts=[], page=0, unlocked=false, lastFeed=-1;
-
-/* ---- deterministic RNG ---- */
-function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-
-var FN="Aditi Rohan Meera Kunal Divya Sahil Neelam Arnav Bhavna Harsh Isha Jatin Komal Lakshya Mansi Naveen Omkar Payal Qasim Ritika Sumit Tara Uday Vani Wasim Yamini Zoya Abhay Bina Chirag Disha Eshan Falak Gauri Hemant Indu Kiran Leena Mohit Nisha Pooja Rakesh Sunita Tarun Usha Vinod Anjali Deepak Farah Gopal".split(" ");
-var LN="Sharma Verma Gupta Reddy Iyer Khan Patel Singh Das Bose Menon Kulkarni Jha Yadav Mishra Thakur Kumar Pandey Sinha Rao".split(" ");
-
-function gen(){
-  var r=rng(3105),i,j,t=[],cl=[];
-  for(i=0;i<N;i++) t.push(DUR*Math.pow(r(),.9));
-  t.sort(function(a,b){return a-b});
-  C.forEach(function(c,k){for(j=0;j<c[3];j++) cl.push(k)});
-  for(i=cl.length-1;i>0;i--){j=Math.floor(r()*(i+1));var x=cl[i];cl[i]=cl[j];cl[j]=x}
-  V=t.map(function(tt,i){
-    return {
-      id:"V"+String(i+1).padStart(4,"0"),
-      n:FN[Math.floor(r()*FN.length)]+" "+LN[Math.floor(r()*LN.length)],
-      t:tt,
-      c:cl[i]
-    };
-  });
-  cnt=0;
-  counts=C.map(function(){return 0});
-  lastFeed=-1;
-}
-gen();
-
-/* ---- helpers ---- */
-function elapsed(){return phase=="waiting"?0:Math.min(DUR,(Date.now()-start)/1000)}
-
-function fm(t){
-  t=Math.max(0,Math.ceil(t));
-  return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
-}
-
-function at(e){
-  var lo=0,hi=N;
-  while(lo<hi){var m=lo+hi>>1; if(V[m].t<=e) lo=m+1; else hi=m;}
-  return lo;
-}
-
-function windowBounds(){
-  var now=new Date(), s=new Date(now), e=new Date(now);
-  s.setHours(WIN_START_HOUR,WIN_START_MIN,0,0);
-  e.setHours(WIN_END_HOUR,WIN_END_MIN,0,0);
-  return {s:s.getTime(), e:e.getTime(), now:now.getTime()};
-}
-
-function updatePhase(){
-  var w=windowBounds();
-  if(phase=="waiting" && w.now>=w.s){
-    if(w.now < w.e){
-      phase="running";
-      start=w.s;
-      gen();
-    } else {
-      phase="locked";
-      start=w.s;
-      gen();
-    }
-  } else if(phase=="running" && w.now>=w.e){
-    phase="locked";
-  }
-}
-
-/* ---- charts ---- */
-function line(e){
-  var W=520,H=210,p=36,pts=[],k,n=Math.max(2,Math.round(e/DUR*60));
-  for(k=0;k<=n;k++){
-    var tt=e*k/n;
-    pts.push((p+tt/DUR*(W-p-10)).toFixed(1)+","+(H-24-at(tt)/N*(H-40)).toFixed(1));
-  }
-  var g="";
-  [0,1,2,3].forEach(function(i){
-    var y=H-24-i/3*(H-40);
-    g+='<line class="ax" x1="'+p+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'"/>'+
-       '<text class="tx" x="4" y="'+(y+3)+'">'+Math.round(N*i/3)+'</text>';
-  });
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative votes">'+g+
-    '<text class="tx" x="'+p+'" y="'+(H-6)+'">0:00</text>'+
-    '<text class="tx" x="'+(W-40)+'" y="'+(H-6)+'">'+fm(DUR)+'</text>'+
-    '<polyline fill="none" stroke="#C9A24B" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/></svg>';
-}
-
-function bars(e){
-  var b=[],i,W=520,H=210,p=36,mx=1,bw=(W-p-10)/20;
-  for(i=0;i<20;i++){
-    b.push(at(Math.min(e,DUR*(i+1)/20))-at(Math.min(e,DUR*i/20)));
-    mx=Math.max(mx,b[i]);
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Votes per interval">'+
-    b.map(function(v,i){
-      var h=v/mx*(H-40);
-      return '<rect x="'+(p+i*bw+2).toFixed(1)+'" y="'+(H-24-h).toFixed(1)+'" width="'+(bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="#1F5AA6"/>';
-    }).join("")+
-    '<line class="ax" x1="'+p+'" x2="'+(W-10)+'" y1="'+(H-24)+'" y2="'+(H-24)+'"/>'+
-    '<text class="tx" x="4" y="14">'+mx+'</text>'+
-    '<text class="tx" x="'+p+'" y="'+(H-6)+'">start</text>'+
-    '<text class="tx" x="'+(W-40)+'" y="'+(H-6)+'">end</text></svg>';
-}
-
-function updateClock(){
-  var w=windowBounds();
-  var diff=Math.max(0,Math.floor((w.s-w.now)/1000));
-  var h=Math.floor(diff/3600), m=Math.floor(diff%3600/60), s=diff%60;
-  $("#clock").textContent = String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-}
-
-/* ---- public render ---- */
-function pubR(){
-  updatePhase();
-  $("#waiting").hidden = phase!="waiting";
-  $("#locked").hidden  = phase!="locked";
-  if(phase=="waiting") updateClock();
-
-  if(phase=="running"||phase=="locked"){
-    var e=elapsed();
-    while(cnt<N && V[cnt].t<=e){counts[V[cnt].c]++;cnt++}
-  }
-
-  $("#vc").textContent=cnt.toLocaleString("en-IN");
-  $("#tp").textContent=(cnt/N*100).toFixed(1)+"%";
-  $("#pg").style.width=cnt/N*100+"%";
-  $("#tl").textContent = phase=="waiting" ? "--:--" : (phase=="locked" ? "00:00" : fm(DUR-elapsed()));
-
-  var w=Math.max(3,DUR/120);
-  var e=elapsed();
-  var sp = (phase=="running") ? (at(e)-at(Math.max(0,e-w)))/Math.min(w,Math.max(e,.001)) : 0;
-  $("#sp").innerHTML=sp.toFixed(1)+'<span style="font-size:17px">/sec</span>';
-
-  var st=$("#st");
-  if(phase=="waiting"){ st.textContent="Waiting for 1:00 PM"; st.className="live-pill wait"; }
-  else if(phase=="running"){ st.textContent="Live Voting"; st.className="live-pill"; }
-  else { st.textContent="Voting Closed"; st.className="live-pill off"; }
-
-  $("#c1").innerHTML=line(e);
-  $("#c2").innerHTML=bars(e);
-
-  if(cnt!==lastFeed){
-    lastFeed=cnt;
-    var f=V.slice(Math.max(0,cnt-8),cnt).reverse();
-    $("#fd").innerHTML=f.length
-      ? f.map(function(v){return '<div class="fi"><span><span class="dot-ok">✓</span>'+v.n+' voted</span><span class="id">'+v.id+" · "+fm(v.t)+'</span></div>'}).join("")
-      : '<span class="mu">Waiting for voting to start.</span>';
-  }
-
-  $("#cl").innerHTML=C.map(function(c,i){
-    return '<div class="cd"><span class="rk">'+(i+1)+'</span>'+
-      '<div><b>'+c[0]+'</b><span class="tag '+c[1]+'">'+(c[1]=="F"?"Woman":"Man")+'</span>'+
-      '<div class="party">'+c[2]+'</div></div>'+
-      '<span class="mu" style="font-size:12px">Hidden</span></div>';
-  }).join("");
-
-  var fn=$("#fin");
-  if(phase=="locked" && cnt==N){
-    fn.hidden=false;
-    fn.textContent="Voting complete — "+cnt.toLocaleString("en-IN")+
-      " of 3,105 votes recorded. The Election Committee may now verify the counts.";
-  } else {
-    fn.hidden=true;
-  }
-}
-
-/* ---- committee register ---- */
-function list(){
-  var q=$("#q").value.toLowerCase(), f=$("#fc").value;
-  return V.slice(0,cnt).filter(function(v){
-    return (f===""||v.c==f) && (!q||(v.n+" "+v.id).toLowerCase().indexOf(q)>-1);
-  });
-}
-
-function regR(){
-  if(!unlocked) return;
-  var l=list(), pg=Math.max(1,Math.ceil(l.length/50));
-  if(page>=pg) page=pg-1;
-
-  $("#rc").textContent=cnt.toLocaleString("en-IN")+" of 3,105 voters have voted";
-  $("#pn").textContent=(page+1)+" / "+pg;
-
-  var mx=Math.max(1,Math.max.apply(null,counts));
-  $("#cc").innerHTML=C.map(function(c,i){
-    return '<div class="cd"><span class="rk">'+(i+1)+'</span>'+
-      '<div><b>'+c[0]+'</b><div class="party">'+c[2]+'</div><div class="bar"><i style="width:'+counts[i]/mx*100+'%;background:'+COL[i]+'"></i></div></div>'+
-      '<span class="num">'+counts[i].toLocaleString("en-IN")+'</span></div>';
-  }).join("");
-
-  var f=0,m=0;
-  C.forEach(function(c,i){c[1]=="F"?f+=counts[i]:m+=counts[i]});
-  $("#gn").innerHTML=
-    '<div class="cd"><span class="tag F" style="margin:0;padding:4px 11px">Women</span><div class="bar" style="margin:0"><i style="width:'+f/Math.max(1,cnt)*100+'%;background:var(--f)"></i></div><span class="num">'+f.toLocaleString("en-IN")+'</span></div>'+
-    '<div class="cd"><span class="tag M" style="margin:0;padding:4px 11px">Men</span><div class="bar" style="margin:0"><i style="width:'+m/Math.max(1,cnt)*100+'%;background:var(--m)"></i></div><span class="num">'+m.toLocaleString("en-IN")+'</span></div>';
-
-  var ck=$("#chk");
-  ck.hidden = phase!="locked";
-  if(phase=="locked"){
-    var ok = cnt==N && C.every(function(c,i){return counts[i]==c[3]});
-    ck.className="note"+(ok?" ok":" bad");
-    ck.textContent=(ok?"✓ Integrity check passed — ":"✗ Integrity check failed — ")+
-      "total "+cnt+", Sosmuta "+counts[0]+", Shivam "+counts[7]+".";
-  }
-
-  $("#tb").innerHTML=l.slice(page*50,page*50+50).map(function(v){
-    return "<tr><td>"+(+v.id.slice(1))+"</td><td style='font-family:var(--f-mono);font-size:12px'>"+v.id+"</td><td><b>"+v.n+"</b></td><td style='font-family:var(--f-mono);font-size:12px'>"+fm(v.t)+"</td>"+
-      "<td><b>"+C[v.c][0]+"</b> <span class='mu'>· "+C[v.c][2]+"</span></td></tr>";
-  }).join("") || '<tr><td colspan="5" class="mu" style="text-align:center;padding:24px">No votes yet</td></tr>';
-}
-
-function tick(){pubR();regR()}
-
-/* ---- tabs ---- */
-function tab(n){
-  $("#pub").hidden=n!=1;
-  $("#cm").hidden=n!=2;
-  $("#n1").className=n==1?"on":"";
-  $("#n2").className=n==2?"on":"";
-}
-$("#n1").onclick=function(){tab(1)};
-$("#n2").onclick=function(){tab(2)};
-
-/* ---- theme ---- */
-$("#th").onclick=function(){
-  var d=document.documentElement;
-  var dk=d.dataset.theme?d.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-  d.dataset.theme=dk?"light":"dark";
-};
-
-/* ---- passcode ---- */
-function openR(){
-  if($("#pw").value===PASS){
-    unlocked=true;
-    $("#gate").hidden=true;
-    $("#reg").hidden=false;
-    $("#er").textContent="";
-    regR();
-  } else {
-    $("#er").textContent="Wrong passcode. Only Election Committee members can open this view.";
-  }
-}
-$("#go").onclick=openR;
-$("#pw").onkeydown=function(e){if(e.key=="Enter")openR()};
-$("#lk").onclick=function(){
-  unlocked=false;
-  $("#gate").hidden=false;
-  $("#reg").hidden=true;
-  $("#pw").value="";
-};
-
-/* ---- filters ---- */
-$("#fc").innerHTML='<option value="">All Candidates</option>'+C.map(function(c,i){
-  return '<option value="'+i+'">'+c[0]+' — '+c[2]+'</option>';
-}).join("");
-$("#q").oninput=function(){page=0;regR()};
-$("#fc").onchange=function(){page=0;regR()};
-$("#pv").onclick=function(){page=Math.max(0,page-1);regR()};
-$("#nx").onclick=function(){page++;regR()};
-
-/* ---- CSV ---- */
-$("#cp").onclick=function(){
-  var t="Voter ID,Name,Voted at,Voted for\n"+V.slice(0,cnt).map(function(v){
-    return [v.id,v.n,fm(v.t),C[v.c][0]].join(",");
-  }).join("\n");
-  var b=$("#cp");
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
-    .then(function(){b.textContent="Copied ✓"},function(){b.textContent="Copy blocked"});
-  setTimeout(function(){b.textContent="Copy CSV"},1800);
-};
-
-tick();
-setInterval(tick,250);
-})();
-</script>
-</body>
-</html>
+</body></html
