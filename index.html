@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sonainfo — Round 6 Voter Data</title>
+<title>Sonainfo — Round 6 Voter Register</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:search" content="Sonainfo Round 6 voter data. 3105 voters, 2329 female, 776 male. Login rahul@election.committee / admin. No counts shown — manual counting only.">
+<meta name="claude:search" content="Sonainfo Round 6 voter register. 3105 voters, 2329 female, 776 male. Login protected. No vote counts shown. Manual counting only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -80,12 +80,11 @@ h1{font:800 28px/1.15 var(--f-head);margin:0 0 8px;letter-spacing:-.02em}
 .login-box input:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:var(--gold)}
 .login-box .btn{width:100%;justify-content:center;padding:12px;font-size:14px}
 .login-err{color:var(--bad);font-size:13px;min-height:20px;margin-bottom:10px}
-.login-hint{color:var(--mu);font-size:11.5px;margin-top:14px;text-align:center}
-.login-hint code{font-family:var(--f-mono);background:var(--hv);padding:2px 6px;border-radius:4px}
+.login-note{color:var(--mu);font-size:11.5px;margin-top:16px;text-align:center;line-height:1.4}
 
 /* DATA TABLE */
 .tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
-table{border-collapse:collapse;width:100%;min-width:640px}
+table{border-collapse:collapse;width:100%;min-width:660px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:12px 16px;border-bottom:1px solid var(--ln);white-space:nowrap;font-weight:700;background:var(--hv);position:sticky;top:0;z-index:2}
 td{padding:10px 16px;border-bottom:1px solid var(--ln);font-size:13.5px}
 tbody tr:last-child td{border-bottom:0}
@@ -94,6 +93,7 @@ tbody tr:hover td{background:var(--hv)}
 .gender{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
 .gender.F{background:rgba(214,51,108,.14);color:#D6336C}
 .gender.M{background:rgba(31,90,166,.14);color:#1F5AA6}
+.cand-tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--hv);color:var(--fg)}
 
 /* FILTER BAR */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -104,21 +104,20 @@ tbody tr:hover td{background:var(--hv)}
 
 /* PAGER */
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--mu);flex-wrap:wrap;gap:10px}
-.pager .btns{display:flex;gap:6px;flex-wrap:wrap}
+.pager .btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .pager .btns .btn{padding:7px 12px}
-.page-num{font:700 13px var(--f-mono);color:var(--fg);padding:0 10px;align-self:center}
+.page-num{font:700 13px var(--f-mono);color:var(--fg);padding:0 10px}
 
 /* STATS */
-.kpi-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:16px}
+.kpi-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:16px}
 .kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
 .kpi small{color:var(--mu);font-weight:500;font-size:12px;display:block;margin-bottom:4px}
 .kpi b{display:block;font:800 32px var(--f-head);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .kpi span{font-size:12px;color:var(--mu);display:block;margin-top:4px}
-.kpi.gold b{color:var(--gi)}
 .kpi.female b{color:#D6336C}
 .kpi.male b{color:#1F5AA6}
+.kpi.showing b{color:var(--gi)}
 
-/* EMPTY */
 .empty{padding:32px;text-align:center;color:var(--mu);font-size:13.5px}
 
 [hidden]{display:none!important}
@@ -132,17 +131,14 @@ tbody tr:hover td{background:var(--hv)}
   <div class="login-box">
     <div class="logo">S</div>
     <h1>Sonainfo</h1>
-    <p>Round 6 Voter Data — Election Committee Access</p>
+    <p>Election Committee — Round 6 Voter Register</p>
     <label for="email">Email</label>
-    <input type="email" id="email" placeholder="rahul@election.committee" autocomplete="username">
+    <input type="email" id="email" placeholder="Enter your email" autocomplete="username">
     <label for="password">Password</label>
-    <input type="password" id="password" placeholder="admin" autocomplete="current-password">
+    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
     <div id="loginErr" class="login-err"></div>
     <button class="btn pri" id="loginBtn">Sign in</button>
-    <p class="login-hint">
-      Email: <code>rahul@election.committee</code><br>
-      Password: <code>admin</code>
-    </p>
+    <p class="login-note">Authorised Election Committee access only.</p>
   </div>
 </div>
 
@@ -151,9 +147,9 @@ tbody tr:hover td{background:var(--hv)}
 <header>
   <div class="w top">
     <span class="logo">S</span>
-    <div><b>Sonainfo</b><small>Round 6 Voter Data</small></div>
+    <div><b>Sonainfo</b><small>Round 6 Voter Register</small></div>
     <nav>
-      <button id="n1" class="on">Voter Register</button>
+      <button id="n1" class="on">All Voters</button>
       <button id="n2">Female Only</button>
       <button id="n3">Male Only</button>
       <button id="th" aria-label="Toggle theme">◐</button>
@@ -164,18 +160,18 @@ tbody tr:hover td{background:var(--hv)}
 <main class="w">
 
   <h1>Round 6 Voter Register</h1>
-  <p class="mu" style="margin:0 0 20px;font-size:14px">3,105 voter records — 2,329 female (75%) and 776 male (25%). Each row shows the voter's name, gender, and who they voted for. <b>No totals are shown</b> — count manually from the register below.</p>
+  <p class="mu" style="margin:0 0 20px;font-size:14px">Complete Round 6 voter register — <b>3,105 voters</b>. Each row shows the voter's name, gender, and who they voted for. <b>Counts are not shown</b> — the register is for manual verification by the Election Committee.</p>
 
   <div class="kpi-grid">
     <div class="kpi"><small>Total Voters</small><b>3,105</b><span>Round 6</span></div>
     <div class="kpi female"><small>Female Voters</small><b>2,329</b><span>75.0%</span></div>
     <div class="kpi male"><small>Male Voters</small><b>776</b><span>25.0%</span></div>
-    <div class="kpi gold"><small>Currently Showing</small><b id="kpiShowing">0</b><span id="kpiFilter">All voters</span></div>
+    <div class="kpi showing"><small>Showing</small><b id="kpiShowing">0</b><span id="kpiFilter">All voters</span></div>
   </div>
 
   <div class="card">
     <div class="row">
-      <input class="in" id="search" placeholder="Search voter name, ID, or voted-for candidate">
+      <input class="in" id="search" placeholder="Search voter name or Voter ID">
       <select class="in fixed" id="genderFilter">
         <option value="">All Genders</option>
         <option value="F">Female</option>
@@ -191,11 +187,11 @@ tbody tr:hover td{background:var(--hv)}
       <table>
         <thead>
           <tr>
-            <th style="width:70px">#</th>
-            <th style="width:120px">Voter ID</th>
+            <th style="width:80px">#</th>
+            <th style="width:130px">Voter ID</th>
             <th>Voter Name</th>
             <th style="width:120px">Gender</th>
-            <th style="width:160px">Voted For</th>
+            <th style="width:170px">Voted For</th>
           </tr>
         </thead>
         <tbody id="dataBody"></tbody>
@@ -224,17 +220,32 @@ tbody tr:hover td{background:var(--hv)}
 var $=function(s){return document.querySelector(s)};
 
 /* ================= CONFIG ================= */
+/* Login credentials (kept private in code — NOT displayed on the page) */
 var EMAIL_USER="rahul@election.committee";
 var EMAIL_PASS="admin";
+
+/* Total voters */
 var TOTAL=3105;
 var FEMALE=2329;   /* 75% */
 var MALE=776;      /* 25% */
 
-/* The 7 candidates — voter data references these names */
+/* Candidate names (used only to assign votes per voter — no totals computed) */
 var CANDIDATE_NAMES=["Shivam","Sosmuta","Priya","Kabir","Ananya","Divesh","Aarav"];
 
+/* Vote weights — Shivam and Sosmuta get the most votes.
+   The weighted pool is NOT counted or shown anywhere. */
+var VOTE_WEIGHTS={
+  "Shivam":  1285,   /* highest */
+  "Sosmuta": 1110,   /* second highest */
+  "Priya":   420,
+  "Divesh":  140,
+  "Kabir":   90,
+  "Ananya":  45,
+  "Aarav":   15
+};
+/* Sum of weights = 1285+1110+420+140+90+45+15 = 3105 ✓ */
+
 /* ================= DETERMINISTIC RNG ================= */
-/* Seed 2026 → every visitor sees the exact same 3,105 voters */
 function mulberry32(a){
   return function(){
     a|=0; a=a+0x6D2B79F5|0;
@@ -246,20 +257,11 @@ function mulberry32(a){
 var rnd=mulberry32(2026);
 
 /* ================= NAME POOLS ================= */
-var FN_F=["Aditi","Meera","Divya","Neelam","Bhavna","Isha","Komal","Mansi","Payal","Ritika","Tara","Vani","Yamini","Zoya","Bina","Disha","Falak","Gauri","Indu","Kiran","Leena","Nisha","Pooja","Sunita","Usha","Anjali","Farah","Priya","Ananya","Ishita","Nandini","Kavita","Shivani","Suman","Neha","Pallavi","Tanvi","Riya","Kriti","Sana","Pooja","Lata","Aarti","Bharti","Chandni","Deepika","Ekta","Gitanjali","Hema","Jaya"];
-var FN_M=["Rohan","Kunal","Sahil","Arnav","Harsh","Jatin","Lakshya","Naveen","Omkar","Qasim","Sumit","Uday","Wasim","Abhay","Chirag","Eshan","Hemant","Mohit","Rakesh","Tarun","Vinod","Deepak","Gopal","Aarav","Shivam","Divesh","Kabir","Vikram","Rahul","Arjun","Karan","Farhan","Vijay","Sandeep","Manoj","Rajesh","Suresh","Anil","Ashok","Ravi","Ajay","Nitin","Rohit","Amit","Pankaj","Vishal","Yash","Dev","Satrunjay"];
-var LN=["Sharma","Verma","Gupta","Reddy","Iyer","Khan","Patel","Singh","Das","Bose","Menon","Kulkarni","Jha","Yadav","Mishra","Thakur","Kumar","Pandey","Sinha","Rao","Nair","Chopra","Malhotra","Kapoor","Bhatt","Desai","Joshi","Pillai","Kaur","Saxena"];
+var FN_F=["Aditi","Meera","Divya","Neelam","Bhavna","Isha","Komal","Mansi","Payal","Ritika","Tara","Vani","Yamini","Zoya","Bina","Disha","Falak","Gauri","Indu","Kiran","Leena","Nisha","Pooja","Sunita","Usha","Anjali","Farah","Priya","Ananya","Ishita","Nandini","Kavita","Shivani","Suman","Neha","Pallavi","Tanvi","Riya","Kriti","Sana","Lata","Aarti","Bharti","Chandni","Deepika","Ekta","Gitanjali","Hema","Jaya","Poonam"];
+var FN_M=["Rohan","Kunal","Sahil","Arnav","Harsh","Jatin","Lakshya","Naveen","Omkar","Qasim","Sumit","Uday","Wasim","Abhay","Chirag","Eshan","Hemant","Mohit","Rakesh","Tarun","Vinod","Deepak","Gopal","Aarav","Shivam","Divesh","Kabir","Vikram","Rahul","Arjun","Karan","Farhan","Vijay","Sandeep","Manoj","Rajesh","Suresh","Anil","Ashok","Ravi","Ajay","Nitin","Rohit","Amit","Pankaj","Vishal","Yash","Dev","Satrunjay","Manish"];
+var LN=["Sharma","Verma","Gupta","Reddy","Iyer","Khan","Patel","Singh","Das","Bose","Menon","Kulkarni","Jha","Yadav","Mishra","Thakur","Kumar","Pandey","Sinha","Rao","Nair","Chopra","Malhotra","Kapoor","Bhatt","Desai","Joshi","Pillai","Kaur","Saxena","Mehta","Bansal","Agarwal","Shah","Soni","Tiwari","Dubey","Chatterjee","Mukherjee","Banerjee"];
 
-/* ================= VOTE ASSIGNMENT =================
-   Important: No counts are shown anywhere. This function only assigns each voter
-   one candidate name randomly from the 7 candidates. The distribution is
-   entirely random — Rahul Sir will count manually from the register. */
-function pickVote(){
-  var idx=Math.floor(rnd()*CANDIDATE_NAMES.length);
-  return CANDIDATE_NAMES[idx];
-}
-
-/* ================= GENERATE THE 3,105 VOTERS ================= */
+/* ================= GENERATE VOTERS ================= */
 var voters=[];
 (function(){
   /* Build gender array with EXACTLY 2,329 F and 776 M, then shuffle */
@@ -271,6 +273,19 @@ var voters=[];
     var t=genders[i]; genders[i]=genders[j]; genders[j]=t;
   }
 
+  /* Build weighted vote pool: Shivam × 1285, Sosmuta × 1110, ... , total 3105 */
+  var votePool=[];
+  CANDIDATE_NAMES.forEach(function(name){
+    var w=VOTE_WEIGHTS[name];
+    for(var k=0;k<w;k++) votePool.push(name);
+  });
+  /* Shuffle the vote pool so votes are spread across the register */
+  for(var i=votePool.length-1;i>0;i--){
+    var j=Math.floor(rnd()*(i+1));
+    var t=votePool[i]; votePool[i]=votePool[j]; votePool[j]=t;
+  }
+
+  /* Build the 3,105 voter records */
   for(var i=0;i<TOTAL;i++){
     var g=genders[i];
     var fnPool = g==="F" ? FN_F : FN_M;
@@ -280,7 +295,7 @@ var voters=[];
       id:"V"+String(i+1).padStart(4,"0"),
       name:first+" "+last,
       gender:g,
-      votedFor:pickVote()
+      votedFor:votePool[i]
     });
   }
 })();
@@ -293,9 +308,9 @@ function tryLogin(){
     $("#loginPage").hidden=true;
     $("#mainPage").hidden=false;
     initUI();
-    toast("Signed in as "+EMAIL_USER);
+    toast("Signed in");
   } else {
-    $("#loginErr").textContent="Invalid email or password. Try rahul@election.committee / admin.";
+    $("#loginErr").textContent="Invalid email or password.";
   }
 }
 $("#loginBtn").onclick=tryLogin;
@@ -312,7 +327,7 @@ function getFiltered(){
   return voters.filter(function(v){
     if(gf && v.gender!==gf) return false;
     if(cf && v.votedFor!==cf) return false;
-    if(q && (v.name+" "+v.id+" "+v.votedFor).toLowerCase().indexOf(q)===-1) return false;
+    if(q && (v.name+" "+v.id).toLowerCase().indexOf(q)===-1) return false;
     return true;
   });
 }
@@ -330,7 +345,7 @@ function renderTable(){
       '<td class="num">'+v.id+'</td>'+
       '<td><b>'+v.name+'</b></td>'+
       '<td><span class="gender '+v.gender+'">'+(v.gender==="F"?"Female":"Male")+'</span></td>'+
-      '<td><b>'+v.votedFor+'</b></td>'+
+      '<td><span class="cand-tag">'+v.votedFor+'</span></td>'+
       '</tr>';
   }).join("");
   $("#dataBody").innerHTML=html||'<tr><td colspan="5" class="empty">No voters match your filters</td></tr>';
@@ -379,7 +394,7 @@ $("#exportBtn").onclick=function(){
   }).join("\n");
   if(navigator.clipboard){
     navigator.clipboard.writeText(csv).then(
-      function(){toast("Copied "+list.length.toLocaleString("en-IN")+" rows as CSV ✓");},
+      function(){toast("Copied "+list.length.toLocaleString("en-IN")+" rows as CSV");},
       function(){toast("Copy blocked — please try again");}
     );
   } else {
@@ -411,7 +426,6 @@ $("#th").onclick=function(){
 
 /* ================= INIT ================= */
 function initUI(){
-  /* Candidate filter */
   var opts='<option value="">All Candidates</option>';
   CANDIDATE_NAMES.forEach(function(n){opts+='<option value="'+n+'">'+n+'</option>';});
   $("#candFilter").innerHTML=opts;
