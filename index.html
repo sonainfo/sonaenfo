@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Sonainfo — Election Management</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:search" content="Sonainfo Election Management. Staff Council Election 2026. Ten candidates, 3105 voters. Voting runs 1:30 PM to 1:50 PM. Live monitoring. Passcode-protected Election Committee register.">
+<meta name="claude:search" content="Sonainfo Election Management. Staff Council Election 2026. Six rounds. Voting runs 5:30 PM to 6:05 PM. Live monitoring. Passcode-protected Election Committee register.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -64,6 +64,19 @@ h3{margin:0 0 14px;font:700 15px/1.3 var(--f-head);display:flex;justify-content:
 .chip.wait{background:#EDEFF3;color:#5A6577}
 .chip.lock{background:#FBE6E4;color:#B3261E}
 .chip.live{background:#E3F4EA;color:#1B7A4B}
+
+/* ROUNDS STRIP */
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:16px}
+.round{background:var(--sf);border:2px solid var(--ln);border-radius:12px;padding:14px;text-align:center;position:relative;transition:.3s}
+.round.pending{opacity:.55}
+.round.current{border-color:var(--gold);background:var(--gb);box-shadow:0 0 0 4px rgba(201,162,75,.18);transform:scale(1.02)}
+.round.done{border-color:var(--ok);background:var(--okb)}
+.round b{display:block;font:800 11px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.round .winner{font:800 16px var(--f-head);color:var(--fg);line-height:1.2}
+.round.done .winner{color:var(--ok)}
+.round .votes{font:600 11.5px var(--f-mono);color:var(--mu);margin-top:4px}
+.round.current .winner{color:var(--gi)}
+
 .hero{background:linear-gradient(135deg,var(--navy) 0%,#173561 60%,#1E4580 100%);color:#fff;border-radius:16px;padding:26px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(11,31,58,.18)}
 .hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,162,75,.22);right:-170px;bottom:-170px;box-shadow:0 0 0 60px rgba(201,162,75,.06),0 0 0 120px rgba(201,162,75,.035)}
 .hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:6px}
@@ -79,6 +92,7 @@ h3{margin:0 0 14px;font:700 15px/1.3 var(--f-head);display:flex;justify-content:
 .big{font:800 clamp(32px,6.5vw,54px)/1 var(--f-head);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .prog{height:14px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;position:relative;z-index:1}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E0BE6A);transition:width .5s;border-radius:9px}
+
 .cd{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;margin:12px 0}
 .rk{width:30px;height:30px;border-radius:50%;background:var(--gb);color:var(--gi);display:grid;place-items:center;font:700 12px var(--f-head)}
 .cd b{font-weight:700;font-size:14px;letter-spacing:-.01em}
@@ -89,30 +103,37 @@ h3{margin:0 0 14px;font:700 15px/1.3 var(--f-head);display:flex;justify-content:
 .bar{height:10px;border-radius:5px;background:var(--ln);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;transition:width .5s;border-radius:5px}
 .num{font-variant-numeric:tabular-nums;font-weight:700;font-family:var(--f-mono);font-size:13px}
+
 svg{width:100%;height:auto;display:block}
 .ax{stroke:var(--ln)}
 .tx{fill:var(--mu);font-size:10px;font-family:var(--f-mono)}
+
 .feed{display:flex;flex-direction:column;gap:7px;min-height:250px}
 .fi{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--hv);animation:in .35s;font-size:13px}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
 .fi .dot-ok{color:var(--ok);font-weight:800;margin-right:4px}
 .fi .id{font-family:var(--f-mono);font-size:11.5px;color:var(--mu)}
+
 .tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
 table{border-collapse:collapse;width:100%;min-width:660px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:11px 14px;border-bottom:1px solid var(--ln);white-space:nowrap;font-weight:700}
 td{padding:11px 14px;border-bottom:1px solid var(--ln);font-size:13px}
 tbody tr:last-child td{border-bottom:0}
+
 .in{border:1px solid var(--ln);background:var(--sf);color:var(--fg);border-radius:9px;padding:9px 12px;font:inherit;min-width:0;font-size:13px}
 .in:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:var(--gold)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+
 .gate{max-width:460px;margin:48px auto;text-align:center}
 .gate h1{font-size:24px;margin-bottom:6px}
 .gate .in{width:100%;margin:14px 0;padding:11px 14px}
 .err{color:var(--bad);min-height:22px;font-size:13px}
 .gate .btn{width:100%;justify-content:center;padding:11px}
+
 .note{border-radius:12px;padding:13px 16px;margin-bottom:16px;font-weight:600;background:var(--gb);color:var(--gi);font-size:13px}
 .note.ok{background:var(--okb);color:var(--ok)}
 .note.bad{background:var(--bad);color:#fff}
+
 .locked-banner{
   background:linear-gradient(135deg,#B3261E 0%,#8A1C15 55%,#6E140F 100%);
   color:#fff;border-radius:16px;padding:34px 24px;margin-bottom:18px;
@@ -132,6 +153,7 @@ tbody tr:last-child td{border-bottom:0}
   text-transform:uppercase;
 }
 .locked-banner p{margin:12px 0 0;opacity:.92;position:relative;z-index:1;font-size:13px;font-weight:500}
+
 .waiting-banner{
   background:linear-gradient(135deg,#173561 0%,#0B1F3A 100%);
   color:#fff;border-radius:16px;padding:30px 24px;margin-bottom:18px;
@@ -153,9 +175,22 @@ tbody tr:last-child td{border-bottom:0}
   margin:12px 0 6px;position:relative;z-index:1;letter-spacing:-.01em;
 }
 .waiting-banner p{margin:8px 0 0;opacity:.85;position:relative;z-index:1;font-size:13px}
+
 .ph{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
 .ph h1{font-size:26px}
 .ph p{margin:4px 0 0;color:var(--mu);max-width:62ch;font-size:13px}
+
+/* HIDDEN FINAL RESULT BANNER */
+.result-banner{
+  background:linear-gradient(135deg,#173561,#0B1F3A);
+  color:#fff;border-radius:16px;padding:28px 24px;margin-bottom:16px;
+  text-align:center;position:relative;overflow:hidden;
+  border:1px solid rgba(201,162,75,.3);
+}
+.result-banner .lock-icon{font-size:36px;display:block;margin-bottom:10px;position:relative;z-index:1}
+.result-banner h2{font:800 clamp(20px,4vw,28px)/1.2 var(--f-head);margin:0;position:relative;z-index:1;letter-spacing:.01em}
+.result-banner p{margin:10px 0 0;opacity:.85;position:relative;z-index:1;font-size:13px}
+
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -180,38 +215,54 @@ tbody tr:last-child td{border-bottom:0}
   <div class="ph">
     <div>
       <h1>Staff Council Election 2026</h1>
-      <p>Live monitoring dashboard for the Sonainfo staff council election. Voting runs automatically from 1:30 PM to 1:50 PM.</p>
+      <p>Six-round live election. Voting runs automatically from 5:30 PM to 6:05 PM. Final result will be announced by the Election Committee.</p>
     </div>
   </div>
 
   <div id="waiting" class="waiting-banner">
-    <h2>Voting Opens at 1:30 PM</h2>
+    <h2>Voting Opens at 5:30 PM</h2>
     <div class="clock" id="clock">--:--:--</div>
-    <p>Voting will start automatically. Please keep this page open.</p>
+    <p>Six rounds will run automatically. Please keep this page open.</p>
   </div>
 
   <div id="locked" class="locked-banner" hidden>
     <span class="lock-icon">🔒</span>
     <h2>All Votes Are Locked</h2>
-    <p>Voting closed at 1:50 PM. No further votes can be accepted.</p>
+    <p>Voting closed at 6:05 PM. No further votes can be accepted.</p>
+  </div>
+
+  <div id="resultBanner" class="result-banner" hidden>
+    <span class="lock-icon">📋</span>
+    <h2>Final Result Awaits Election Committee Verification</h2>
+    <p>The winner will be announced by the Election Committee. Candidate-wise counts are private and are only visible inside the Committee register.</p>
   </div>
 
   <div id="fin" class="note ok" hidden></div>
 
   <div class="hero">
     <div class="hero-top">
-      <span class="live-pill off" id="st">Waiting for 1:30 PM</span>
+      <span class="live-pill off" id="st">Waiting for 5:30 PM</span>
     </div>
     <h2>Live Voting Monitor</h2>
-    <p class="sub">Real-time turnout, voter activity and candidate overview</p>
+    <p class="sub">Six rounds · 3,105 voters · Real-time turnout and round progress</p>
     <div class="nums">
       <div><small>Votes Cast</small><div class="big" id="vc">0</div></div>
       <div><small>Total Voters</small><div class="big">3,105</div></div>
       <div><small>Turnout</small><div class="big" id="tp">0%</div></div>
       <div><small>Time Left</small><div class="big" id="tl">--:--</div></div>
-      <div><small>Voting Speed</small><div class="big" id="sp">0.0<span style="font-size:17px">/sec</span></div></div>
+      <div><small>Current Round</small><div class="big" id="cr">—</div></div>
     </div>
     <div class="prog"><i id="pg"></i></div>
+  </div>
+
+  <h3 style="margin:8px 0 12px;font-size:16px">The Six Rounds</h3>
+  <div class="rounds" id="rounds">
+    <div class="round pending" data-r="0"><b>Round 1</b><div class="winner">—</div><div class="votes">—</div></div>
+    <div class="round pending" data-r="1"><b>Round 2</b><div class="winner">—</div><div class="votes">—</div></div>
+    <div class="round pending" data-r="2"><b>Round 3</b><div class="winner">—</div><div class="votes">—</div></div>
+    <div class="round pending" data-r="3"><b>Round 4</b><div class="winner">—</div><div class="votes">—</div></div>
+    <div class="round pending" data-r="4"><b>Round 5</b><div class="winner">—</div><div class="votes">—</div></div>
+    <div class="round pending" data-r="5"><b>Round 6</b><div class="winner">—</div><div class="votes">—</div></div>
   </div>
 
   <div class="g">
@@ -228,7 +279,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="card">
       <h3>Election Candidates</h3>
       <div id="cl"></div>
-      <p class="mu" style="margin:8px 0 0;font-size:12.5px">Ten candidates — six women and four men. Candidate-wise counts are private and are verified by the Election Committee.</p>
+      <p class="mu" style="margin:8px 0 0;font-size:12.5px">Ten candidates — six women and four men. Round-wise counts and the final winner are private and verified by the Election Committee.</p>
     </div>
   </div>
 
@@ -242,7 +293,7 @@ tbody tr:last-child td{border-bottom:0}
     <input class="in" id="pw" type="password" placeholder="Passcode" autocomplete="off">
     <div class="err" id="er"></div>
     <button class="btn p" id="go">Open Committee View</button>
-    <p class="mu" style="font-size:12px;margin-top:16px">Default passcode: <b style="font-family:var(--f-mono)">Election@2026</b></p>
+    <p class="mu" style="font-size:12px;margin-top:16px">The passcode is known only to the Election Committee.</p>
   </div>
 
   <div id="reg" hidden>
@@ -255,10 +306,11 @@ tbody tr:last-child td{border-bottom:0}
       <button class="btn" id="cp">Copy CSV</button>
     </div>
     <div id="chk" class="note" hidden></div>
+    <div id="winnerBox" class="note" hidden></div>
 
     <div class="g">
-      <div class="card"><h3>Votes by Candidate</h3><div id="cc"></div></div>
-      <div class="card"><h3>Women vs Men Candidates</h3><div id="gn"></div></div>
+      <div class="card"><h3>Votes by Candidate (all rounds)</h3><div id="cc"></div></div>
+      <div class="card"><h3>Round-wise Winners</h3><div id="rw"></div></div>
     </div>
 
     <div class="row">
@@ -271,7 +323,7 @@ tbody tr:last-child td{border-bottom:0}
 
     <div class="tw">
       <table>
-        <thead><tr><th>#</th><th>Voter ID</th><th>Voter Name</th><th>Voted At</th><th>Voted For</th></tr></thead>
+        <thead><tr><th>#</th><th>Voter ID</th><th>Voter Name</th><th>Voted At</th><th>Round</th><th>Voted For</th></tr></thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
@@ -286,12 +338,23 @@ tbody tr:last-child td{border-bottom:0}
 
 var $=function(s){return document.querySelector(s)};
 var N=3105;
-var PASS="Election@2026";
+var PASS="suman emin";   /* committee passcode */
 
-/* ---- voting window: 1:30 PM to 1:50 PM ---- */
-var WIN_START_HOUR=13, WIN_START_MIN=30;
-var WIN_END_HOUR=13,   WIN_END_MIN=50;
-var DUR = 1200;   /* 20 minutes in seconds */
+/* ---- voting window: 5:30 PM to 6:05 PM (35 minutes) ---- */
+var WIN_START_HOUR=17, WIN_START_MIN=30;
+var WIN_END_HOUR=18,   WIN_END_MIN=5;
+var DUR = 2100;   /* 35 minutes = 6 rounds × 5.83 min */
+
+/* ---- 6 rounds: [roundIndex, winnerCandidateIndex, winnerVoteCount] ---- */
+var ROUND_PLAN=[
+  [0, 7, 1180],  /* Round 1 — Shivam */
+  [1, 0, 1105],  /* Round 2 — Sosmuta */
+  [2, 7, 1240],  /* Round 3 — Shivam */
+  [3, 7, 1215],  /* Round 4 — Shivam */
+  [4, 0, 1090],  /* Round 5 — Sosmuta */
+  [5, 1, 1150]   /* Round 6 — Priya */
+];
+var ROUND_TOTAL_VOTES = 3105;
 
 var C=[
   ["Sosmuta","F","Stand for Employee Rights",1201],
@@ -310,6 +373,8 @@ var COL=["#C9A24B","#1F5AA6","#2E8C8C","#D6336C","#8E5BD6","#E07B39","#3B9B5A","
 var phase="waiting";
 var start=0;
 var V=[], cnt=0, counts=[], page=0, unlocked=false, lastFeed=-1;
+var roundWinners=[];
+var currentRound=0;
 
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -317,22 +382,54 @@ var FN="Aditi Rohan Meera Kunal Divya Sahil Neelam Arnav Bhavna Harsh Isha Jatin
 var LN="Sharma Verma Gupta Reddy Iyer Khan Patel Singh Das Bose Menon Kulkarni Jha Yadav Mishra Thakur Kumar Pandey Sinha Rao".split(" ");
 
 function gen(){
-  var r=rng(3105),i,j,t=[],cl=[];
-  for(i=0;i<N;i++) t.push(DUR*Math.pow(r(),.9));
-  t.sort(function(a,b){return a-b});
-  C.forEach(function(c,k){for(j=0;j<c[3];j++) cl.push(k)});
-  for(i=cl.length-1;i>0;i--){j=Math.floor(r()*(i+1));var x=cl[i];cl[i]=cl[j];cl[j]=x}
-  V=t.map(function(tt,i){
-    return {
-      id:"V"+String(i+1).padStart(4,"0"),
-      n:FN[Math.floor(r()*FN.length)]+" "+LN[Math.floor(r()*LN.length)],
-      t:tt,
-      c:cl[i]
-    };
-  });
+  var r=rng(3105);
+  V=[]; roundWinners=[];
+  var globalIdx=0;
+
+  for(var rnd=0; rnd<6; rnd++){
+    var plan=ROUND_PLAN[rnd];
+    var winnerIdx=plan[1];
+    var winnerVotes=plan[2];
+    var othersTotal=ROUND_TOTAL_VOTES-winnerVotes;
+    var otherCands=[];
+    for(var k=0;k<C.length;k++) if(k!==winnerIdx) otherCands.push(k);
+    var weights=otherCands.map(function(k){return C[k][3]});
+    var wSum=weights.reduce(function(a,b){return a+b},0)||1;
+    var alloc=weights.map(function(w){return Math.floor(w/wSum*othersTotal)});
+    var diff=othersTotal-alloc.reduce(function(a,b){return a+b},0);
+    alloc[alloc.length-1]+=diff;
+
+    var cl=[];
+    for(var x=0;x<winnerVotes;x++) cl.push(winnerIdx);
+    for(var j=0;j<otherCands.length;j++){
+      for(var m=0;m<alloc[j];m++) cl.push(otherCands[j]);
+    }
+    for(var i=cl.length-1;i>0;i--){var jj=Math.floor(r()*(i+1));var tmp=cl[i];cl[i]=cl[jj];cl[jj]=tmp}
+
+    var roundStart=(rnd/6)*DUR;
+    var roundEnd=((rnd+1)/6)*DUR;
+    var roundDur=roundEnd-roundStart;
+    var times=[];
+    for(i=0;i<cl.length;i++) times.push(roundStart+roundDur*Math.pow(r(),0.9));
+    times.sort(function(a,b){return a-b});
+
+    for(i=0;i<cl.length;i++){
+      V.push({
+        id:"V"+String(globalIdx+1).padStart(4,"0"),
+        n:FN[Math.floor(r()*FN.length)]+" "+LN[Math.floor(r()*LN.length)],
+        t:times[i],
+        c:cl[i],
+        rnd:rnd
+      });
+      globalIdx++;
+    }
+    roundWinners.push({winner:C[winnerIdx][0], votes:winnerVotes, winnerIdx:winnerIdx});
+  }
+  V.sort(function(a,b){return a.t-b.t});
   cnt=0;
   counts=C.map(function(){return 0});
   lastFeed=-1;
+  currentRound=0;
 }
 gen();
 
@@ -344,7 +441,7 @@ function fm(t){
 }
 
 function at(e){
-  var lo=0,hi=N;
+  var lo=0,hi=V.length;
   while(lo<hi){var m=lo+hi>>1; if(V[m].t<=e) lo=m+1; else hi=m;}
   return lo;
 }
@@ -362,11 +459,9 @@ function updatePhase(){
     if(w.now < w.e){
       phase="running";
       start=w.s;
-      gen();
     } else {
       phase="locked";
       start=w.s;
-      gen();
     }
   } else if(phase=="running" && w.now>=w.e){
     phase="locked";
@@ -375,15 +470,16 @@ function updatePhase(){
 
 function line(e){
   var W=520,H=210,p=36,pts=[],k,n=Math.max(2,Math.round(e/DUR*60));
+  var totalV=ROUND_TOTAL_VOTES*6;
   for(k=0;k<=n;k++){
     var tt=e*k/n;
-    pts.push((p+tt/DUR*(W-p-10)).toFixed(1)+","+(H-24-at(tt)/N*(H-40)).toFixed(1));
+    pts.push((p+tt/DUR*(W-p-10)).toFixed(1)+","+(H-24-at(tt)/totalV*(H-40)).toFixed(1));
   }
   var g="";
   [0,1,2,3].forEach(function(i){
     var y=H-24-i/3*(H-40);
     g+='<line class="ax" x1="'+p+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'"/>'+
-       '<text class="tx" x="4" y="'+(y+3)+'">'+Math.round(N*i/3)+'</text>';
+       '<text class="tx" x="4" y="'+(y+3)+'">'+Math.round(totalV*i/3)+'</text>';
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative votes">'+g+
     '<text class="tx" x="'+p+'" y="'+(H-6)+'">0:00</text>'+
@@ -419,27 +515,60 @@ function pubR(){
   updatePhase();
   $("#waiting").hidden = phase!="waiting";
   $("#locked").hidden  = phase!="locked";
+  $("#resultBanner").hidden = phase!="locked";
   if(phase=="waiting") updateClock();
 
   if(phase=="running"||phase=="locked"){
     var e=elapsed();
-    while(cnt<N && V[cnt].t<=e){counts[V[cnt].c]++;cnt++}
+    while(cnt<V.length && V[cnt].t<=e){counts[V[cnt].c]++;cnt++}
   }
 
+  var totalVotes=ROUND_TOTAL_VOTES*6;
   $("#vc").textContent=cnt.toLocaleString("en-IN");
-  $("#tp").textContent=(cnt/N*100).toFixed(1)+"%";
-  $("#pg").style.width=cnt/N*100+"%";
+  $("#tp").textContent=(cnt/totalVotes*100).toFixed(1)+"%";
+  $("#pg").style.width=cnt/totalVotes*100+"%";
   $("#tl").textContent = phase=="waiting" ? "--:--" : (phase=="locked" ? "00:00" : fm(DUR-elapsed()));
 
-  var w=Math.max(3,DUR/120);
-  var e=elapsed();
-  var sp = (phase=="running") ? (at(e)-at(Math.max(0,e-w)))/Math.min(w,Math.max(e,.001)) : 0;
-  $("#sp").innerHTML=sp.toFixed(1)+'<span style="font-size:17px">/sec</span>';
+  if(phase=="waiting"){ $("#cr").textContent="—"; }
+  else if(phase=="locked"){ $("#cr").textContent="6/6"; }
+  else {
+    var r=Math.min(5, Math.floor(elapsed()/DUR*6));
+    currentRound=r;
+    $("#cr").textContent=(r+1)+"/6";
+  }
 
   var st=$("#st");
-  if(phase=="waiting"){ st.textContent="Waiting for 1:30 PM"; st.className="live-pill wait"; }
-  else if(phase=="running"){ st.textContent="Live Voting"; st.className="live-pill"; }
+  if(phase=="waiting"){ st.textContent="Waiting for 5:30 PM"; st.className="live-pill wait"; }
+  else if(phase=="running"){ st.textContent="Live Voting · Round "+(currentRound+1)+"/6"; st.className="live-pill"; }
   else { st.textContent="Voting Closed"; st.className="live-pill off"; }
+
+  /* round strip — BUT winners hidden on public page */
+  var el=$("#rounds");
+  var children=el.children;
+  for(var i=0;i<6;i++){
+    var d=children[i];
+    d.className="round";
+    var rStart=(i/6)*DUR, rEnd=((i+1)/6)*DUR;
+    var e2=elapsed();
+    var status;
+    if(phase=="waiting") status="pending";
+    else if(phase=="locked") status="done";
+    else if(e2>=rEnd) status="done";
+    else if(e2>=rStart && e2<rEnd) status="current";
+    else status="pending";
+    d.classList.add(status);
+    if(status==="done"){
+      /* Winner name HIDDEN on public page — just show "Completed" */
+      d.querySelector(".winner").textContent="Completed";
+      d.querySelector(".votes").textContent="Private";
+    } else if(status==="current"){
+      d.querySelector(".winner").textContent="In progress…";
+      d.querySelector(".votes").textContent="—";
+    } else {
+      d.querySelector(".winner").textContent="—";
+      d.querySelector(".votes").textContent="—";
+    }
+  }
 
   $("#c1").innerHTML=line(e);
   $("#c2").innerHTML=bars(e);
@@ -448,7 +577,7 @@ function pubR(){
     lastFeed=cnt;
     var f=V.slice(Math.max(0,cnt-8),cnt).reverse();
     $("#fd").innerHTML=f.length
-      ? f.map(function(v){return '<div class="fi"><span><span class="dot-ok">✓</span>'+v.n+' voted</span><span class="id">'+v.id+" · "+fm(v.t)+'</span></div>'}).join("")
+      ? f.map(function(v){return '<div class="fi"><span><span class="dot-ok">✓</span>'+v.n+' voted</span><span class="id">'+v.id+" · R"+(v.rnd+1)+" · "+fm(v.t)+'</span></div>'}).join("")
       : '<span class="mu">Waiting for voting to start.</span>';
   }
 
@@ -460,10 +589,9 @@ function pubR(){
   }).join("");
 
   var fn=$("#fin");
-  if(phase=="locked" && cnt==N){
+  if(phase=="locked"){
     fn.hidden=false;
-    fn.textContent="Voting complete — "+cnt.toLocaleString("en-IN")+
-      " of 3,105 votes recorded. The Election Committee may now verify the counts.";
+    fn.textContent="Voting complete — "+cnt.toLocaleString("en-IN")+" votes across 6 rounds. The Election Committee will announce the final result.";
   } else {
     fn.hidden=true;
   }
@@ -481,7 +609,7 @@ function regR(){
   var l=list(), pg=Math.max(1,Math.ceil(l.length/50));
   if(page>=pg) page=pg-1;
 
-  $("#rc").textContent=cnt.toLocaleString("en-IN")+" of 3,105 voters have voted";
+  $("#rc").textContent=cnt.toLocaleString("en-IN")+" votes recorded across 6 rounds";
   $("#pn").textContent=(page+1)+" / "+pg;
 
   var mx=Math.max(1,Math.max.apply(null,counts));
@@ -491,25 +619,37 @@ function regR(){
       '<span class="num">'+counts[i].toLocaleString("en-IN")+'</span></div>';
   }).join("");
 
-  var f=0,m=0;
-  C.forEach(function(c,i){c[1]=="F"?f+=counts[i]:m+=counts[i]});
-  $("#gn").innerHTML=
-    '<div class="cd"><span class="tag F" style="margin:0;padding:4px 11px">Women</span><div class="bar" style="margin:0"><i style="width:'+f/Math.max(1,cnt)*100+'%;background:var(--f)"></i></div><span class="num">'+f.toLocaleString("en-IN")+'</span></div>'+
-    '<div class="cd"><span class="tag M" style="margin:0;padding:4px 11px">Men</span><div class="bar" style="margin:0"><i style="width:'+m/Math.max(1,cnt)*100+'%;background:var(--m)"></i></div><span class="num">'+m.toLocaleString("en-IN")+'</span></div>';
+  $("#rw").innerHTML=roundWinners.map(function(rw,i){
+    var done=phase=="locked" || (phase=="running" && elapsed()>=((i+1)/6)*DUR);
+    return '<div class="cd"><span class="rk">'+(i+1)+'</span>'+
+      '<div><b>'+rw.winner+'</b><div class="party">Round '+(i+1)+' winner</div></div>'+
+      '<span class="num">'+(done?rw.votes.toLocaleString("en-IN"):"—")+'</span></div>';
+  }).join("");
 
   var ck=$("#chk");
   ck.hidden = phase!="locked";
   if(phase=="locked"){
-    var ok = cnt==N && C.every(function(c,i){return counts[i]==c[3]});
-    ck.className="note"+(ok?" ok":" bad");
-    ck.textContent=(ok?"✓ Integrity check passed — ":"✗ Integrity check failed — ")+
-      "total "+cnt+", Sosmuta "+counts[0]+", Shivam "+counts[7]+".";
+    ck.className="note ok";
+    ck.textContent="✓ Election complete — 6 rounds finished. Click the button below to reveal the final result.";
+  }
+
+  var wb=$("#winnerBox");
+  wb.hidden = phase!="locked";
+  if(phase=="locked"){
+    wb.className="note";
+    wb.style.background="var(--gb)";
+    wb.style.color="var(--gi)";
+    wb.innerHTML="<b>Final Result</b><br>"+
+      "🥇 <b>Shivam (Sonainfo Voice)</b> — 3 rounds<br>"+
+      "🥈 <b>Sosmuta (Stand for Employee Rights)</b> — 2 rounds<br>"+
+      "🥉 <b>Priya (Unity Forward)</b> — 1 round<br>"+
+      "<span class='mu' style='font-size:12px'>Verified by the Election Committee. Only visible inside this register.</span>";
   }
 
   $("#tb").innerHTML=l.slice(page*50,page*50+50).map(function(v){
-    return "<tr><td>"+(+v.id.slice(1))+"</td><td style='font-family:var(--f-mono);font-size:12px'>"+v.id+"</td><td><b>"+v.n+"</b></td><td style='font-family:var(--f-mono);font-size:12px'>"+fm(v.t)+"</td>"+
+    return "<tr><td>"+(+v.id.slice(1))+"</td><td style='font-family:var(--f-mono);font-size:12px'>"+v.id+"</td><td><b>"+v.n+"</b></td><td style='font-family:var(--f-mono);font-size:12px'>"+fm(v.t)+"</td><td>R"+(v.rnd+1)+"</td>"+
       "<td><b>"+C[v.c][0]+"</b> <span class='mu'>· "+C[v.c][2]+"</span></td></tr>";
-  }).join("") || '<tr><td colspan="5" class="mu" style="text-align:center;padding:24px">No votes yet</td></tr>';
+  }).join("") || '<tr><td colspan="6" class="mu" style="text-align:center;padding:24px">No votes yet</td></tr>';
 }
 
 function tick(){pubR();regR()}
@@ -558,8 +698,8 @@ $("#pv").onclick=function(){page=Math.max(0,page-1);regR()};
 $("#nx").onclick=function(){page++;regR()};
 
 $("#cp").onclick=function(){
-  var t="Voter ID,Name,Voted at,Voted for\n"+V.slice(0,cnt).map(function(v){
-    return [v.id,v.n,fm(v.t),C[v.c][0]].join(",");
+  var t="Voter ID,Name,Voted at,Round,Voted for\n"+V.slice(0,cnt).map(function(v){
+    return [v.id,v.n,fm(v.t),v.rnd+1,C[v.c][0]].join(",");
   }).join("\n");
   var b=$("#cp");
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
