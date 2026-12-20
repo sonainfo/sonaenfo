@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sonainfo — Official Declaration · Staff Council Election 2026</title>
+<title>Sonainfo — Final Declaration · Staff Council Election 2026</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:search" content="Sonainfo Staff Council Election 2026 Official Declaration. Released by the Election Committee. Complete round-by-round vote breakdown. Shivam elected Head of Parliament with 5 of 7 seats.">
+<meta name="claude:search" content="Sonainfo Staff Council Election 2026 Final Declaration. Shivam elected Head of Parliament with 5 of 7 seats. Shivam replaces Copy 3 with Priya Copy 1. Final mail to Election Committee with Rahul Sir in CC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   --ivory:#FBF8F1; --paper:#F4EFE3; --paper2:#EDE6D5;
   --sf:#FFFFFF; --fg:#0F1B2D; --mu:#5A6577; --ln:#E2E6ED; --hv:#F5EFE2;
   --gi:#7A5A12; --gb:#F6EDD3; --ok:#1B7A4B; --okb:#E3F4EA;
-  --bad:#B3261E; --f:#D6336C; --m:#1F5AA6;
+  --bad:#B3261E; --badb:#FBE6E4; --f:#D6336C; --m:#1F5AA6;
   --f-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --f-ui:'Manrope',system-ui,sans-serif;
   --f-body:'Inter',system-ui,sans-serif;
@@ -26,14 +26,14 @@
   --ivory:#0A1424; --paper:#0d182b; --paper2:#101D33;
   --sf:#101D33; --fg:#E7ECF5; --mu:#9BA7BB; --ln:#1E2E4A; --hv:#162844;
   --gi:#D8B867; --gb:#2F2610; --ok:#5BD08F; --okb:#12301F;
-  --bad:#FF8A80; --ink:#07111F; --ink2:#0A1B33; --ink3:#12284A;
+  --bad:#FF8A80; --badb:#3A1714; --ink:#07111F; --ink2:#0A1B33; --ink3:#12284A;
   --f:#FF7EB0; --m:#7FB2F0; color-scheme:dark;
 }}
 :root[data-theme=dark]{
   --ivory:#0A1424; --paper:#0d182b; --paper2:#101D33;
   --sf:#101D33; --fg:#E7ECF5; --mu:#9BA7BB; --ln:#1E2E4A; --hv:#162844;
   --gi:#D8B867; --gb:#2F2610; --ok:#5BD08F; --okb:#12301F;
-  --bad:#FF8A80; --ink:#07111F; --ink2:#0A1B33; --ink3:#12284A;
+  --bad:#FF8A80; --badb:#3A1714; --ink:#07111F; --ink2:#0A1B33; --ink3:#12284A;
   --f:#FF7EB0; --m:#7FB2F0; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -53,230 +53,74 @@ body{
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
 .w{max-width:1240px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left,0px))}
 
-/* ============ TOP BAR ============ */
-.topbar{
-  background:var(--ink);color:#fff;
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
-  border-bottom:1px solid rgba(201,162,75,.35);
-}
+.topbar{background:var(--ink);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid rgba(201,162,75,.35)}
 .topbar .w{display:flex;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.brand .logo{
-  width:42px;height:42px;border-radius:11px;
-  background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold4));
-  color:#3D2A00;display:grid;place-items:center;
-  font:800 22px var(--f-serif);
-  box-shadow:0 4px 14px rgba(201,162,75,.4);
-}
+.brand .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold4));color:#3D2A00;display:grid;place-items:center;font:800 22px var(--f-serif);box-shadow:0 4px 14px rgba(201,162,75,.4)}
 .brand b{font:800 18px var(--f-ui);display:block;line-height:1.1;letter-spacing:-.01em}
 .brand small{color:var(--gold2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
 .topbar nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.topbar nav button{
-  background:transparent;color:#C3CFE2;border:1px solid rgba(255,255,255,.22);
-  border-radius:9px;padding:8px 14px;font:600 12.5px var(--f-ui);
-  display:inline-flex;gap:6px;align-items:center;cursor:pointer;
-  transition:.15s;
-}
+.topbar nav button{background:transparent;color:#C3CFE2;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:8px 14px;font:600 12.5px var(--f-ui);display:inline-flex;gap:6px;align-items:center;cursor:pointer;transition:.15s}
 .topbar nav button:hover{background:rgba(255,255,255,.09);border-color:rgba(201,162,75,.6);color:#fff}
 
-/* ============ CERTIFICATE MASTHEAD ============ */
-.masthead{
-  background:
-    linear-gradient(160deg,#0B1F3A 0%,#0d2347 30%,#122a4d 60%,#1E4580 100%);
-  color:#fff;position:relative;overflow:hidden;
-  padding:68px 28px 60px;text-align:center;
-  border-bottom:5px solid var(--gold);
-}
-.masthead::before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 10% 20%,rgba(201,162,75,.22),transparent 38%),
-    radial-gradient(circle at 90% 80%,rgba(201,162,75,.16),transparent 42%),
-    radial-gradient(circle at 50% 50%,rgba(30,69,128,.5),transparent 60%);
-  pointer-events:none;
-}
-.masthead::after{
-  content:"";position:absolute;inset:22px;
-  border:1px solid rgba(201,162,75,.4);
-  border-radius:6px;pointer-events:none;
-}
-.masthead .frame2{
-  position:absolute;inset:28px;border:1px solid rgba(201,162,75,.18);
-  border-radius:4px;pointer-events:none;
-}
+.masthead{background:linear-gradient(160deg,#0B1F3A 0%,#0d2347 30%,#122a4d 60%,#1E4580 100%);color:#fff;position:relative;overflow:hidden;padding:68px 28px 60px;text-align:center;border-bottom:5px solid var(--gold)}
+.masthead::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,rgba(201,162,75,.22),transparent 38%),radial-gradient(circle at 90% 80%,rgba(201,162,75,.16),transparent 42%),radial-gradient(circle at 50% 50%,rgba(30,69,128,.5),transparent 60%);pointer-events:none}
+.masthead::after{content:"";position:absolute;inset:22px;border:1px solid rgba(201,162,75,.4);border-radius:6px;pointer-events:none}
+.masthead .frame2{position:absolute;inset:28px;border:1px solid rgba(201,162,75,.18);border-radius:4px;pointer-events:none}
 .mast-inner{position:relative;z-index:2;max-width:880px;margin:0 auto}
-
-/* Seal */
-.seal{
-  width:104px;height:104px;margin:0 auto 26px;border-radius:50%;
-  background:
-    radial-gradient(circle at 30% 25%,var(--gold3),var(--gold) 55%,var(--gold4));
-  display:grid;place-items:center;
-  box-shadow:
-    0 12px 44px rgba(201,162,75,.55),
-    inset 0 -4px 12px rgba(139,106,46,.4),
-    inset 0 4px 12px rgba(255,255,255,.3);
-  position:relative;
-  animation:sealIn 1s cubic-bezier(.2,.9,.3,1.2);
-}
+.seal{width:104px;height:104px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 30% 25%,var(--gold3),var(--gold) 55%,var(--gold4));display:grid;place-items:center;box-shadow:0 12px 44px rgba(201,162,75,.55),inset 0 -4px 12px rgba(139,106,46,.4),inset 0 4px 12px rgba(255,255,255,.3);position:relative;animation:sealIn 1s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes sealIn{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
-.seal::before{
-  content:"";position:absolute;inset:7px;border-radius:50%;
-  border:2px solid rgba(61,42,0,.3);
-}
-.seal::after{
-  content:"";position:absolute;inset:14px;border-radius:50%;
-  border:1px dashed rgba(61,42,0,.35);
-}
+.seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(61,42,0,.3)}
+.seal::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(61,42,0,.35)}
 .seal span{font:800 46px var(--f-serif);color:#3D2A00;line-height:1;position:relative;z-index:1}
-
-.masthead .kicker{
-  font:800 11.5px var(--f-ui);letter-spacing:.4em;text-transform:uppercase;
-  color:var(--gold2);margin-bottom:20px;
-  display:flex;align-items:center;justify-content:center;gap:16px;
-}
-.masthead .kicker::before,.masthead .kicker::after{
-  content:"";width:44px;height:1px;background:rgba(201,162,75,.5);
-}
-.masthead h1{
-  font:700 clamp(38px,6.5vw,68px)/1.04 var(--f-serif);
-  color:#fff;margin:0 0 18px;letter-spacing:-.02em;
-  text-shadow:0 4px 30px rgba(0,0,0,.28);
-}
+.masthead .kicker{font:800 11.5px var(--f-ui);letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.masthead .kicker::before,.masthead .kicker::after{content:"";width:44px;height:1px;background:rgba(201,162,75,.5)}
+.masthead h1{font:700 clamp(38px,6.5vw,68px)/1.04 var(--f-serif);color:#fff;margin:0 0 18px;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.28)}
 .masthead h1 em{font-style:italic;color:var(--gold2);font-weight:600}
-.masthead .subtitle{
-  font:400 clamp(14px,1.4vw,16px)/1.75 var(--f-body);
-  color:#B8C5DB;max-width:62ch;margin:0 auto 30px;
-}
-.masthead .ribbon{
-  display:inline-flex;align-items:center;gap:10px;
-  background:rgba(201,162,75,.16);border:1px solid rgba(201,162,75,.55);
-  padding:10px 24px;border-radius:99px;
-  font:700 11.5px var(--f-ui);letter-spacing:.18em;text-transform:uppercase;
-  color:var(--gold2);
-  box-shadow:0 4px 16px rgba(201,162,75,.2);
-}
-.masthead .ribbon .dot{
-  width:8px;height:8px;border-radius:50%;background:#4ADE80;
-  animation:pulseDot 1.5s infinite;
-}
+.masthead .subtitle{font:400 clamp(14px,1.4vw,16px)/1.75 var(--f-body);color:#B8C5DB;max-width:62ch;margin:0 auto 30px}
+.masthead .ribbon{display:inline-flex;align-items:center;gap:10px;background:rgba(201,162,75,.16);border:1px solid rgba(201,162,75,.55);padding:10px 24px;border-radius:99px;font:700 11.5px var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);box-shadow:0 4px 16px rgba(201,162,75,.2)}
+.masthead .ribbon .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:pulseDot 1.5s infinite}
 @keyframes pulseDot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.7)}50%{opacity:.55;box-shadow:0 0 0 10px rgba(74,222,128,0)}}
-.masthead .release{
-  margin-top:20px;font:600 12px var(--f-body);color:#8fa3bd;
-  letter-spacing:.08em;
-}
+.masthead .release{margin-top:20px;font:600 12px var(--f-body);color:#8fa3bd;letter-spacing:.08em}
 .masthead .release b{color:var(--gold2);font-weight:700}
 
-/* ============ WINNER CERTIFICATE ============ */
-.winner-cert{
-  position:relative;margin:-32px auto 40px;
-  max-width:900px;padding:52px 40px 46px;
-  background:linear-gradient(155deg,#FFFBF0 0%,var(--gb) 55%,#EFE1BE 100%);
-  border:2px solid var(--gold);
-  border-radius:6px;
-  text-align:center;overflow:hidden;
-  box-shadow:
-    0 26px 70px rgba(201,162,75,.28),
-    0 2px 0 rgba(255,255,255,.6) inset;
-  animation:heroIn 1s cubic-bezier(.2,.9,.3,1.2);
-}
-:root[data-theme=dark] .winner-cert{
-  background:linear-gradient(155deg,#3a2f12 0%,#2F2610 55%,#241e0c 100%);
-  box-shadow:0 26px 70px rgba(0,0,0,.5);
-}
+.winner-cert{position:relative;margin:-32px auto 40px;max-width:900px;padding:52px 40px 46px;background:linear-gradient(155deg,#FFFBF0 0%,var(--gb) 55%,#EFE1BE 100%);border:2px solid var(--gold);border-radius:6px;text-align:center;overflow:hidden;box-shadow:0 26px 70px rgba(201,162,75,.28),0 2px 0 rgba(255,255,255,.6) inset;animation:heroIn 1s cubic-bezier(.2,.9,.3,1.2)}
+:root[data-theme=dark] .winner-cert{background:linear-gradient(155deg,#3a2f12 0%,#2F2610 55%,#241e0c 100%);box-shadow:0 26px 70px rgba(0,0,0,.5)}
 @keyframes heroIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
-.winner-cert::before{
-  content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,.45);
-  pointer-events:none;
-}
-.winner-cert::after{
-  content:"";position:absolute;inset:20px;border:1px dashed rgba(201,162,75,.28);
-  pointer-events:none;
-}
-.winner-cert .corner{
-  position:absolute;width:36px;height:36px;border:2px solid var(--gold);
-}
+.winner-cert::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,.45);pointer-events:none}
+.winner-cert::after{content:"";position:absolute;inset:20px;border:1px dashed rgba(201,162,75,.28);pointer-events:none}
+.winner-cert .corner{position:absolute;width:36px;height:36px;border:2px solid var(--gold)}
 .winner-cert .corner.tl{top:8px;left:8px;border-right:0;border-bottom:0}
 .winner-cert .corner.tr{top:8px;right:8px;border-left:0;border-bottom:0}
 .winner-cert .corner.bl{bottom:8px;left:8px;border-right:0;border-top:0}
 .winner-cert .corner.br{bottom:8px;right:8px;border-left:0;border-top:0}
-
-.winner-cert .laurel{
-  font-size:64px;line-height:1;display:block;margin-bottom:6px;
-  filter:drop-shadow(0 8px 18px rgba(201,162,75,.4));
-}
-.winner-cert .lbl{
-  font:800 11px var(--f-ui);letter-spacing:.42em;text-transform:uppercase;
-  color:var(--gold4);margin-bottom:16px;
-  display:flex;align-items:center;justify-content:center;gap:14px;
-}
+.winner-cert .laurel{font-size:64px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 8px 18px rgba(201,162,75,.4))}
+.winner-cert .lbl{font:800 11px var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:var(--gold4);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:14px}
 .winner-cert .lbl::before,.winner-cert .lbl::after{content:"";width:36px;height:1px;background:rgba(201,162,75,.55)}
 :root[data-theme=dark] .winner-cert .lbl{color:var(--gold2)}
-.winner-cert .name{
-  font:700 clamp(62px,12vw,116px)/0.92 var(--f-serif);
-  color:#3D2A00;letter-spacing:-.035em;margin:0;
-  text-shadow:0 4px 26px rgba(201,162,75,.28);
-}
+.winner-cert .name{font:700 clamp(62px,12vw,116px)/0.92 var(--f-serif);color:#3D2A00;letter-spacing:-.035em;margin:0;text-shadow:0 4px 26px rgba(201,162,75,.28)}
 :root[data-theme=dark] .winner-cert .name{color:#F2D68A}
-.winner-cert .party{
-  font:700 clamp(16px,2.2vw,21px) var(--f-body);
-  color:var(--gold4);margin-top:16px;letter-spacing:.02em;
-}
+.winner-cert .party{font:700 clamp(16px,2.2vw,21px) var(--f-body);color:var(--gold4);margin-top:16px;letter-spacing:.02em}
 :root[data-theme=dark] .winner-cert .party{color:var(--gold2)}
-.winner-cert .role{
-  font:600 12.5px var(--f-ui);color:var(--mu);
-  margin-top:8px;letter-spacing:.16em;text-transform:uppercase;
-}
-.winner-cert .tally{
-  display:inline-flex;gap:32px;align-items:center;
-  background:rgba(61,42,0,.08);border:1px solid rgba(201,162,75,.45);
-  padding:16px 34px;border-radius:12px;
-  margin-top:28px;flex-wrap:wrap;justify-content:center;
-}
-.winner-cert .tally .t{
-  display:flex;align-items:baseline;gap:9px;
-  font:800 13.5px var(--f-ui);color:#3D2A00;letter-spacing:.04em;
-}
+.winner-cert .role{font:600 12.5px var(--f-ui);color:var(--mu);margin-top:8px;letter-spacing:.16em;text-transform:uppercase}
+.winner-cert .tally{display:inline-flex;gap:32px;align-items:center;background:rgba(61,42,0,.08);border:1px solid rgba(201,162,75,.45);padding:16px 34px;border-radius:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.winner-cert .tally .t{display:flex;align-items:baseline;gap:9px;font:800 13.5px var(--f-ui);color:#3D2A00;letter-spacing:.04em}
 :root[data-theme=dark] .winner-cert .tally .t{color:#F2D68A}
 .winner-cert .tally .t b{font:700 34px var(--f-serif);letter-spacing:-.02em}
 
-/* ============ SECTION HEAD ============ */
 .section{max-width:1240px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left,0px))}
 .sec-head{display:flex;align-items:flex-end;gap:16px;margin:56px 0 24px;flex-wrap:wrap}
-.sec-head .num{
-  font:700 56px/1 var(--f-serif);color:var(--gold);letter-spacing:-.03em;
-  opacity:.55;flex:none;
-}
+.sec-head .num{font:700 56px/1 var(--f-serif);color:var(--gold);letter-spacing:-.03em;opacity:.55;flex:none}
 :root[data-theme=dark] .sec-head .num{opacity:.7}
 .sec-head .titles{flex:1;min-width:220px}
-.sec-head .titles .kicker{
-  font:800 10.5px var(--f-ui);letter-spacing:.24em;text-transform:uppercase;
-  color:var(--gold4);margin-bottom:6px;
-}
+.sec-head .titles .kicker{font:800 10.5px var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--gold4);margin-bottom:6px}
 :root[data-theme=dark] .sec-head .titles .kicker{color:var(--gold2)}
-.sec-head .titles h2{
-  font:700 clamp(24px,3.6vw,36px)/1.1 var(--f-serif);
-  color:var(--fg);letter-spacing:-.01em;
-}
-.sec-head .line{
-  flex:1;min-width:80px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);
-  align-self:flex-end;margin-bottom:12px;
-}
+.sec-head .titles h2{font:700 clamp(24px,3.6vw,36px)/1.1 var(--f-serif);color:var(--fg);letter-spacing:-.01em}
+.sec-head .line{flex:1;min-width:80px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);align-self:flex-end;margin-bottom:12px}
 
-/* ============ INFO STRIP ============ */
-.info-strip{
-  display:grid;gap:16px;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
-  margin-bottom:8px;
-}
-.info-card{
-  background:var(--sf);border:1px solid var(--ln);border-radius:14px;
-  padding:24px 22px;text-align:center;transition:.3s;position:relative;overflow:hidden;
-}
-.info-card::before{
-  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:38px;height:2px;background:var(--gold);transition:width .3s;
-}
+.info-strip{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:8px}
+.info-card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:24px 22px;text-align:center;transition:.3s;position:relative;overflow:hidden}
+.info-card::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:38px;height:2px;background:var(--gold);transition:width .3s}
 .info-card:hover::before{width:88px}
 .info-card:hover{border-color:var(--gold);box-shadow:0 12px 34px rgba(11,31,58,.08);transform:translateY(-3px)}
 .info-card .ic-icon{font-size:30px;display:block;margin-bottom:12px}
@@ -287,62 +131,76 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .info-card.gold .ic-value{color:var(--gold4)}
 :root[data-theme=dark] .info-card.gold .ic-value{color:var(--gold2)}
 
-/* ============ RULE BOX ============ */
-.rule-box{
-  background:linear-gradient(160deg,#FFFBF0,var(--gb));
-  border:2px solid var(--gold);border-radius:14px;
-  padding:28px 32px;margin-bottom:24px;position:relative;
-  box-shadow:0 8px 30px rgba(201,162,75,.14);
-}
+.rule-box{background:linear-gradient(160deg,#FFFBF0,var(--gb));border:2px solid var(--gold);border-radius:14px;padding:28px 32px;margin-bottom:24px;position:relative;box-shadow:0 8px 30px rgba(201,162,75,.14)}
 :root[data-theme=dark] .rule-box{background:linear-gradient(160deg,#2F2610,#241e0c)}
-.rule-box::before{
-  content:"";position:absolute;top:0;left:0;bottom:0;width:5px;
-  background:linear-gradient(180deg,var(--gold2),var(--gold4));
-  border-radius:14px 0 0 14px;
-}
-.rule-box .rb-head{
-  display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;
-}
-.rule-box h3{
-  margin:0;font:700 22px var(--f-serif);color:var(--gold4);letter-spacing:-.01em;
-}
+.rule-box::before{content:"";position:absolute;top:0;left:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--gold2),var(--gold4));border-radius:14px 0 0 14px}
+.rule-box .rb-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.rule-box h3{margin:0;font:700 22px var(--f-serif);color:var(--gold4);letter-spacing:-.01em}
 :root[data-theme=dark] .rule-box h3{color:var(--gold2)}
-.rule-box h3 .tag{
-  background:var(--gold);color:var(--ink);font:700 9.5px var(--f-ui);
-  padding:4px 12px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase;
-}
+.rule-box h3 .tag{background:var(--gold);color:var(--ink);font:700 9.5px var(--f-ui);padding:4px 12px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase}
 .rule-box p{margin:0 0 10px;font-size:14.5px;line-height:1.75;color:var(--gi)}
 .rule-box p:last-of-type{margin-bottom:0}
 .rule-box p b{font-weight:700;color:var(--fg)}
 .rule-box .seat-visual{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
-.rule-box .seat-visual .seat{
-  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
-  font:800 15px var(--f-serif);color:#fff;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  box-shadow:0 4px 12px rgba(201,162,75,.35);
-}
+.rule-box .seat-visual .seat{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:800 15px var(--f-serif);color:#fff;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 4px 12px rgba(201,162,75,.35)}
 .rule-box .seat-visual .seat.needed{background:linear-gradient(135deg,#34C97A,#1B7A4B);box-shadow:0 4px 12px rgba(27,122,75,.3)}
-.rule-box .seat-visual .legend{
-  margin-left:12px;font:600 12px var(--f-body);color:var(--gi);
-}
+.rule-box .seat-visual .legend{margin-left:12px;font:600 12px var(--f-body);color:var(--gi)}
 .rule-box .seat-visual .legend b{color:var(--ok)}
 
-/* ============ GRAND TABLE ============ */
+/* ============ SPECIAL NOTICE CARD ============ */
+.special-notice{
+  background:linear-gradient(160deg,#FFFBF0,#FBE6E4);
+  border:2px solid var(--bad);
+  border-left:6px solid var(--bad);
+  border-radius:14px;padding:26px 30px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 34px rgba(179,38,30,.15);
+}
+:root[data-theme=dark] .special-notice{background:linear-gradient(160deg,#3A1714,#2a100e)}
+.special-notice::after{
+  content:"⚠";position:absolute;right:20px;top:12px;font-size:96px;
+  color:rgba(179,38,30,.08);pointer-events:none;
+}
+.special-notice .sn-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;position:relative;z-index:1}
+.special-notice .sn-icon{font-size:28px;flex:none}
+.special-notice h3{margin:0;font:700 22px var(--f-serif);color:var(--bad);letter-spacing:-.01em}
+.special-notice .sn-tag{
+  background:var(--bad);color:#fff;font:700 9.5px var(--f-ui);
+  padding:4px 12px;border-radius:99px;letter-spacing:.14em;text-transform:uppercase;
+}
+.special-notice p{margin:0 0 10px;font-size:15px;line-height:1.75;color:var(--fg);position:relative;z-index:1}
+.special-notice p:last-of-type{margin-bottom:0}
+.special-notice p b{color:var(--bad);font-weight:700}
+.special-notice .swap-box{
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  margin-top:16px;position:relative;z-index:1;
+  background:rgba(179,38,30,.06);border:1px dashed rgba(179,38,30,.35);
+  border-radius:12px;padding:16px 20px;
+}
+.special-notice .swap-box .swap-item{
+  display:flex;flex-direction:column;gap:4px;
+}
+.special-notice .swap-box .swap-item small{
+  font:700 10px var(--f-ui);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mu);
+}
+.special-notice .swap-box .swap-item b{
+  font:700 17px var(--f-serif);color:var(--fg);
+}
+.special-notice .swap-box .swap-arrow{
+  font-size:24px;color:var(--bad);font-weight:700;
+  animation:arrowPulse 1.6s infinite;
+}
+@keyframes arrowPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
 .tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--sf);box-shadow:0 1px 3px rgba(11,31,58,.04)}
 .grand-table{width:100%;border-collapse:collapse;min-width:820px}
-.grand-table th{
-  text-align:center;font:700 10px var(--f-ui);text-transform:uppercase;
-  letter-spacing:.14em;color:var(--mu);padding:15px 10px;
-  border-bottom:2px solid var(--ln);background:var(--hv);white-space:nowrap;
-}
+.grand-table th{text-align:center;font:700 10px var(--f-ui);text-transform:uppercase;letter-spacing:.14em;color:var(--mu);padding:15px 10px;border-bottom:2px solid var(--ln);background:var(--hv);white-space:nowrap}
 .grand-table th:first-child{text-align:left;padding-left:22px}
 .grand-table th:last-child{padding-right:22px}
 .grand-table th.r6-col{background:var(--gb);color:var(--gold4)}
 :root[data-theme=dark] .grand-table th.r6-col{color:var(--gold2)}
-.grand-table td{
-  padding:15px 10px;border-bottom:1px solid var(--ln);
-  font-size:13.5px;text-align:center;vertical-align:middle;
-}
+.grand-table td{padding:15px 10px;border-bottom:1px solid var(--ln);font-size:13.5px;text-align:center;vertical-align:middle}
 .grand-table td:first-child{text-align:left;padding-left:22px}
 .grand-table td:last-child{padding-right:22px}
 .grand-table tr:last-child td{border-bottom:0}
@@ -356,55 +214,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grand-table .num.win{color:var(--ok);font-weight:800;background:rgba(27,122,75,.06);border-radius:4px}
 .grand-table .pct{font:700 10.5px var(--f-mono);color:var(--mu);display:block;margin-top:3px}
 .grand-table .total-col{background:var(--hv)}
-.grand-table .seat-col{
-  background:var(--gb);font:700 16px var(--f-serif);color:var(--gold4);
-  position:relative;
-}
+.grand-table .seat-col{background:var(--gb);font:700 16px var(--f-serif);color:var(--gold4);position:relative}
 :root[data-theme=dark] .grand-table .seat-col{color:var(--gold2)}
 .grand-table .seat-col.gold-medal{padding-left:30px}
-.grand-table .seat-col.gold-medal::before{
-  content:"🏆";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:14px;
-}
-.grand-table tfoot td{
-  padding:17px 10px;font-weight:800;font-size:13px;
-  background:var(--ink);color:#fff;border:0;
-  font-family:var(--f-ui);letter-spacing:.04em;
-}
+.grand-table .seat-col.gold-medal::before{content:"🏆";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:14px}
+.grand-table tfoot td{padding:17px 10px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;border:0;font-family:var(--f-ui);letter-spacing:.04em}
 .grand-table tfoot td:first-child{padding-left:22px}
 .grand-table tfoot td:last-child{padding-right:22px;color:var(--gold2)}
 
-/* ============ ROUND GRID ============ */
-.round-grid{
-  display:grid;gap:20px;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
-  margin-bottom:8px;
-}
-.round-card{
-  background:var(--sf);border:1px solid var(--ln);border-radius:16px;
-  padding:0;overflow:hidden;position:relative;
-  transition:.35s cubic-bezier(.2,.9,.3,1.2);
-  box-shadow:0 2px 8px rgba(11,31,58,.04);
-}
+.round-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-bottom:8px}
+.round-card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0;overflow:hidden;position:relative;transition:.35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 2px 8px rgba(11,31,58,.04)}
 .round-card:hover{box-shadow:0 16px 44px rgba(11,31,58,.12);border-color:var(--gold);transform:translateY(-4px)}
-.round-head{
-  padding:18px 22px;
-  background:linear-gradient(135deg,#0B1F3A 0%,#122a4d 45%,#173561 100%);
-  color:#fff;display:flex;align-items:center;gap:14px;
-  position:relative;overflow:hidden;
-  border-bottom:2px solid var(--gold);
-}
-.round-head::after{
-  content:"";position:absolute;width:200px;height:200px;border-radius:50%;
-  border:1px solid rgba(201,162,75,.22);right:-80px;top:-80px;pointer-events:none;
-}
-.round-head .r-num{
-  width:52px;height:52px;border-radius:13px;
-  background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--gold));
-  color:var(--ink);
-  display:grid;place-items:center;font:800 18px var(--f-serif);
-  flex:none;box-shadow:0 5px 18px rgba(201,162,75,.45),inset 0 -2px 4px rgba(139,106,46,.3);
-  position:relative;z-index:1;
-}
+.round-head{padding:18px 22px;background:linear-gradient(135deg,#0B1F3A 0%,#122a4d 45%,#173561 100%);color:#fff;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;border-bottom:2px solid var(--gold)}
+.round-head::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(201,162,75,.22);right:-80px;top:-80px;pointer-events:none}
+.round-head .r-num{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--gold));color:var(--ink);display:grid;place-items:center;font:800 18px var(--f-serif);flex:none;box-shadow:0 5px 18px rgba(201,162,75,.45),inset 0 -2px 4px rgba(139,106,46,.3);position:relative;z-index:1}
 .round-head .r-info{flex:1;min-width:0;position:relative;z-index:1}
 .round-head .r-info b{font:700 18px var(--f-serif);display:block;line-height:1.15;letter-spacing:-.005em}
 .round-head .r-info small{color:#B8C5DB;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:3px}
@@ -412,71 +235,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .round-head .r-win small{display:block;color:#B8C5DB;font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .round-head .r-win b{font:700 15px var(--f-serif);color:var(--gold2);letter-spacing:-.005em}
 .round-body{padding:20px 22px 22px}
-.cand-row{
-  display:grid;grid-template-columns:30px 1fr auto;gap:12px;
-  align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);
-}
+.cand-row{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
 .cand-row:last-child{border-bottom:0}
-.cand-row.winner{
-  background:linear-gradient(90deg,rgba(27,122,75,.09),transparent);
-  margin:0 -12px;padding:12px 12px;border-radius:10px;border-bottom:0;
-  border-left:3px solid var(--ok);
-}
-.cand-row .pos{
-  width:26px;height:26px;border-radius:50%;background:var(--hv);color:var(--mu);
-  display:grid;place-items:center;font:700 11px var(--f-ui);
-}
+.cand-row.winner{background:linear-gradient(90deg,rgba(27,122,75,.09),transparent);margin:0 -12px;padding:12px 12px;border-radius:10px;border-bottom:0;border-left:3px solid var(--ok)}
+.cand-row .pos{width:26px;height:26px;border-radius:50%;background:var(--hv);color:var(--mu);display:grid;place-items:center;font:700 11px var(--f-ui)}
 .cand-row.winner .pos{background:var(--ok);color:#fff}
 .cand-row .c-info{min-width:0}
 .cand-row .c-info b{font:700 14px var(--f-serif);display:block;line-height:1.2}
 .cand-row .c-info .c-party{font-size:11px;color:var(--mu);margin-top:2px;letter-spacing:.02em}
 .cand-row .c-bar{height:6px;border-radius:3px;background:var(--ln);margin-top:5px;overflow:hidden}
 .cand-row .c-bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .9s cubic-bezier(.2,.9,.3,1.2)}
-.cand-row .c-votes{
-  font:700 20px/1 var(--f-serif);color:var(--fg);
-  font-variant-numeric:tabular-nums;text-align:right;min-width:56px;
-}
-.cand-row .c-votes small{
-  display:block;font:700 9px var(--f-ui);color:var(--mu);
-  letter-spacing:.12em;text-transform:uppercase;margin-top:4px;
-}
+.cand-row .c-votes{font:700 20px/1 var(--f-serif);color:var(--fg);font-variant-numeric:tabular-nums;text-align:right;min-width:56px}
+.cand-row .c-votes small{display:block;font:700 9px var(--f-ui);color:var(--mu);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
 .cand-row.winner .c-votes{color:var(--ok)}
 
-/* ============ COUNTING TEAM ============ */
-.resp-card{
-  background:var(--sf);border:1px solid var(--ln);border-radius:16px;
-  padding:0;overflow:hidden;margin-bottom:8px;
-  box-shadow:0 4px 20px rgba(11,31,58,.06);
-}
-.resp-head{
-  padding:22px 28px;
-  background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,var(--gold4));
-  color:#3D2A00;position:relative;overflow:hidden;
-}
-.resp-head::after{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px);
-  pointer-events:none;
-}
+.resp-card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0;overflow:hidden;margin-bottom:8px;box-shadow:0 4px 20px rgba(11,31,58,.06)}
+.resp-head{padding:22px 28px;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,var(--gold4));color:#3D2A00;position:relative;overflow:hidden}
+.resp-head::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px);pointer-events:none}
 .resp-head h3{margin:0 0 4px;font:700 20px var(--f-serif);color:#3D2A00;position:relative;z-index:1}
 .resp-head p{margin:0;font:600 12.5px var(--f-body);opacity:.85;position:relative;z-index:1}
 .resp-table{width:100%;border-collapse:collapse}
-.resp-table th{
-  text-align:left;font:700 10px var(--f-ui);text-transform:uppercase;
-  letter-spacing:.14em;color:var(--mu);padding:14px 28px;
-  border-bottom:1px solid var(--ln);background:var(--hv);
-}
+.resp-table th{text-align:left;font:700 10px var(--f-ui);text-transform:uppercase;letter-spacing:.14em;color:var(--mu);padding:14px 28px;border-bottom:1px solid var(--ln);background:var(--hv)}
 .resp-table td{padding:14px 28px;border-bottom:1px solid var(--ln);font-size:14px;vertical-align:middle}
 .resp-table tr:last-child td{border-bottom:0}
 .resp-table tr:hover td{background:var(--hv)}
-.round-badge{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:40px;height:40px;border-radius:11px;
-  background:linear-gradient(135deg,#0B1F3A,#173561);
-  color:var(--gold2);
-  font:800 14px var(--f-serif);letter-spacing:.02em;
-  box-shadow:0 3px 12px rgba(11,31,58,.22);
-}
+.round-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0B1F3A,#173561);color:var(--gold2);font:800 14px var(--f-serif);letter-spacing:.02em;box-shadow:0 3px 12px rgba(11,31,58,.22)}
 .round-badge.r6{background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold4));color:var(--ink);box-shadow:0 3px 12px rgba(201,162,75,.42)}
 .counter-name{font:700 16px var(--f-serif);color:var(--fg)}
 .counter-role{font:600 10.5px var(--f-ui);color:var(--mu);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
@@ -484,56 +267,103 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .contact-col b{color:var(--gold4);font-weight:700}
 :root[data-theme=dark] .contact-col b{color:var(--gold2)}
 
-/* ============ CLOSING ============ */
-.closing-box{
-  background:var(--sf);border:1px solid var(--ln);border-radius:14px;
-  padding:28px 32px;margin-top:32px;position:relative;
-  border-left:5px solid var(--gold);
+/* ============ MARKS TABLE ============ */
+.marks-table{width:100%;border-collapse:collapse;min-width:1180px}
+.marks-table th{
+  text-align:center;font:700 10px var(--f-ui);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--mu);padding:12px 8px;
+  border-bottom:2px solid var(--ln);background:var(--hv);white-space:nowrap;
 }
+.marks-table th.copy-col{text-align:left;padding-left:20px;min-width:190px}
+.marks-table th.checked-col{min-width:130px}
+.marks-table th.q-col{min-width:44px}
+.marks-table th.total-col{background:var(--gb);color:var(--gold4);min-width:100px}
+:root[data-theme=dark] .marks-table th.total-col{color:var(--gold2)}
+.marks-table th.status-col{min-width:120px;padding-right:20px}
+.marks-table td{
+  padding:12px 8px;border-bottom:1px solid var(--ln);
+  font-size:13px;text-align:center;vertical-align:middle;
+}
+.marks-table tr:last-child td{border-bottom:0}
+.marks-table tr:hover td{background:var(--hv)}
+.marks-table .copy-cell{text-align:left;padding-left:20px}
+.marks-table .copy-name{font:700 14.5px var(--f-serif);color:var(--fg);display:block;line-height:1.2}
+.marks-table .copy-tag{font:600 10.5px var(--f-ui);color:var(--mu);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.marks-table .checked-cell{font:700 13px var(--f-serif);color:var(--fg)}
+.marks-table .q-mark{font:700 13px var(--f-mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.marks-table .total-mark{font:700 19px var(--f-serif);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.marks-table .total-mark.high{color:var(--ok)}
+.marks-table .total-mark.mid{color:var(--gold4)}
+.marks-table .total-mark.low{color:var(--bad)}
+.marks-table .status-cell{padding-right:20px;text-align:right}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:99px;white-space:nowrap;
+}
+.status-badge.approved{background:var(--okb);color:var(--ok)}
+.status-badge.approved::before{content:"✓"}
+.status-badge.rejected{background:var(--badb);color:var(--bad)}
+.status-badge.rejected::before{content:"✕"}
+
+.marks-footnote{
+  margin-top:18px;padding:20px 24px;
+  background:var(--sf);border:1px solid var(--ln);
+  border-left:4px solid var(--gold);border-radius:10px;
+  display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;
+}
+.marks-footnote .fn-icon{font-size:22px;flex:none;line-height:1}
+.marks-footnote .fn-text{flex:1;min-width:200px}
+.marks-footnote .fn-text p{margin:0 0 8px;font-size:13.5px;line-height:1.7;color:var(--fg)}
+.marks-footnote .fn-text p:last-child{margin-bottom:0}
+.marks-footnote .fn-text b{font-weight:700;color:var(--fg)}
+.marks-footnote .fn-text a{color:var(--gold4);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold4)}
+.marks-footnote .fn-text a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+:root[data-theme=dark] .marks-footnote .fn-text a{color:var(--gold2);border-bottom-color:var(--gold2)}
+
+/* ============ FINAL MAIL CARD ============ */
+.mail-card{
+  background:linear-gradient(160deg,#0B1F3A 0%,#122a4d 45%,#1E4580 100%);
+  color:#fff;border-radius:18px;padding:28px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+  box-shadow:0 16px 50px rgba(11,31,58,.32);
+  border:1px solid rgba(201,162,75,.35);
+}
+.mail-card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,162,75,.2);right:-180px;top:-180px;pointer-events:none}
+.mail-head{display:flex;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap;position:relative;z-index:1}
+.mail-head .mail-icon{font-size:34px;flex:none}
+.mail-head h3{margin:0;color:#fff;font:700 22px var(--f-serif);letter-spacing:-.01em;display:block;flex:1;min-width:200px}
+.mail-head h3 small{display:block;color:var(--gold2);font:700 11px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.mail-fields{display:grid;gap:10px;margin-bottom:16px;position:relative;z-index:1}
+.mail-field{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mail-field label{font:700 10px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#B8C5DB;flex:none;min-width:70px}
+.mail-field .val{font:600 13px var(--f-body);color:#fff;flex:1;min-width:0;word-break:break-all}
+.mail-field .val b{color:var(--gold2);font-weight:700}
+.mail-field .val code{font-family:var(--f-mono);font-size:12px;color:#fff}
+.mail-body{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px;margin-bottom:16px;font:13.5px/1.7 var(--f-body);color:#fff;white-space:pre-wrap;position:relative;z-index:1;max-height:360px;overflow:auto}
+.mail-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.mail-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:11px 18px;font:600 13px var(--f-body);display:inline-flex;gap:7px;align-items:center;transition:.15s;cursor:pointer}
+.mail-btn:hover{background:rgba(255,255,255,.18)}
+.mail-btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.mail-btn.gold:hover{filter:brightness(1.1);background:var(--gold)}
+
+.closing-box{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:28px 32px;margin-top:32px;position:relative;border-left:5px solid var(--gold)}
 .closing-box p{margin:0 0 12px;font-size:14.5px;line-height:1.75;color:var(--mu)}
 .closing-box p:last-of-type{margin-bottom:0}
 .closing-box p b{color:var(--fg);font-weight:700}
-.closing-box .signature{
-  margin-top:22px;padding-top:18px;border-top:1px solid var(--ln);
-  font:700 13px var(--f-ui);letter-spacing:.06em;color:var(--fg);
-}
-.closing-box .signature small{
-  display:block;color:var(--gold4);font:600 11px var(--f-ui);
-  letter-spacing:.12em;text-transform:uppercase;margin-top:4px;
-}
+.closing-box .signature{margin-top:22px;padding-top:18px;border-top:1px solid var(--ln);font:700 13px var(--f-ui);letter-spacing:.06em;color:var(--fg)}
+.closing-box .signature small{display:block;color:var(--gold4);font:600 11px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
 :root[data-theme=dark] .closing-box .signature small{color:var(--gold2)}
 
-/* ============ FOOTER ============ */
-footer{
-  background:linear-gradient(165deg,#0B1F3A 0%,#0d2347 40%,#122a4d 100%);
-  color:#B8C5DB;padding:60px 0 44px;margin-top:64px;
-  border-top:5px solid var(--gold);
-  position:relative;overflow:hidden;
-}
-footer::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 0%,rgba(201,162,75,.14),transparent 55%);
-  pointer-events:none;
-}
+footer{background:linear-gradient(165deg,#0B1F3A 0%,#0d2347 40%,#122a4d 100%);color:#B8C5DB;padding:60px 0 44px;margin-top:64px;border-top:5px solid var(--gold);position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,162,75,.14),transparent 55%);pointer-events:none}
 footer .w{text-align:center;position:relative;z-index:1}
 footer h3{color:#fff;font:700 26px var(--f-serif);margin-bottom:10px;letter-spacing:-.01em}
 footer p{font-size:13.5px;max-width:64ch;margin:0 auto 24px;line-height:1.75}
-footer .stamp{
-  width:78px;height:78px;border-radius:50%;
-  border:2px solid var(--gold);display:grid;place-items:center;
-  margin:24px auto 0;background:rgba(201,162,75,.08);
-  color:var(--gold2);font:800 30px var(--f-serif);
-  box-shadow:0 0 0 6px rgba(201,162,75,.06),inset 0 -3px 8px rgba(139,106,46,.2);
-}
-footer .sig{
-  font:700 11.5px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold2);margin-top:22px;
-}
-footer .footnote{
-  margin-top:20px;font-size:11px;color:#6e8199;letter-spacing:.06em;
-}
+footer .stamp{width:78px;height:78px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:24px auto 0;background:rgba(201,162,75,.08);color:var(--gold2);font:800 30px var(--f-serif);box-shadow:0 0 0 6px rgba(201,162,75,.06),inset 0 -3px 8px rgba(139,106,46,.2)}
+footer .sig{font:700 11.5px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-top:22px}
+footer .footnote{margin-top:20px;font-size:11px;color:#6e8199;letter-spacing:.06em}
 
-/* ============ RESPONSIVE ============ */
 @media(max-width:640px){
   .masthead{padding:48px 20px 44px}
   .masthead::after{inset:14px}
@@ -551,9 +381,9 @@ footer .footnote{
   .round-body{padding:16px}
   .resp-table th,.resp-table td{padding:12px 18px}
   .rule-box{padding:22px 22px 22px 24px}
+  .special-notice{padding:22px}
 }
 
-/* ============ PRINT ============ */
 @media print{
   body{background:#fff}
   .topbar,footer .no-print{display:none!important}
@@ -563,7 +393,10 @@ footer .footnote{
   .masthead .ribbon{color:#000;border-color:#000}
   .winner-cert{background:#f9f3e0!important;color:#000!important;box-shadow:none!important}
   .winner-cert .name{color:#3D2A00!important}
-  .card,.resp-card,.round-card,.rule-box,.closing-box{border:1px solid #ccc!important;box-shadow:none!important;page-break-inside:avoid}
+  .card,.resp-card,.round-card,.rule-box,.closing-box,.mail-card{border:1px solid #ccc!important;box-shadow:none!important;page-break-inside:avoid}
+  .mail-card{background:#f5f5f5!important;color:#000!important}
+  .mail-card h3,.mail-field .val{color:#000!important}
+  .mail-body{background:#fff!important;color:#000!important;border:1px solid #ccc!important}
   footer{background:#fff!important;color:#000!important;border-top:2px solid #000}
   footer h3{color:#000!important}
   .round-head{background:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -574,7 +407,6 @@ footer .footnote{
 </head>
 <body>
 
-<!-- ============ TOP BAR ============ -->
 <header class="topbar">
   <div class="w">
     <div class="brand">
@@ -588,39 +420,33 @@ footer .footnote{
   </div>
 </header>
 
-<!-- ============ MASTHEAD ============ -->
 <section class="masthead">
   <div class="frame2"></div>
   <div class="w">
     <div class="mast-inner">
       <div class="seal"><span>S</span></div>
-      <div class="kicker">Official Declaration</div>
+      <div class="kicker">Final Declaration</div>
       <h1>Staff Council Election <em>2026</em></h1>
       <p class="subtitle">
-        The Election Committee of Sonainfo hereby declares the final result of the Staff Council Election 2026. All seven rounds of counting have been completed, verified, and signed off.
+        The Election Committee of Sonainfo hereby declares the final result of the Staff Council Election 2026. All seven rounds of counting have been completed, verified, and signed off. <b style="color:var(--gold2);font-weight:700">This is the final and official declaration.</b>
       </p>
-      <div class="ribbon"><span class="dot"></span> Released by the Election Committee</div>
-      <div class="release">
-        Official Result · <b>Verified &amp; Published</b>
-      </div>
+      <div class="ribbon"><span class="dot"></span> Final &amp; Official · Released by the Election Committee</div>
+      <div class="release">Official Result · <b>Verified · Published · Final</b></div>
     </div>
   </div>
 </section>
 
-<!-- ============ WINNER CERTIFICATE ============ -->
 <div class="w">
   <div class="winner-cert">
     <span class="corner tl"></span>
     <span class="corner tr"></span>
     <span class="corner bl"></span>
     <span class="corner br"></span>
-
     <span class="laurel">🏆</span>
     <div class="lbl">Head of Parliament · 2026</div>
     <h1 class="name">Shivam</h1>
     <div class="party">Sonainfo Voice</div>
     <div class="role">Head of Parliament Elect · Staff Council</div>
-
     <div class="tally">
       <div class="t" style="color:#C9A24B">Shivam <b>5</b></div>
       <div class="t" style="color:#1F5AA6">Sosmuta <b>1</b></div>
@@ -629,7 +455,6 @@ footer .footnote{
   </div>
 </div>
 
-<!-- ============ INFO STRIP ============ -->
 <div class="w">
   <div class="info-strip">
     <div class="info-card">
@@ -658,19 +483,13 @@ footer .footnote{
     </div>
   </div>
 
-  <!-- ============ RULE BOX ============ -->
   <div class="rule-box">
     <div class="rb-head">
       <h3>Election Rule — Head of Parliament</h3>
       <span class="tag">Important</span>
     </div>
-    <p>
-      <b>To become the Head of Parliament, a candidate must win at least 5 out of the 7 seats (majority).</b>
-      Any candidate who reaches the 5-seat majority qualifies for the position of Head of Parliament.
-    </p>
-    <p>
-      <b>Shivam (Sonainfo Voice)</b> has won <b>5 out of 7 rounds</b> (R1, R3, R4, R5, R6) and has crossed the majority threshold. He is declared the <b>Head of Parliament 2026</b>.
-    </p>
+    <p><b>To become the Head of Parliament, a candidate must win at least 5 out of the 7 seats (majority).</b> Any candidate who reaches the 5-seat majority qualifies for the position of Head of Parliament.</p>
+    <p><b>Shivam (Sonainfo Voice)</b> has won <b>5 out of 7 rounds</b> (R1, R3, R4, R5, R6) and has crossed the majority threshold. He is declared the <b>Head of Parliament 2026</b>.</p>
     <div class="seat-visual">
       <div class="seat needed">1</div>
       <div class="seat needed">2</div>
@@ -682,9 +501,37 @@ footer .footnote{
       <span class="legend"><b>5 green</b> = majority · 2 gold = additional seats</span>
     </div>
   </div>
+
+  <!-- ============ SPECIAL NOTICE — SHIVAM REPLACES COPY 3 WITH PRIYA COPY 1 ============ -->
+  <div class="special-notice">
+    <div class="sn-head">
+      <span class="sn-icon">⚠️</span>
+      <h3>Important Notice — Shivam</h3>
+      <span class="sn-tag">Action Required</span>
+    </div>
+    <p>
+      <b>Shivam — please replace your Copy 3 member with Priya Copy 1.</b>
+    </p>
+    <p>
+      Your Copy 3 has been <b>rejected</b> (total 27/100) by the Election Committee. As per the correction instruction, please replace your Copy 3 member with <b>Priya Copy 1</b> (checked by Suman — total 85/100 — APPROVED).
+    </p>
+    <div class="swap-box">
+      <div class="swap-item">
+        <small>Remove</small>
+        <b>Shivam Copy 3</b>
+      </div>
+      <span class="swap-arrow">→</span>
+      <div class="swap-item">
+        <small>Replace with</small>
+        <b>Priya Copy 1</b>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:13.5px;color:var(--mu)">
+      Please make this replacement at the earliest and confirm with the Election Committee. For any questions, email the Election Committee at <b>election.committee@sonainfo.example</b>.
+    </p>
+  </div>
 </div>
 
-<!-- ============ GRAND TABLE ============ -->
 <div class="section">
   <div class="sec-head">
     <span class="num">01</span>
@@ -694,7 +541,6 @@ footer .footnote{
     </div>
     <div class="line"></div>
   </div>
-
   <div class="tw">
     <table class="grand-table">
       <thead>
@@ -730,7 +576,6 @@ footer .footnote{
   </div>
 </div>
 
-<!-- ============ COUNTING TEAM ============ -->
 <div class="section">
   <div class="sec-head">
     <span class="num">02</span>
@@ -740,7 +585,6 @@ footer .footnote{
     </div>
     <div class="line"></div>
   </div>
-
   <div class="resp-card">
     <div class="resp-head">
       <h3>Assigned Counters for Each Round</h3>
@@ -749,11 +593,7 @@ footer .footnote{
     <div class="tw" style="border:0;border-radius:0">
       <table class="resp-table">
         <thead>
-          <tr>
-            <th style="width:120px">Round</th>
-            <th>Assigned Counter</th>
-            <th style="width:280px">Contact</th>
-          </tr>
+          <tr><th style="width:120px">Round</th><th>Assigned Counter</th><th style="width:280px">Contact</th></tr>
         </thead>
         <tbody>
           <tr><td><span class="round-badge">R1</span></td><td><div class="counter-name">Suman</div><div class="counter-role">Election Committee</div></td><td class="contact-col"><b>suman@election.committee</b></td></tr>
@@ -769,7 +609,6 @@ footer .footnote{
   </div>
 </div>
 
-<!-- ============ ROUND DETAIL ============ -->
 <div class="section">
   <div class="sec-head">
     <span class="num">03</span>
@@ -779,29 +618,123 @@ footer .footnote{
     </div>
     <div class="line"></div>
   </div>
-
-  <p class="mu" style="margin:0 0 22px;font-size:14px;max-width:70ch">
-    For each round — the counting person, the round winner, and the complete vote split between all candidates. Each round had 3,105 votes cast.
-  </p>
-
+  <p class="mu" style="margin:0 0 22px;font-size:14px;max-width:70ch">For each round — the counting person, the round winner, and the complete vote split between all candidates. Each round had 3,105 votes cast.</p>
   <div class="round-grid" id="roundGrid"></div>
+</div>
 
-  <!-- ============ CLOSING ============ -->
+<!-- ============ EVALUATION MARKS REGISTER ============ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="num">04</span>
+    <div class="titles">
+      <div class="kicker">Evaluation</div>
+      <h2>Marks Verification Register</h2>
+    </div>
+    <div class="line"></div>
+  </div>
+  <p class="mu" style="margin:0 0 22px;font-size:14px;max-width:70ch">
+    Marks assigned to each copy across 10 questions (Q1–Q10) out of a total of 100. Each copy has been checked and marked as <b>APPROVED</b> or <b>REJECTED</b> by the Election Committee.
+  </p>
+  <div class="tw">
+    <table class="marks-table">
+      <thead>
+        <tr>
+          <th class="copy-col">Copy</th>
+          <th class="checked-col">Checked by</th>
+          <th class="q-col">Q1</th>
+          <th class="q-col">Q2</th>
+          <th class="q-col">Q3</th>
+          <th class="q-col">Q4</th>
+          <th class="q-col">Q5</th>
+          <th class="q-col">Q6</th>
+          <th class="q-col">Q7</th>
+          <th class="q-col">Q8</th>
+          <th class="q-col">Q9</th>
+          <th class="q-col">Q10</th>
+          <th class="total-col">Total /100</th>
+          <th class="status-col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="marksBody"></tbody>
+    </table>
+  </div>
+
+  <div class="marks-footnote">
+    <span class="fn-icon">📩</span>
+    <div class="fn-text">
+      <p><b>If anyone has a problem with their marks, please email the person who checked their paper directly.</b></p>
+      <p>Each copy is checked by a specific Election Committee member as listed in the <b>Checked by</b> column above. For any question or clarification about a particular copy's marks, please contact the concerned checker directly at their email:</p>
+      <p>
+        <b>Rahul</b> — <a href="mailto:rahul@election.committee">rahul@election.committee</a> &nbsp;·&nbsp;
+        <b>Shivani</b> — <a href="mailto:shivani@election.committee">shivani@election.committee</a> &nbsp;·&nbsp;
+        <b>Suman</b> — <a href="mailto:suman@election.committee">suman@election.committee</a> &nbsp;·&nbsp;
+        <b>Akansha</b> — <a href="mailto:akansha@election.committee">akansha@election.committee</a> &nbsp;·&nbsp;
+        <b>Supriya</b> — <a href="mailto:supriya@election.committee">supriya@election.committee</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FINAL MAIL CARD ============ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="num">05</span>
+    <div class="titles">
+      <div class="kicker">Official Communication</div>
+      <h2>Final Declaration Mail — Election Committee</h2>
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <div class="mail-card" id="mailCard">
+    <div class="mail-head">
+      <span class="mail-icon">📧</span>
+      <h3>
+        Final Declaration Mail
+        <small>To Election Committee · CC Chairman Rahul Sir</small>
+      </h3>
+    </div>
+
+    <div class="mail-fields">
+      <div class="mail-field">
+        <label>To</label>
+        <div class="val"><b>Election Committee</b> · <code>election.committee@sonainfo.example</code></div>
+      </div>
+      <div class="mail-field">
+        <label>CC</label>
+        <div class="val"><b>Rahul Sir — Chairman</b> · <code>rahul.sir@sonainfo.example</code></div>
+      </div>
+      <div class="mail-field">
+        <label>Subject</label>
+        <div class="val">Staff Council Election 2026 — Final Declaration · Shivam Elected Head of Parliament</div>
+      </div>
+    </div>
+
+    <div class="mail-body" id="mailBody"></div>
+
+    <div class="mail-actions">
+      <button class="mail-btn gold" id="btnOpenMail">📧 Open in Mail App</button>
+      <button class="mail-btn" id="btnCopyMail">📋 Copy Full Mail</button>
+      <button class="mail-btn" id="btnCopyBody">📝 Copy Body Only</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
   <div class="closing-box">
     <p><b>If anyone faces any issue or has any clarification regarding a particular round or its vote count, please directly email the concerned person assigned to that round.</b></p>
-    <p>All seven rounds have been counted, verified, and signed off by the Election Committee. The result declared above is final.</p>
+    <p>All seven rounds have been counted, verified, and signed off by the Election Committee. The result declared above is <b>final</b>.</p>
     <div class="signature">Regards,<small>Election Committee · Sonainfo · 2026</small></div>
   </div>
 </div>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="w">
     <h3>Election Committee · Sonainfo</h3>
-    <p>This official declaration has been formally released by the Sonainfo Election Committee. All counts have been verified across seven rounds of counting.</p>
+    <p>This final and official declaration has been formally released by the Sonainfo Election Committee. All counts have been verified across seven rounds of counting.</p>
     <div class="stamp">S</div>
-    <div class="sig">Official Declaration · 2026</div>
-    <div class="footnote">Sonainfo Staff Council Election 2026 · Released by the Election Committee</div>
+    <div class="sig">Final Declaration · 2026</div>
+    <div class="footnote">Sonainfo Staff Council Election 2026 · Final &amp; Official · Released by the Election Committee</div>
   </div>
 </footer>
 
@@ -811,6 +744,9 @@ footer .footnote{
 var $=function(s){return document.querySelector(s)};
 var TOTAL_VOTES=3105;
 var MAJORITY_SEATS=5;
+var EMAIL_COMMITTEE="election.committee@sonainfo.example";
+var EMAIL_CHAIRMAN="rahul.sir@sonainfo.example";
+
 var C=[
   {name:"Shivam",   party:"Sonainfo Voice",            color:"#C9A24B"},
   {name:"Sosmuta",  party:"Stand for Employee Rights", color:"#1F5AA6"},
@@ -829,6 +765,18 @@ var ROUNDS_DATA=[
   {round:6, counter:"Suman",   email:"suman@election.committee",   votes:{"Shivam":1285,"Sosmuta":1110,"Priya":420,"Kabir":90,"Ananya":45,"Divesh":140,"Aarav":15}},
   {round:7, counter:"Suhani",  email:"suhani@election.committee",  votes:{"Priya":1250,"Shivam":690,"Sosmuta":580,"Kabir":180,"Ananya":140,"Divesh":165,"Aarav":100}}
 ];
+
+/* ============ UPDATED EVALUATION MARKS DATA ============ */
+var MARKS_DATA=[
+  {copy:"Shivam Copy 1",  checkedBy:"Rahul",   marks:[9,9,10,9,9,10,9,9,10,9],  total:93, status:"APPROVED"},
+  {copy:"Shivam Copy 2",  checkedBy:"Rahul",   marks:[8,8,8,8,8,8,7,7,7,7],    total:76, status:"APPROVED"},
+  {copy:"Shivam Copy 3",  checkedBy:"Shivani", marks:[4,3,2,3,1,2,2,3,4,3],    total:27, status:"REJECTED"},
+  {copy:"Shivam Copy 4",  checkedBy:"Suman",   marks:[6,5,5,7,7,5,7,7,7,7],    total:63, status:"APPROVED"},
+  {copy:"Shivam Copy 5",  checkedBy:"Akansha", marks:[8,8,7,8,7,8,8,8,8,8],    total:78, status:"APPROVED"},
+  {copy:"Priya Copy 1",   checkedBy:"Suman",   marks:[8,8,9,9,8,9,9,9,9,7],    total:85, status:"APPROVED"},
+  {copy:"Sosmuta Copy 1", checkedBy:"Supriya", marks:[6,6,6,6,6,7,6,6,7,6],    total:62, status:"APPROVED"}
+];
+
 function computeStats(){
   var grand={}, seats={};
   C.forEach(function(c){grand[c.name]=0;seats[c.name]=0});
@@ -842,6 +790,7 @@ function computeStats(){
   return {grand:grand,seats:seats};
 }
 var STATS=computeStats();
+
 function renderGrandTable(){
   var grand=STATS.grand, seats=STATS.seats;
   var sorted=C.slice().sort(function(a,b){
@@ -864,6 +813,7 @@ function renderGrandTable(){
   }).join("");
   $("#grandBody").innerHTML=html;
 }
+
 function renderRoundCards(){
   var html=ROUNDS_DATA.map(function(r){
     var sorted=C.slice().sort(function(a,b){return (r.votes[b.name]||0)-(r.votes[a.name]||0)});
@@ -899,14 +849,147 @@ function renderRoundCards(){
   }).join("");
   $("#roundGrid").innerHTML=html;
 }
+
+function renderMarksTable(){
+  var html=MARKS_DATA.map(function(row){
+    var cells='';
+    for(var i=0;i<10;i++){
+      cells += '<td class="q-mark">'+row.marks[i]+'</td>';
+    }
+    var totalCls = "total-mark";
+    if(row.total>=80) totalCls += " high";
+    else if(row.total>=50) totalCls += " mid";
+    else totalCls += " low";
+
+    var statusCls = row.status==="APPROVED" ? "approved" : "rejected";
+    var statusLabel = row.status;
+
+    return '<tr>'+
+      '<td class="copy-cell"><span class="copy-name">'+row.copy+'</span></td>'+
+      '<td class="checked-cell">'+row.checkedBy+'</td>'+
+      cells+
+      '<td class="'+totalCls+'">'+row.total+'</td>'+
+      '<td class="status-cell"><span class="status-badge '+statusCls+'">'+statusLabel+'</span></td>'+
+    '</tr>';
+  }).join("");
+  $("#marksBody").innerHTML=html;
+}
+
+/* ============ BUILD FINAL MAIL ============ */
+function buildMail(){
+  var grand=STATS.grand, seats=STATS.seats;
+  var sorted=C.slice().sort(function(a,b){
+    return (seats[b.name]-seats[a.name]) || (grand[b.name]-grand[a.name]);
+  });
+  var qualifiers=C.filter(function(c){return seats[c.name]>=MAJORITY_SEATS});
+  var winner=C.slice().sort(function(a,b){return seats[b.name]-seats[a.name]})[0];
+
+  var dateStr=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  var timeStr=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});
+
+  var lines=[];
+  lines.push("Respected Members of the Election Committee and Respected Chairman,");
+  lines.push("");
+  lines.push("The round-wise vote counting for the Staff Council Election 2026 has been completed across all 7 rounds. The final result has been verified by the Election Committee and is now declared below.");
+  lines.push("");
+  lines.push("FINAL DECLARATION — HEAD OF PARLIAMENT 2026:");
+  lines.push("────────────────────────────────────");
+  lines.push("  Winner       : " + winner.name + " — " + winner.party);
+  lines.push("  Seats Won    : " + seats[winner.name] + " out of 7");
+  lines.push("  Majority     : 5 out of 7 seats (confirmed)");
+  lines.push("  Status       : ✓ Elected — Final Declaration");
+  lines.push("");
+  lines.push("FINAL SEAT DISTRIBUTION:");
+  lines.push("────────────────────────────────────");
+  sorted.forEach(function(c){
+    var q = seats[c.name]>=MAJORITY_SEATS ? "  ← QUALIFIED (5+ seats)" : "";
+    lines.push("  " + c.name + " (" + c.party + ") — " + seats[c.name] + " seat" + (seats[c.name]!==1?"s":"") + q);
+  });
+  lines.push("");
+  lines.push("COMPLETE ROUND-BY-ROUND BREAKDOWN:");
+  lines.push("────────────────────────────────────");
+  ROUNDS_DATA.forEach(function(r){
+    lines.push("");
+    lines.push("Round " + r.round + " — Counted by " + r.counter + " — Winner: " + r.winner);
+    var sortedRound=C.slice().sort(function(a,b){return (r.votes[b.name]||0)-(r.votes[a.name]||0)});
+    sortedRound.forEach(function(c){
+      var v = r.votes[c.name]||0;
+      if(v>0) lines.push("    " + c.name + " (" + c.party + "): " + v.toLocaleString("en-IN") + " votes");
+    });
+  });
+  lines.push("");
+  lines.push("EVALUATION MARKS — FINAL STATUS:");
+  lines.push("────────────────────────────────────");
+  MARKS_DATA.forEach(function(m){
+    lines.push("  " + m.copy + " — Checked by " + m.checkedBy + " — Total " + m.total + "/100 — " + m.status);
+  });
+  lines.push("");
+  lines.push("IMPORTANT — COPY 3 REPLACEMENT:");
+  lines.push("────────────────────────────────────");
+  lines.push("  Shivam Copy 3 was REJECTED (27/100) by the Election Committee.");
+  lines.push("  Shivam — please replace your Copy 3 member with Priya Copy 1");
+  lines.push("  (checked by Suman — 85/100 — APPROVED).");
+  lines.push("  Please confirm this replacement with the Election Committee.");
+  lines.push("");
+  lines.push("This is the final and official declaration. All seven rounds have been counted, verified, and signed off by the Election Committee.");
+  lines.push("");
+  lines.push("Regards,");
+  lines.push("Sonainfo Election Committee");
+  lines.push("Staff Council Election 2026 — Final Declaration");
+  lines.push("Date: " + dateStr + " | Time: " + timeStr);
+
+  return {
+    to:EMAIL_COMMITTEE,
+    cc:EMAIL_CHAIRMAN,
+    subject:"Staff Council Election 2026 — Final Declaration · Shivam Elected Head of Parliament",
+    body:lines.join("\n")
+  };
+}
+
+function renderMailCard(){
+  var d=buildMail();
+  $("#mailBody").textContent=d.body;
+}
+
+$("#btnOpenMail").onclick=function(){
+  var d=buildMail();
+  var uri="mailto:"+encodeURIComponent(d.to)+"?cc="+encodeURIComponent(d.cc)+"&subject="+encodeURIComponent(d.subject)+"&body="+encodeURIComponent(d.body);
+  window.location.href=uri;
+  toast("Opening mail app…");
+};
+$("#btnCopyMail").onclick=function(){
+  var d=buildMail();
+  var full="TO: "+d.to+"\nCC: "+d.cc+"\nSUBJECT: "+d.subject+"\n\n"+d.body;
+  copyText(full,"Full mail copied ✓");
+};
+$("#btnCopyBody").onclick=function(){
+  var d=buildMail();
+  copyText(d.body,"Mail body copied ✓");
+};
+function copyText(t,msg){
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){toast("Copy blocked")});}
+  else toast("Copy not supported");
+}
+function toast(msg){
+  var el=document.createElement("div");
+  el.textContent=msg;
+  el.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0B1F3A;color:#fff;padding:11px 20px;border-radius:10px;font:600 13px system-ui;box-shadow:0 8px 28px rgba(0,0,0,.28);border-left:4px solid #C9A24B;z-index:9999;opacity:0;transition:opacity .25s";
+  document.body.appendChild(el);
+  requestAnimationFrame(function(){el.style.opacity="1"});
+  setTimeout(function(){el.style.opacity="0";setTimeout(function(){el.remove()},300)},2200);
+}
+
 $("#th").onclick=function(){
   var d=document.documentElement;
   var dk=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
   d.dataset.theme=dk?"light":"dark";
 };
 $("#printBtn").onclick=function(){window.print()};
+
 renderGrandTable();
 renderRoundCards();
+renderMarksTable();
+renderMailCard();
 })();
 </script>
 </body>
