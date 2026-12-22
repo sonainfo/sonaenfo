@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05060f">
-<title>We'll Be Back Soon · Scheduled Maintenance</title>
+<title>SonaInfo · Scheduled Maintenance</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5cff'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h16' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ========== Design tokens ========== */
@@ -250,6 +250,55 @@ dialog .actions .btn{flex:1 1 130px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}
 }
+
+/* ========== SonaInfo light theme ========== */
+:root{
+  --bg:#f7f9fc;
+  --text:#172033;
+  --muted:#64748b;
+  --line:rgba(25,45,80,.13);
+  --glass:rgba(255,255,255,.78);
+  --blue:#2563eb;
+  --cyan:#0891b2;
+  --purple:#7c3aed;
+  --green:#059669;
+  --amber:#d97706;
+}
+body{background:#f7f9fc;color:var(--text)}
+.bg{background:radial-gradient(ellipse at 50% -10%,#e5edff 0%,#f7f9fc 65%)}
+.grid{
+  background-image:linear-gradient(rgba(37,99,235,.07) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(37,99,235,.07) 1px,transparent 1px);
+}
+.orb{opacity:.16}
+.pill{background:rgba(255,255,255,.78);color:#52627b;border-color:rgba(25,45,80,.12)}
+.card{
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(246,249,255,.92));
+  border-color:rgba(25,45,80,.12);
+  box-shadow:0 12px 35px rgba(31,55,100,.07);
+}
+.card:hover{box-shadow:0 18px 42px rgba(31,55,100,.12)}
+.btn{color:#1e293b;background:#fff;border-color:rgba(25,45,80,.16)}
+.btn:hover{background:#f1f5ff;border-color:rgba(37,99,235,.35)}
+.btn.primary{color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.status .card{background:rgba(255,255,255,.92)}
+.unit{background:#f1f5fb;border-color:rgba(25,45,80,.1)}
+.ring .track{stroke:rgba(30,50,90,.1)}
+.track-line{background:rgba(30,50,90,.1)}
+hr{background:linear-gradient(90deg,transparent,rgba(25,45,80,.16),transparent)}
+footer{border-top-color:rgba(25,45,80,.13);color:#64748b}
+dialog{color:#172033;background:#fff;border-color:rgba(37,99,235,.22);box-shadow:0 30px 90px rgba(31,55,100,.2)}
+dialog p{color:#64748b}
+.email{background:#f1f5f9;color:#243247;border-color:rgba(25,45,80,.12)}
+.close{color:#64748b}
+.close:hover{background:#eef2ff;color:#172033}
+.preloader{background:#f7f9fc}
+.banner p{color:#64748b}
+.steps li{color:#64748b}
+.steps .done,.steps .active{color:#172033}
+.steps i{border-color:rgba(25,45,80,.2)}
+.eta,.date{color:#64748b}
+
 </style>
 <noscript><style>.preloader{display:none}</style></noscript>
 </head>
@@ -281,8 +330,8 @@ dialog .actions .btn{flex:1 1 130px}
       <div>
         <div class="pill enter" style="--d:1.05s">⚡ System upgrade underway</div>
         <h1 class="enter" style="--d:1.15s"><span>WE'LL BE</span><span class="shine">BACK SOON</span></h1>
-        <p class="sub enter" style="--d:1.25s">We're currently upgrading our systems to serve you better.</p>
-        <p class="desc enter" style="--d:1.35s">Our servers are undergoing scheduled maintenance. We're working hard behind the scenes to improve performance, security, and reliability. Thank you for your patience.</p>
+        <p class="sub enter" style="--d:1.25s">SonaInfo is getting a smarter, faster and more reliable upgrade.</p>
+        <p class="desc enter" style="--d:1.35s">Our technical team is performing scheduled server maintenance to improve platform performance, strengthen security and ensure a smoother experience. Our services will be available again as soon as the work is complete. Thank you for your patience and continued trust in SonaInfo.</p>
         <div class="actions enter" style="--d:1.45s">
           <button class="btn primary" type="button" data-support>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -426,7 +475,7 @@ dialog .actions .btn{flex:1 1 130px}
 <dialog id="support" aria-labelledby="supportTitle">
   <button class="close" type="button" aria-label="Close">×</button>
   <h3 id="supportTitle">Contact Support</h3>
-  <p>Need something urgently? Email our team and tell us what you were trying to do.</p>
+  <p>Need assistance while our systems are being upgraded? Contact the SonaInfo support team using the email below.</p>
   <div class="email" id="email"></div>
   <div class="actions">
     <a class="btn primary" id="mailto" href="#">Open email app</a>
@@ -439,8 +488,8 @@ dialog .actions .btn{flex:1 1 130px}
    CONFIGURATION — edit this block only
    ===================================================================== */
 const CONFIG = {
-  companyName: "Your Company",
-  supportEmail: "support@example.com",
+  companyName: "SonaInfo",
+  supportEmail: "shivani.kumari04@outlook.com",
 
   // REAL MAINTENANCE: set both, with a timezone offset, e.g.
   // startTime: "2026-12-22T19:00:00+05:30",
