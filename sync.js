@@ -1,1400 +1,605 @@
-/* =========================================================
-   SONAINFO EXECUTIVE PORTAL
-   FIREBASE-FREE SYNCHRONIZATION
-   Render API + PostgreSQL + WebSocket
-========================================================= */
-
-const API_BASE =
-  "https://sonainfo-backend-2.onrender.com";
-
-
-const ACCESS_KEY =
-  "sonainfo_access_token";
-
-const REFRESH_KEY =
-  "sonainfo_refresh_token";
-
-
-let accessToken =
-  localStorage.getItem(
-    ACCESS_KEY
-  ) || "";
-
-
-let refreshToken =
-  localStorage.getItem(
-    REFRESH_KEY
-  ) || "";
-
-
-let whoCallback = null;
-
-let socket = null;
-
-let socketRetryTimer = null;
-
-let socketRetryMs = 1000;
-
-let socketConnecting = false;
-
-
-const watchers =
-  new Map();
-
-
-const versions =
-  new Map();
-
-
-/* =========================================================
-   TOKEN MANAGEMENT
-========================================================= */
-
-function saveTokens(
-  access,
-  refresh
-){
-
-  accessToken =
-    access || "";
-
-
-  /*
-   * IMPORTANT:
-   * Refresh endpoint returns only
-   * accessToken.
-   *
-   * Therefore old refresh token
-   * must be preserved.
-   */
-
-  if(
-    refresh !== undefined
-  ){
-
-    refreshToken =
-      refresh || "";
-
-  }
-
-
-  if(accessToken){
-
-    localStorage.setItem(
-      ACCESS_KEY,
-      accessToken
-    );
-
-  }else{
-
-    localStorage.removeItem(
-      ACCESS_KEY
-    );
-
-  }
-
-
-  if(refreshToken){
-
-    localStorage.setItem(
-      REFRESH_KEY,
-      refreshToken
-    );
-
-  }else{
-
-    localStorage.removeItem(
-      REFRESH_KEY
-    );
-
-  }
-
-}
-
-
-function clearTokens(){
-
-  accessToken = "";
-
-  refreshToken = "";
-
-  localStorage.removeItem(
-    ACCESS_KEY
-  );
-
-  localStorage.removeItem(
-    REFRESH_KEY
-  );
-
-}
-
-
-/* =========================================================
-   HTTP REQUEST
-========================================================= */
-
-async function rawFetch(
-  path,
-  options = {}
-){
-
-  const headers =
-    new Headers(
-      options.headers || {}
-    );
-
-
-  headers.set(
-    "Accept",
-    "application/json"
-  );
-
-
-  if(
-    options.body &&
-    !(options.body instanceof FormData) &&
-    !headers.has(
-      "Content-Type"
-    )
-  ){
-
-    headers.set(
-      "Content-Type",
-      "application/json"
-    );
-
-  }
-
-
-  if(accessToken){
-
-    headers.set(
-      "Authorization",
-      "Bearer " +
-      accessToken
-    );
-
-  }
-
-
-  const response =
-    await fetch(
-      API_BASE + path,
-      {
-        ...options,
-        headers
-      }
-    );
-
-
-  let body = null;
-
-
-  try{
-
-    body =
-      await response.json();
-
-  }catch(_){
-
-    body = null;
-
-  }
-
-
-  if(!response.ok){
-
-    const error =
-      new Error(
-        body?.error ||
-        `Request failed (${response.status})`
-      );
-
-
-    error.status =
-      response.status;
-
-
-    error.body =
-      body;
-
-
-    throw error;
-
-  }
-
-
-  return body;
-
-}
-
-
-/* =========================================================
-   REFRESH TOKEN
-========================================================= */
-
-async function refreshAccessToken(){
-
-  if(!refreshToken)
-    return false;
-
-
-  try{
-
-    const response =
-      await fetch(
-        API_BASE +
-        "/api/auth/refresh",
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json",
-
-            "Accept":
-              "application/json"
-          },
-
-          body:
-            JSON.stringify({
-              refreshToken
-            })
-        }
-      );
-
-
-    let body = null;
-
-
-    try{
-
-      body =
-        await response.json();
-
-    }catch(_){}
-
-
-    if(!response.ok){
-
-      /*
-       * Only destroy the session when
-       * server explicitly says token invalid.
-       */
-
-      if(
-        response.status === 401 ||
-        response.status === 403
-      ){
-
-        clearTokens();
-
-      }
-
-      return false;
-
-    }
-
-
-    if(
-      !body ||
-      !body.accessToken
-    ){
-
-      return false;
-
-    }
-
-
-    saveTokens(
-      body.accessToken,
-      refreshToken
-    );
-
-
-    return true;
-
-
-  }catch(error){
-
-    /*
-     * Network error is NOT logout.
-     */
-
-    console.warn(
-      "Temporary refresh error:",
-      error
-    );
-
-
-    return false;
-
-  }
-
-}
-
-
-/* =========================================================
-   API WRAPPER
-========================================================= */
-
-async function api(
-  path,
-  options = {},
-  retry = true
-){
-
-  try{
-
-    return await rawFetch(
-      path,
-      options
-    );
-
-  }catch(error){
-
-    if(
-      retry &&
-      error.status === 401 &&
-      refreshToken
-    ){
-
-      const refreshed =
-        await refreshAccessToken();
-
-
-      if(refreshed){
-
-        return api(
-          path,
-          options,
-          false
-        );
-
-      }
-
-    }
-
-
-    throw error;
-
-  }
-
-}
-
-
-/* =========================================================
-   WEBSOCKET
-========================================================= */
-
-function closeSocket(){
-
-  if(socketRetryTimer){
-
-    clearTimeout(
-      socketRetryTimer
-    );
-
-    socketRetryTimer =
-      null;
-
-  }
-
-
-  if(socket){
-
-    try{
-
-      socket.close();
-
-    }catch(_){}
-
-  }
-
-
-  socket =
-    null;
-
-  socketConnecting =
-    false;
-
-}
-
-
-function scheduleSocketReconnect(){
-
-  if(
-    socketRetryTimer ||
-    !accessToken
-  ){
-
-    return;
-
-  }
-
-
-  socketRetryTimer =
-    setTimeout(
-      function(){
-
-        socketRetryTimer =
-          null;
-
-        connectSocket();
-
-      },
-      socketRetryMs
-    );
-
-
-  socketRetryMs =
-    Math.min(
-      socketRetryMs * 2,
-      15000
-    );
-
-}
-
-
-function connectSocket(){
-
-  if(
-    socketConnecting ||
-    !accessToken ||
-    (
-      socket &&
-      (
-        socket.readyState ===
-          WebSocket.OPEN ||
-
-        socket.readyState ===
-          WebSocket.CONNECTING
-      )
-    )
-  ){
-
-    return;
-
-  }
-
-
-  socketConnecting =
-    true;
-
-
-  const wsBase =
-    API_BASE
-      .replace(
-        /^https:/,
-        "wss:"
-      )
-      .replace(
-        /^http:/,
-        "ws:"
-      );
-
-
-  try{
-
-    const ws =
-      new WebSocket(
-        wsBase + "/ws"
-      );
-
-
-    socket =
-      ws;
-
-
-    ws.onopen =
-      function(){
-
-        socketConnecting =
-          false;
-
-
-        socketRetryMs =
-          1000;
-
-
-        /*
-         * IMPORTANT:
-         *
-         * Authentication first.
-         * Subscription only AFTER
-         * authenticated event.
-         */
-
-        try{
-
-          ws.send(
-            JSON.stringify({
-              type:"auth",
-              token:
-                accessToken
-            })
-          );
-
-        }catch(_){}
-
-      };
-
-
-    ws.onmessage =
-      function(event){
-
-        try{
-
-          const message =
-            JSON.parse(
-              event.data
-            );
-
-
-          /*
-           * Authentication completed.
-           */
-
-          if(
-            message.event ===
-              "authenticated"
-          ){
-
-            try{
-
-              ws.send(
-                JSON.stringify({
-                  type:
-                    "subscribe",
-
-                  channels:[
-                    "all"
-                  ]
-                })
-              );
-
-            }catch(_){}
-
-
-            window.dispatchEvent(
-              new CustomEvent(
-                "sonainfo-authenticated",
-                {
-                  detail:
-                    message.data?.user
-                }
-              )
-            );
-
-          }
-
-
-          /*
-           * Portal changed.
-           */
-
-          if(
-            message.event ===
-              "portal.updated" &&
-            message.data
-          ){
-
-            const row =
-              message.data;
-
-
-            const key =
-              row.doc_key;
-
-
-            if(!key)
-              return;
-
-
-            versions.set(
-              key,
-              Number(
-                row.version || 0
-              )
-            );
-
-
-            const watcher =
-              watchers.get(key);
-
-
-            if(watcher){
-
-              const incoming =
-                row.data &&
-                typeof row.data ===
-                  "object"
-                  ? row.data
-                  : null;
-
-
-              watcher.success(
-                incoming
-              );
-
-            }
-
-          }
-
-
-          /*
-           * Other realtime events.
-           */
-
-          window.dispatchEvent(
-            new CustomEvent(
-              "sonainfo-sync-event",
-              {
-                detail:
-                  message
-              }
-            )
-          );
-
-
-        }catch(error){
-
-          console.error(
-            "WebSocket message error:",
-            error
-          );
-
-        }
-
-      };
-
-
-    ws.onerror =
-      function(){
-
-        /*
-         * onclose handles reconnect
-         */
-
-      };
-
-
-    ws.onclose =
-      function(){
-
-        if(socket === ws){
-
-          socket =
-            null;
-
-        }
-
-
-        socketConnecting =
-          false;
-
-
-        if(accessToken){
-
-          scheduleSocketReconnect();
-
-        }
-
-      };
-
-
-  }catch(error){
-
-    socketConnecting =
-      false;
-
-    scheduleSocketReconnect();
-
-  }
-
-}
-
-
-/* =========================================================
-   SESSION RESTORE
-========================================================= */
-
-async function notifyWho(){
-
-  if(!whoCallback)
-    return;
-
-
-  /*
-   * No saved session.
-   */
-
-  if(
-    !accessToken &&
-    !refreshToken
-  ){
-
-    whoCallback(null);
-
-    return;
-
-  }
-
-
-  try{
-
-    const result =
-      await api(
-        "/api/auth/me"
-      );
-
-
-    const email =
-      result?.user?.email ||
-      null;
-
-
-    if(!email){
-
-      whoCallback(null);
-
-      return;
-
-    }
-
-
-    localStorage.setItem(
-      "sonainfo_last_email",
-      email
-    );
-
-
-    whoCallback(
-      email
-    );
-
-
-    connectSocket();
-
-
-  }catch(error){
-
-    console.warn(
-      "Session check:",
-      error
-    );
-
-
-    /*
-     * Only logout on actual
-     * authentication failure.
-     */
-
-    if(
-      error.status === 401 ||
-      error.status === 403
-    ){
-
-      const refreshed =
-        await refreshAccessToken();
-
-
-      if(refreshed){
-
-        try{
-
-          const result =
-            await api(
-              "/api/auth/me"
-            );
-
-
-          const email =
-            result?.user?.email ||
-            null;
-
-
-          if(email){
-
-            localStorage.setItem(
-              "sonainfo_last_email",
-              email
-            );
-
-
-            whoCallback(
-              email
-            );
-
-
-            connectSocket();
-
-
-            return;
-
-          }
-
-        }catch(_){}
-
-      }
-
-
-      clearTokens();
-
-      closeSocket();
-
-      whoCallback(null);
-
-      return;
-
-    }
-
-
-    /*
-     * Network/server problem:
-     * DO NOT logout.
-     */
-
-    const savedEmail =
-      localStorage.getItem(
-        "sonainfo_last_email"
-      );
-
-
-    if(savedEmail){
-
-      whoCallback(
-        savedEmail
-      );
-
-      connectSocket();
-
-    }else{
-
-      whoCallback(null);
-
-    }
-
-  }
-
-}
-
-
-/* =========================================================
-   LOGIN
-========================================================= */
-
-async function login(
-  email,
-  password
-){
-
-  const normalizedEmail =
-    String(email || "")
-      .trim()
-      .toLowerCase();
-
-
-  if(
-    !normalizedEmail ||
-    !password
-  ){
-
-    const error =
-      new Error(
-        "Email and password are required."
-      );
-
-    error.status =
-      400;
-
-    throw error;
-
-  }
-
-
-  const result =
-    await api(
-      "/api/auth/login",
-      {
-        method:"POST",
-
-        body:
-          JSON.stringify({
-            email:
-              normalizedEmail,
-
-            password
-          })
-      },
-      false
-    );
-
-
-  if(
-    !result ||
-    !result.accessToken ||
-    !result.refreshToken
-  ){
-
-    throw new Error(
-      "Invalid login response from server."
-    );
-
-  }
-
-
-  saveTokens(
-    result.accessToken,
-    result.refreshToken
-  );
-
-
-  localStorage.setItem(
-    "sonainfo_last_email",
-    normalizedEmail
-  );
-
-
-  connectSocket();
-
-
-  /*
-   * app.js will continue its
-   * existing watchAll() flow.
-   */
-
-  if(whoCallback){
-
-    whoCallback(
-      normalizedEmail
-    );
-
-  }
-
-
-  window.dispatchEvent(
-    new CustomEvent(
-      "sonainfo-login",
-      {
-        detail:
-          result.user
-      }
-    )
-  );
-
-
-  return result;
-
-}
-
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
-async function logout(){
-
-  const oldRefresh =
-    refreshToken;
-
-
-  clearTokens();
-
-  closeSocket();
-
-
-  localStorage.removeItem(
-    "sonainfo_last_email"
-  );
-
-
-  try{
-
-    if(oldRefresh){
-
-      await fetch(
-        API_BASE +
-        "/api/auth/logout",
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json",
-
-            "Accept":
-              "application/json"
-          },
-
-          body:
-            JSON.stringify({
-              refreshToken:
-                oldRefresh
-            })
-        }
-      );
-
-    }
-
-  }catch(_){}
-
-
-  if(whoCallback){
-
-    whoCallback(null);
-
-  }
-
-}
-
-
-/* =========================================================
-   WHO
-========================================================= */
-
-function who(callback){
-
-  whoCallback =
-    typeof callback ===
-      "function"
-      ? callback
-      : null;
-
-
-  notifyWho();
-
-}
-
-
-/* =========================================================
-   CREATE USER
-========================================================= */
-
-async function create(
-  email,
-  password
-){
-
-  const normalizedEmail =
-    String(email || "")
-      .trim()
-      .toLowerCase();
-
-
-  return api(
-    "/api/auth/register",
-    {
-      method:"POST",
-
-      body:
-        JSON.stringify({
-
-          email:
-            normalizedEmail,
-
-          password,
-
-          name:
-            normalizedEmail
-              .split("@")[0],
-
-          role:
-            "member",
-
-          office:
-            null,
-
-          permissions:
-            []
-
-        })
+// Leave both empty to run the DEMO (a private database inside your browser).
+// For live use, paste your Supabase Project URL and the public "anon" key.
+// NEVER put the service_role key here.
+window.SONA_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+  idleMinutes: 30
+};
+// Generated by build-demo-sql.py. Used by DEMO mode only.
+window.SONA_SQL = {"schema": "-- SONAINFO Corporate Management Portal: schema, row-level security, workflows.\n-- Run once on a new Supabase project (SQL Editor). All sensitive writes go through\n-- the SECURITY DEFINER functions below; the browser has no direct write access to them.\n\n-- ============ TABLES ============\ncreate table departments (id serial primary key, name text unique not null);\n\ncreate table profiles (\n  id uuid primary key references auth.users(id),\n  email text unique not null,\n  full_name text not null,\n  role text not null default 'employee' check (role in\n    ('chairman','admin','hod','disciplinary','sec','finance','script','it','employee')),\n  department_id int references departments(id),\n  employee_code text unique,\n  designation text,\n  active boolean not null default false,\n  created_at timestamptz not null default now()\n);\n\ncreate table complaints (\n  id bigserial primary key,\n  code text unique,\n  title text not null,\n  category text not null,\n  description text not null,\n  department_id int not null references departments(id),\n  complainant_id uuid not null references profiles(id),\n  respondent_id uuid references profiles(id),          -- person complained about\n  assigned_role text not null default 'admin',\n  assigned_to uuid references profiles(id),\n  priority text not null default 'Normal' check (priority in ('Low','Normal','High','Urgent')),\n  status text not null default 'New' check (status in ('New','Pending Review','Assigned',\n    'Under Investigation','Forwarded','Awaiting Decision','Resolved','Closed','Reopened')),\n  disciplinary boolean not null default false,\n  stage text check (stage in ('New Complaint','Under Investigation','Evidence Review',\n    'Committee Recommendation','Chairman Decision','Closed')),\n  due_date date,\n  final_decision text,\n  created_at timestamptz not null default now()\n);\n\ncreate table complaint_events (                        -- append-only history\n  id bigserial primary key,\n  complaint_id bigint not null references complaints(id),\n  actor_id uuid references profiles(id),\n  kind text not null,\n  note text,\n  visibility text not null default 'all' check (visibility in ('all','staff','confidential')),\n  created_at timestamptz not null default now()\n);\n\ncreate table leaves (\n  id bigserial primary key,\n  code text unique,\n  employee_id uuid not null references profiles(id),\n  leave_type text not null check (leave_type in ('Medical','Casual','Emergency')),\n  start_date date not null,\n  end_date date not null check (end_date >= start_date),\n  reason text not null,\n  status text not null default 'Pending Verification'\n    check (status in ('Pending Verification','Pending Chairman','Approved','Rejected')),\n  admin_remark text, chairman_remark text,\n  decided_at timestamptz,\n  created_at timestamptz not null default now()\n);\n\ncreate table attendance (\n  employee_id uuid references profiles(id), day date,\n  status text not null check (status in ('Present','Absent','Half Day','On Leave')),\n  primary key (employee_id, day)\n);\n\ncreate table salaries (employee_id uuid primary key references profiles(id), monthly numeric(12,2) not null check (monthly >= 0));\ncreate table budgets (department_id int references departments(id), year int, allocated numeric(14,2) not null check (allocated >= 0), primary key (department_id, year));\ncreate table transactions (\n  id bigserial primary key,\n  kind text not null check (kind in ('income','expense')),\n  department_id int references departments(id),\n  amount numeric(14,2) not null check (amount > 0),\n  description text not null,\n  txn_date date not null default current_date,\n  status text not null default 'Paid' check (status in ('Paid','Pending'))\n);\ncreate table fund_requests (\n  id bigserial primary key,\n  department_id int not null references departments(id),\n  requested_by uuid not null references profiles(id),\n  amount numeric(14,2) not null check (amount > 0),\n  purpose text not null,\n  status text not null default 'Pending' check (status in ('Pending','Recommended','Approved','Rejected')),\n  finance_note text, chairman_note text,\n  created_at timestamptz not null default now()\n);\n\ncreate table scripts (\n  token int primary key check (token > 0),\n  member_name text not null,\n  member_id uuid references profiles(id),\n  submitted_on date,\n  status text not null default 'Submitted' check (status in ('Submitted','Under Review','Verified',\n    'Correction Required','Flagged for Investigation','Rejected','Approved','Flagged - Verification Required')),\n  corruption_confirmed boolean not null default false,\n  audit_reference text,\n  is_demo boolean not null default false\n);\ncreate table script_events (                           -- append-only history\n  id bigserial primary key, token int not null, is_demo boolean not null default false,\n  actor_id uuid references profiles(id), action text not null, note text,\n  created_at timestamptz not null default now()\n);\n\ncreate table announcements (\n  id bigserial primary key,\n  kind text not null default 'Announcement' check (kind in ('Announcement','Instruction','Policy Update','Deadline Reminder')),\n  title text not null, body text not null,\n  department_id int references departments(id),        -- null = company-wide\n  author_id uuid not null references profiles(id),\n  created_at timestamptz not null default now()\n);\ncreate table notifications (id bigserial primary key, user_id uuid not null references profiles(id), message text not null, link text, is_read boolean not null default false, created_at timestamptz not null default now());\ncreate table messages (id bigserial primary key, sender_id uuid not null references profiles(id), recipient_id uuid not null references profiles(id), body text not null, created_at timestamptz not null default now());\ncreate table tasks (id bigserial primary key, assigned_to uuid not null references profiles(id), created_by uuid not null references profiles(id), title text not null, due date, done boolean not null default false);\ncreate table requests (\n  id bigserial primary key, requester_id uuid not null references profiles(id),\n  kind text not null check (kind in ('Administrative','Technical')),\n  subject text not null, details text not null,\n  status text not null default 'Open' check (status in ('Open','In Progress','Resolved')),\n  response text, created_at timestamptz not null default now()\n);\ncreate table documents (\n  id bigserial primary key,\n  entity text not null check (entity in ('complaint','leave','script','general')),\n  entity_id text not null,\n  name text not null, path text unique not null,\n  visibility text not null default 'all' check (visibility in ('all','staff')),\n  uploaded_by uuid not null references profiles(id),\n  created_at timestamptz not null default now()\n);\ncreate table backup_log (id bigserial primary key, note text not null, recorded_by uuid references profiles(id), created_at timestamptz not null default now());\ncreate table settings (key text primary key, value text not null);\ncreate table login_history (id bigserial primary key, user_id uuid not null references profiles(id), user_agent text, created_at timestamptz not null default now());\ncreate table audit_log (id bigserial primary key, actor_id uuid, action text not null, table_name text not null, row_key text, old_row jsonb, new_row jsonb, created_at timestamptz not null default now());\n\n-- ============ HELPERS ============\ncreate function my_role() returns text language sql stable security definer set search_path = public as\n$$ select role from profiles where id = auth.uid() and active $$;\ncreate function my_dept() returns int language sql stable security definer set search_path = public as\n$$ select department_id from profiles where id = auth.uid() and active $$;\n\ncreate function need(ok boolean, msg text default 'You are not allowed to do this') returns void language plpgsql as\n$$ begin if ok is not true then raise exception '%', msg; end if; end $$;\n\ncreate function notify(uid uuid, msg text, lnk text) returns void language sql security definer set search_path = public as\n$$ insert into notifications(user_id,message,link) select uid,msg,lnk where uid is not null $$;\ncreate function notify_role(r text, msg text, lnk text, dept int default null) returns void language sql security definer set search_path = public as\n$$ insert into notifications(user_id,message,link)\n   select id,msg,lnk from profiles where role = r and active and (dept is null or department_id = dept) $$;\n\n-- A respondent never sees the case filed against them, whatever their role.\ncreate function can_see_complaint(cid bigint) returns boolean language sql stable security definer set search_path = public as\n$$ select exists (select 1 from complaints c where c.id = cid and my_role() is not null\n     and c.respondent_id is distinct from auth.uid()\n     and (my_role() in ('chairman','admin','sec')\n       or c.complainant_id = auth.uid() or c.assigned_to = auth.uid()\n       or (my_role() = 'hod' and (c.department_id = my_dept() or c.assigned_to = auth.uid()))\n       or (my_role() = 'disciplinary' and c.disciplinary))) $$;\n\ncreate function can_access_entity(ent text, eid text) returns boolean language plpgsql stable security definer set search_path = public as\n$$ begin\n  if my_role() is null then return false; end if;\n  if ent = 'general' then return eid = auth.uid()::text or my_role() in ('admin','chairman'); end if;\n  if eid !~ '^[0-9]+$' then return false; end if;\n  if ent = 'complaint' then return can_see_complaint(eid::bigint); end if;\n  if ent = 'leave' then return exists (select 1 from leaves l where l.id = eid::bigint\n      and (l.employee_id = auth.uid() or my_role() in ('admin','chairman'))); end if;\n  if ent = 'script' then return my_role() in ('script','chairman')\n      or exists (select 1 from scripts s where s.token = eid::int and s.member_id = auth.uid()); end if;\n  return false;\nend $$;\n\n-- ============ COMPLAINT WORKFLOW ============\ncreate function file_complaint(p_title text, p_category text, p_description text, p_department int,\n  p_priority text default 'Normal', p_respondent uuid default null, p_disciplinary boolean default false)\nreturns bigint language plpgsql security definer set search_path = public as\n$$ declare cid bigint; begin\n  perform need(my_role() is not null);\n  perform need(length(trim(p_title)) > 0 and length(trim(p_description)) > 0, 'Title and description are required');\n  insert into complaints(title,category,description,department_id,complainant_id,respondent_id,priority,disciplinary,stage,due_date,assigned_role)\n  values (p_title,p_category,p_description,p_department,auth.uid(),p_respondent,p_priority,\n    p_disciplinary, case when p_disciplinary then 'New Complaint' end, current_date + 14,\n    case when p_respondent in (select id from profiles where role='admin') then 'chairman' else 'admin' end)\n  returning id into cid;\n  update complaints set code = 'SI-CMP-' || lpad(cid::text,5,'0') where id = cid;\n  insert into complaint_events(complaint_id,actor_id,kind,note) values (cid,auth.uid(),'Submitted',null);\n  perform notify(id,'New complaint SI-CMP-'||lpad(cid::text,5,'0'),'complaints') from profiles\n    where active and role = (select assigned_role from complaints where id=cid) and id is distinct from p_respondent;\n  return cid;\nend $$;\n\n-- may the caller work on this case?\ncreate function case_guard(cid bigint) returns complaints language plpgsql security definer set search_path = public as\n$$ declare c complaints; begin\n  select * into c from complaints where id = cid for update;\n  perform need(found and can_see_complaint(cid), 'Case not found or not accessible');\n  perform need(c.status <> 'Closed', 'This case is closed. Only the Chairman can reopen it');\n  perform need(my_role() in ('chairman','admin','sec')\n    or (my_role() = 'hod' and (c.department_id = my_dept() or c.assigned_to = auth.uid()))\n    or (my_role() = 'disciplinary' and c.disciplinary));\n  return c;\nend $$;\n\ncreate function forward_complaint(p_id bigint, p_to text, p_note text, p_officer uuid default null, p_urgent boolean default false)\nreturns void language plpgsql security definer set search_path = public as\n$$ declare c complaints; begin\n  c := case_guard(p_id);\n  perform need(p_to in ('chairman','admin','hod','disciplinary','sec'), 'Unknown destination');\n  perform need(length(trim(coalesce(p_note,''))) > 0, 'A reason is required');\n  perform need(p_officer is null or exists (select 1 from profiles where id=p_officer and active and role=p_to\n    and id is distinct from c.respondent_id), 'That officer cannot take this case');\n  -- HOD / committee may move only their department's or committee's cases\n  update complaints set assigned_role = p_to, assigned_to = p_officer,\n    status = case when p_officer is null then 'Forwarded' else 'Assigned' end,\n    priority = case when p_urgent then 'Urgent' else priority end,\n    disciplinary = disciplinary or p_to = 'disciplinary',\n    stage = case when p_to = 'disciplinary' then coalesce(stage,'New Complaint') else stage end\n  where id = p_id;\n  insert into complaint_events(complaint_id,actor_id,kind,note) values\n    (p_id,auth.uid(),case when p_urgent then 'Special Intervention to ' else 'Forwarded to ' end || p_to, null);\n  insert into complaint_events(complaint_id,actor_id,kind,note,visibility) values (p_id,auth.uid(),'Forwarding reason',p_note,'staff');\n  perform notify(id, c.code||' forwarded to you','complaints') from profiles\n    where active and role=p_to and (p_officer is null or id=p_officer)\n      and (p_to <> 'hod' or p_officer is not null or department_id = c.department_id)\n      and id is distinct from c.respondent_id;\nend $$;\n\ncreate function add_case_entry(p_id bigint, p_kind text, p_note text, p_confidential boolean default false)\nreturns void language plpgsql security definer set search_path = public as\n$$ declare c complaints; r text := my_role(); begin\n  c := case_guard(p_id);\n  perform need(length(trim(coalesce(p_note,''))) > 0, 'Write a note first');\n  perform need(case\n    when p_kind = 'Remark' then true\n    when p_kind = 'Recommendation' then r in ('hod','sec','disciplinary')\n    when p_kind in ('Investigation Finding','Witness Statement','Committee Recommendation','Penalty Recommendation','Warning Notice Recommendation','Final Report') then r = 'disciplinary'\n    when p_kind in ('Enquiry Observation','Enquiry Report','Guidance','Corrective Action') then r = 'sec'\n    when p_kind = 'Investigation Request' then r in ('hod','sec','disciplinary','chairman')\n    when p_kind = 'Departmental Report' then r = 'hod'\n    when p_kind = 'Administrative Decision' then r = 'admin'\n    when p_kind = 'Special Instruction' then r = 'chairman'\n    else false end, 'Your role cannot add this kind of entry');\n  insert into complaint_events(complaint_id,actor_id,kind,note,visibility)\n    values (p_id,auth.uid(),p_kind,p_note, case when p_confidential then 'confidential' else 'staff' end);\n  if p_kind = 'Investigation Request' then perform notify_role('chairman', c.code||': investigation requested','complaints'); end if;\nend $$;\n\ncreate function set_case_status(p_id bigint, p_status text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform case_guard(p_id);\n  perform need(p_status in ('Pending Review','Assigned','Under Investigation','Awaiting Decision'), 'Use a decision to resolve or close');\n  update complaints set status = p_status where id = p_id;\n  insert into complaint_events(complaint_id,actor_id,kind) values (p_id,auth.uid(),'Status: '||p_status);\nend $$;\n\ncreate function advance_stage(p_id bigint) returns void language plpgsql security definer set search_path = public as\n$$ declare c complaints; nxt text; begin\n  c := case_guard(p_id);\n  perform need(my_role() = 'disciplinary' and c.disciplinary, 'Only the Disciplinary Committee moves this stage');\n  nxt := case c.stage when 'New Complaint' then 'Under Investigation' when 'Under Investigation' then 'Evidence Review'\n    when 'Evidence Review' then 'Committee Recommendation' when 'Committee Recommendation' then 'Chairman Decision' end;\n  perform need(nxt is not null, 'No further committee stage');\n  if nxt = 'Chairman Decision' then\n    perform need(exists (select 1 from complaint_events where complaint_id=p_id and kind='Committee Recommendation'),\n      'Record the Committee Recommendation before requesting the decision');\n  end if;\n  update complaints set stage = nxt,\n    status = case when nxt='Chairman Decision' then 'Awaiting Decision' else 'Under Investigation' end,\n    assigned_role = case when nxt='Chairman Decision' then 'chairman' else 'disciplinary' end where id = p_id;\n  insert into complaint_events(complaint_id,actor_id,kind) values (p_id,auth.uid(),'Stage: '||nxt);\n  if nxt='Chairman Decision' then perform notify_role('chairman', c.code||' needs your decision','complaints'); end if;\nend $$;\n\n-- p_outcome: 'Resolved' | 'Closed' | 'Returned' (Chairman rejects a recommendation)\ncreate function decide_complaint(p_id bigint, p_outcome text, p_decision text) returns void language plpgsql security definer set search_path = public as\n$$ declare c complaints; r text := my_role(); begin\n  c := case_guard(p_id);\n  perform need(c.complainant_id <> auth.uid(), 'You cannot decide your own complaint');\n  perform need(length(trim(coalesce(p_decision,''))) > 0, 'Write the decision');\n  perform need(p_outcome in ('Resolved','Closed','Returned'), 'Unknown outcome');\n  perform need(r = 'chairman' or (r = 'admin' and p_outcome = 'Resolved' and not c.disciplinary\n    and c.priority in ('Low','Normal') and c.assigned_role = 'admin'),\n    'Outside your delegated authority. Forward it to the Chairman');\n  if p_outcome = 'Returned' then\n    update complaints set status='Under Investigation', assigned_role = case when disciplinary then 'disciplinary' else 'admin' end,\n      stage = case when disciplinary then 'Under Investigation' end where id=p_id;\n  else\n    update complaints set status=p_outcome, final_decision=p_decision,\n      stage = case when disciplinary and p_outcome='Closed' then 'Closed' else stage end where id=p_id;\n  end if;\n  insert into complaint_events(complaint_id,actor_id,kind,note,visibility) values\n    (p_id,auth.uid(),'Decision: '||p_outcome,p_decision, case when p_outcome='Returned' then 'staff' else 'all' end);\n  perform notify(c.complainant_id, c.code||': '||p_outcome,'complaints');\nend $$;\n\ncreate function reopen_complaint(p_id bigint, p_reason text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role()='chairman' and can_see_complaint(p_id), 'Only the Chairman can reopen a case');\n  perform need(length(trim(coalesce(p_reason,''))) > 0, 'A reason is required');\n  update complaints set status='Reopened', stage = case when disciplinary then 'Under Investigation' end,\n    assigned_role = case when disciplinary then 'disciplinary' else 'admin' end\n    where id=p_id and status in ('Closed','Resolved');\n  perform need(found, 'Only resolved or closed cases can be reopened');\n  insert into complaint_events(complaint_id,actor_id,kind,note) values (p_id,auth.uid(),'Reopened',p_reason);\nend $$;\n\n-- ============ LEAVE WORKFLOW ============\ncreate function apply_leave(p_type text, p_start date, p_end date, p_reason text) returns bigint language plpgsql security definer set search_path = public as\n$$ declare lid bigint; begin\n  perform need(my_role() is not null);\n  perform need(my_role() <> 'chairman', 'The Chairman''s leave is not processed by this workflow');\n  insert into leaves(employee_id,leave_type,start_date,end_date,reason) values (auth.uid(),p_type,p_start,p_end,p_reason) returning id into lid;\n  update leaves set code='SI-LV-'||lpad(lid::text,5,'0') where id=lid;\n  perform notify_role('admin','Leave application awaiting verification','leaves');\n  return lid;\nend $$;\n\ncreate function verify_leave(p_id bigint, p_remark text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role()='admin', 'Only the Administration Officer verifies leave');\n  update leaves set status='Pending Chairman', admin_remark=p_remark\n    where id=p_id and status='Pending Verification' and employee_id <> auth.uid();\n  perform need(found, 'Not awaiting your verification');\n  perform notify_role('chairman','Verified leave awaiting your decision','leaves');\nend $$;\n\ncreate function decide_leave(p_id bigint, p_approve boolean, p_remark text) returns void language plpgsql security definer set search_path = public as\n$$ declare l leaves; begin\n  perform need(my_role()='chairman', 'Only the Chairman decides leave');\n  perform need(length(trim(coalesce(p_remark,''))) > 0, 'An official remark is required');\n  select * into l from leaves where id=p_id for update;\n  -- the Administration Officer cannot verify their own leave, so it comes straight here\n  perform need(l.status='Pending Chairman' or (l.status='Pending Verification' and\n    exists (select 1 from profiles where id=l.employee_id and role='admin')), 'Not awaiting a decision');\n  update leaves set status = case when p_approve then 'Approved' else 'Rejected' end, chairman_remark=p_remark, decided_at=now() where id=p_id;\n  perform notify(l.employee_id, l.code || case when p_approve then ' approved' else ' rejected' end,'leaves');\nend $$;\n\n-- ============ FINANCE ============\ncreate function request_funds(p_amount numeric, p_purpose text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role()='hod' and my_dept() is not null, 'Only a department head can request funds');\n  insert into fund_requests(department_id,requested_by,amount,purpose) values (my_dept(),auth.uid(),p_amount,p_purpose);\n  perform notify_role('finance','New budget request','finance');\nend $$;\ncreate function recommend_funds(p_id bigint, p_note text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role()='finance');\n  update fund_requests set status='Recommended', finance_note=p_note where id=p_id and status='Pending';\n  perform need(found,'Not pending');\n  perform notify_role('chairman','Budget request awaiting approval','finance');\nend $$;\ncreate function decide_funds(p_id bigint, p_approve boolean, p_note text) returns void language plpgsql security definer set search_path = public as\n$$ declare f fund_requests; begin\n  perform need(my_role()='chairman');\n  update fund_requests set status = case when p_approve then 'Approved' else 'Rejected' end, chairman_note=p_note\n    where id=p_id and status='Recommended' returning * into f;\n  perform need(found,'Finance must recommend it first');\n  perform notify(f.requested_by,'Budget request '||lower(f.status),'finance');\nend $$;\ncreate function mark_paid(p_id bigint) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role()='finance');\n  update transactions set status='Paid', txn_date=current_date where id=p_id and status='Pending';\n  perform need(found,'Not pending');\nend $$;\n\n-- ============ SCRIPTS ============\ncreate function update_script(p_token int, p_status text, p_note text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role() in ('script','chairman'), 'Only an authorised reviewer can change status');\n  perform need(length(trim(coalesce(p_note,''))) > 0, 'A remark is required');\n  perform need(not exists (select 1 from scripts where token=p_token and member_id=auth.uid()), 'You cannot review your own script');\n  update scripts set status=p_status, corruption_confirmed=false, audit_reference=null where token=p_token;\n  perform need(found,'Unknown token');\n  insert into script_events(token,is_demo,actor_id,action,note) select p_token,is_demo,auth.uid(),'Status: '||p_status,p_note from scripts where token=p_token;\n  perform notify(member_id,'Your script status is now '||p_status,'scripts') from scripts where token=p_token;\nend $$;\ncreate function comment_script(p_token int, p_note text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(can_access_entity('script',p_token::text));\n  perform need(length(trim(coalesce(p_note,''))) > 0, 'Write a remark first');\n  insert into script_events(token,is_demo,actor_id,action,note)\n    select p_token,is_demo,auth.uid(), case when member_id=auth.uid() then 'Correction requested by member' else 'Remark' end, p_note\n    from scripts where token=p_token;\n  if my_role() <> 'script' then perform notify_role('script','Remark on script token '||p_token,'scripts'); end if;\nend $$;\n-- Corruption can be confirmed only on a flagged, non-demo record with an audit report attached.\ncreate function confirm_corruption(p_token int, p_audit_reference text) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role() in ('script','chairman'), 'Only an authorised reviewer can confirm corruption');\n  perform need(length(trim(coalesce(p_audit_reference,''))) > 0, 'Audit reference is required');\n  perform need(not exists (select 1 from scripts where token=p_token and member_id=auth.uid()), 'You cannot review your own script');\n  perform need(exists (select 1 from documents where entity='script' and entity_id=p_token::text), 'Attach the audit report first');\n  update scripts set corruption_confirmed=true, audit_reference=p_audit_reference\n    where token=p_token and not is_demo and status='Flagged for Investigation';\n  perform need(found,'Only a verified (non-demo) record flagged for investigation can be confirmed');\n  insert into script_events(token,actor_id,action,note) values (p_token,auth.uid(),'Corruption confirmed after audit',p_audit_reference);\nend $$;\n-- First import of verified records removes all demo rows. p_rows: [{token,member_name,submitted_on,email?}]\ncreate function import_scripts(p_rows jsonb) returns int language plpgsql security definer set search_path = public as\n$$ declare n int; begin\n  perform need(my_role()='script');\n  delete from scripts where is_demo;\n  insert into scripts(token,member_name,submitted_on,member_id)\n    select (x->>'token')::int, x->>'member_name', nullif(x->>'submitted_on','')::date,\n      (select id from profiles where lower(email)=lower(x->>'email')) from jsonb_array_elements(p_rows) x;\n  get diagnostics n = row_count;\n  insert into script_events(token,actor_id,action) select (x->>'token')::int, auth.uid(),'Imported' from jsonb_array_elements(p_rows) x;\n  return n;\nend $$;\n\n-- ============ ACCOUNTS ============\n-- IT manages accounts, but sensitive roles stay inactive until the Chairman approves them.\ncreate function set_account(p_user uuid, p_role text, p_department int, p_active boolean) returns text language plpgsql security definer set search_path = public as\n$$ declare u profiles; sensitive boolean; begin\n  perform need(my_role() in ('it','chairman'));\n  select * into u from profiles where id=p_user;\n  perform need(found,'Unknown user');\n  perform need(p_user <> auth.uid(), 'You cannot change your own account');\n  if my_role()='it' then\n    perform need(u.role <> 'chairman' and p_role <> 'chairman', 'IT cannot change the Chairman account');\n    sensitive := p_role in ('admin','hod','disciplinary','sec','finance','script','it');\n    if sensitive and (p_role <> u.role or p_department is distinct from u.department_id or (p_active and not u.active)) then\n      p_active := false;\n      perform notify_role('chairman','Account awaiting your approval: '||u.email,'accounts');\n    end if;\n  end if;\n  update profiles set role=p_role, department_id=p_department, active=p_active where id=p_user;\n  return case when p_active then 'Account active' else 'Account inactive (sensitive roles need Chairman approval)' end;\nend $$;\n\ncreate function log_login(p_agent text) returns void language sql security definer set search_path = public as\n$$ insert into login_history(user_id,user_agent) select id, left(p_agent,200) from profiles where id=auth.uid() $$;\n\ncreate function publish(p_kind text, p_title text, p_body text, p_department int default null) returns void language plpgsql security definer set search_path = public as\n$$ begin\n  perform need(my_role() in ('chairman','admin','sec','hod'), 'You cannot publish announcements');\n  if my_role()='hod' then p_department := my_dept(); perform need(p_department is not null); end if;\n  insert into announcements(kind,title,body,department_id,author_id) values (p_kind,p_title,p_body,p_department,auth.uid());\n  insert into notifications(user_id,message,link) select id, p_kind||': '||p_title,'announcements' from profiles\n    where active and id<>auth.uid() and (p_department is null or department_id=p_department);\nend $$;\n\n-- New auth users get an inactive employee profile.\ncreate function new_user() returns trigger language plpgsql security definer set search_path = public as\n$$ begin\n  insert into profiles(id,email,full_name) values (new.id,new.email,coalesce(new.raw_user_meta_data->>'full_name',new.email));\n  return new;\nend $$;\ncreate trigger on_auth_user after insert on auth.users for each row execute function new_user();\n\n-- ============ AUDIT (append-only) ============\ncreate function audit() returns trigger language plpgsql security definer set search_path = public as\n$$ declare j jsonb := to_jsonb(case when tg_op='DELETE' then old else new end); begin\n  insert into audit_log(actor_id,action,table_name,row_key,old_row,new_row) values (auth.uid(),tg_op,tg_table_name,\n    coalesce(j->>'code',j->>'id',j->>'token',j->>'key',j->>'employee_id',j->>'department_id'),\n    case when tg_op<>'INSERT' then to_jsonb(old) end, case when tg_op<>'DELETE' then to_jsonb(new) end);\n  return null;\nend $$;\ncreate function immutable() returns trigger language plpgsql as $$ begin raise exception 'History records cannot be changed or deleted'; end $$;\n\ndo $$ declare t text; begin\n  foreach t in array array['profiles','complaints','leaves','attendance','salaries','budgets','transactions','fund_requests','scripts','announcements','documents','settings','requests'] loop\n    execute format('create trigger audit_%1$s after insert or update or delete on %1$s for each row execute function audit()', t);\n  end loop;\n  foreach t in array array['audit_log','complaint_events','script_events','login_history'] loop\n    execute format('create trigger keep_%1$s before update or delete on %1$s for each row execute function immutable()', t);\n    execute format('create trigger keep_t_%1$s before truncate on %1$s execute function immutable()', t);\n  end loop;\nend $$;\n\n-- ============ ROW LEVEL SECURITY ============\ndo $$ declare t text; begin\n  for t in select tablename from pg_tables where schemaname='public' loop\n    execute format('alter table %I enable row level security', t);\n    execute format('revoke all on %I from anon, authenticated', t);\n    execute format('grant select on %I to authenticated', t);\n  end loop;\nend $$;\n\ncreate policy r on departments for select to authenticated using (my_role() is not null);\ncreate policy r on profiles for select to authenticated using (id=auth.uid() or my_role() is not null);\ncreate policy r on complaints for select to authenticated using (can_see_complaint(id));\ncreate policy r on complaint_events for select to authenticated using (can_see_complaint(complaint_id) and (\n  visibility='all' or actor_id=auth.uid()\n  or (visibility='staff' and my_role() <> 'employee' and not exists (select 1 from complaints c where c.id=complaint_id and c.complainant_id=auth.uid()))\n  or (visibility='confidential' and (my_role() in ('chairman','sec') or (my_role()='hod' and\n      exists (select 1 from complaints c where c.id=complaint_id and c.department_id=my_dept() and c.complainant_id<>auth.uid()))))));\ncreate policy r on leaves for select to authenticated using (my_role() is not null and (employee_id=auth.uid() or my_role() in ('admin','chairman')));\ncreate policy r on attendance for select to authenticated using (my_role() is not null and (employee_id=auth.uid() or my_role() in ('admin','chairman')));\ncreate policy r on salaries for select to authenticated using (my_role() is not null and (employee_id=auth.uid() or my_role() in ('finance','chairman')));\ncreate policy r on budgets for select to authenticated using (my_role() in ('finance','chairman') or (my_role()='hod' and department_id=my_dept()));\ncreate policy r on transactions for select to authenticated using (my_role() in ('finance','chairman'));\ncreate policy r on fund_requests for select to authenticated using (my_role() in ('finance','chairman') or (my_role()='hod' and department_id=my_dept()));\ncreate policy r on scripts for select to authenticated using (my_role() in ('script','chairman') or (my_role() is not null and member_id=auth.uid()));\ncreate policy r on script_events for select to authenticated using (can_access_entity('script',token::text));\ncreate policy r on announcements for select to authenticated using (my_role() is not null and (department_id is null or department_id=my_dept() or my_role() in ('chairman','admin','sec')));\ncreate policy r on notifications for select to authenticated using (user_id=auth.uid());\ncreate policy r on messages for select to authenticated using (my_role() is not null and auth.uid() in (sender_id,recipient_id));\ncreate policy r on tasks for select to authenticated using (my_role() is not null and auth.uid() in (assigned_to,created_by));\ncreate policy r on requests for select to authenticated using (requester_id=auth.uid()\n  or (kind='Technical' and my_role()='it') or (kind='Administrative' and my_role() in ('admin','chairman')));\ncreate policy r on documents for select to authenticated using (can_access_entity(entity,entity_id) and (\n  visibility='all' or uploaded_by=auth.uid() or (my_role() <> 'employee' and not (entity='complaint' and\n    exists (select 1 from complaints c where c.id::text=entity_id and c.complainant_id=auth.uid())))));\ncreate policy r on backup_log for select to authenticated using (my_role() in ('it','chairman'));\ncreate policy r on settings for select to authenticated using (my_role() is not null);\ncreate policy r on login_history for select to authenticated using (user_id=auth.uid() or my_role() in ('it','chairman'));\ncreate policy r on audit_log for select to authenticated using (my_role()='chairman' or (my_role()='it' and table_name in ('profiles','settings')));\n\n-- Limited direct writes (everything else goes through functions)\ngrant insert, update on attendance, salaries, budgets, settings to authenticated;\ngrant insert on transactions, messages, tasks, requests, documents, backup_log to authenticated;\ngrant update (is_read) on notifications to authenticated;\ngrant update (done) on tasks to authenticated;\ngrant update (status, response) on requests to authenticated;\ngrant update (full_name, designation, employee_code, department_id) on profiles to authenticated;\ngrant usage on all sequences in schema public to authenticated;\n\ncreate policy i on attendance for insert to authenticated with check (my_role()='admin');\ncreate policy u on attendance for update to authenticated using (my_role()='admin') with check (my_role()='admin');\ncreate policy i on salaries for insert to authenticated with check (my_role()='finance' and employee_id<>auth.uid());\ncreate policy u on salaries for update to authenticated using (my_role()='finance' and employee_id<>auth.uid()) with check (my_role()='finance' and employee_id<>auth.uid());\ncreate policy i on budgets for insert to authenticated with check (my_role()='finance');\ncreate policy u on budgets for update to authenticated using (my_role()='finance') with check (my_role()='finance');\ncreate policy i on settings for insert to authenticated with check (my_role()='it');\ncreate policy u on settings for update to authenticated using (my_role()='it') with check (my_role()='it');\ncreate policy i on transactions for insert to authenticated with check (my_role()='finance');\ncreate policy i on messages for insert to authenticated with check (sender_id=auth.uid() and my_role() is not null and (my_role()<>'employee'));\ncreate policy i on tasks for insert to authenticated with check (created_by=auth.uid() and my_role() in ('chairman','admin','hod'));\ncreate policy u on tasks for update to authenticated using (assigned_to=auth.uid() and my_role() is not null);\ncreate policy i on requests for insert to authenticated with check (requester_id=auth.uid() and my_role() is not null and status='Open' and response is null);\ncreate policy u on requests for update to authenticated using ((kind='Technical' and my_role()='it') or (kind='Administrative' and my_role()='admin'));\ncreate policy i on documents for insert to authenticated with check (uploaded_by=auth.uid() and can_access_entity(entity,entity_id)\n  and path like entity||'/'||entity_id||'/%');\ncreate policy i on backup_log for insert to authenticated with check (my_role()='it' and recorded_by=auth.uid());\ncreate policy u on notifications for update to authenticated using (user_id=auth.uid());\n-- Admin maintains employee records (never role or active flag: those columns are not granted)\ncreate policy u on profiles for update to authenticated using (my_role()='admin') with check (my_role()='admin');\n\n-- ============ FUNCTION PERMISSIONS ============\nrevoke execute on all functions in schema public from public, anon, authenticated;\ngrant execute on function my_role(), my_dept(), can_see_complaint(bigint), can_access_entity(text,text),\n  file_complaint(text,text,text,int,text,uuid,boolean), forward_complaint(bigint,text,text,uuid,boolean),\n  add_case_entry(bigint,text,text,boolean), set_case_status(bigint,text), advance_stage(bigint),\n  decide_complaint(bigint,text,text), reopen_complaint(bigint,text), apply_leave(text,date,date,text),\n  verify_leave(bigint,text), decide_leave(bigint,boolean,text), request_funds(numeric,text), recommend_funds(bigint,text),\n  decide_funds(bigint,boolean,text), mark_paid(bigint), update_script(int,text,text), comment_script(int,text),\n  confirm_corruption(int,text), import_scripts(jsonb), set_account(uuid,text,int,boolean), log_login(text),\n  publish(text,text,text,int) to authenticated;\n\n-- ============ REFERENCE + DEMO DATA ============\ninsert into departments(name) values ('Administration'),('Operations'),('Human Resources'),('Finance'),('IT'),('Script Management');\ninsert into scripts(token,member_name,submitted_on,status,is_demo)\nselect n, case when n=36 then 'Rahul Kumar' else 'Demo Member '||lpad(n::text,3,'0') end,\n  date '2026-10-01' + (n % 60),\n  case when n=36 then 'Flagged - Verification Required'\n    else (array['Submitted','Under Review','Verified','Correction Required','Approved','Submitted','Verified','Rejected','Flagged for Investigation'])[1 + n % 9] end,\n  true from generate_series(1,118) n;\n", "roles": "-- Run after creating the 8 users in Authentication > Users. Bootstraps names, roles and departments.\nupdate public.profiles p set full_name=v.n, role=v.r, active=true,\n  department_id=(select id from public.departments where name=v.d), employee_code=v.c\nfrom (values\n ('chairman@sonainfo.com','Rahul Kumar','chairman','Administration','SI-001'),\n ('admin@sonainfo.com','Shivani','admin','Administration','SI-002'),\n ('hod@sonainfo.com','Akaya','hod','Operations','SI-003'),\n ('disciplinary@sonainfo.com','Disciplinary Committee','disciplinary','Human Resources','SI-004'),\n ('sec@sonainfo.com','Special Enquiry Committee','sec','Administration','SI-005'),\n ('financial@sonainfo.com','Jyoti','finance','Finance','SI-006'),\n ('script@sonainfo.com','Script Management','script','Script Management','SI-007'),\n ('it_team@sonainfo.com','IT Department','it','IT','SI-008')\n) v(e,n,r,d,c) where lower(p.email)=v.e;\n"};
+// Data layer. Live mode uses Supabase. Demo mode runs the SAME schema.sql in PGlite (Postgres in the browser),
+// so demo permissions are the real database rules, not a JavaScript imitation.
+(() => {
+const C = window.SONA_CONFIG, LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);
+const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src)); document.head.append(s); });
+const ident = s => { if (!/^[a-z_]+$/.test(s)) throw new Error('Bad name'); return s; };
+
+function live() {
+  let sb;
+  const must = r => { if (r.error) throw new Error(r.error.message); return r.data; };
+  return {
+    demo: false,
+    async init(onRecovery) {
+      const needsPassword = /type=(invite|recovery)/.test(location.hash);
+      await script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
+      sb = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+      sb.auth.onAuthStateChange(e => { if (e === 'PASSWORD_RECOVERY') setTimeout(onRecovery); });
+      await sb.auth.getSession();
+      if (needsPassword) setTimeout(onRecovery, 300);
     },
-    false
-  );
-
-}
-
-
-/* =========================================================
-   PASSWORD RESET
-========================================================= */
-
-async function reset(){
-
-  const error =
-    new Error(
-      "Password reset email is not configured on the backend."
-    );
-
-
-  error.code =
-    "PASSWORD_RESET_NOT_CONFIGURED";
-
-
-  throw error;
-
-}
-
-
-/* =========================================================
-   PORTAL WATCH
-========================================================= */
-
-async function loadDocument(
-  key
-){
-
-  const row =
-    await api(
-      "/api/portal/" +
-      encodeURIComponent(key)
-    );
-
-
-  versions.set(
-    key,
-    Number(
-      row?.version || 0
-    )
-  );
-
-
-  if(
-    !row ||
-    !row.data ||
-    typeof row.data !==
-      "object"
-  ){
-
-    return null;
-
-  }
-
-
-  return row.data;
-
-}
-
-
-function watch(
-  key,
-  success,
-  error
-){
-
-  const watcher = {
-
-    success:
-      typeof success ===
-        "function"
-        ? success
-        : function(){},
-
-    error:
-      typeof error ===
-        "function"
-        ? error
-        : function(){}
-
-  };
-
-
-  watchers.set(
-    key,
-    watcher
-  );
-
-
-  loadDocument(key)
-
-    .then(
-      function(data){
-
-        if(
-          watchers.get(key) ===
-          watcher
-        ){
-
-          watcher.success(
-            data
-          );
-
-        }
-
+    async uid() { return (await sb.auth.getSession()).data.session?.user.id || null; },
+    async login(email, password) { must(await sb.auth.signInWithPassword({ email, password })); await this.rpc('log_login', { p_agent: navigator.userAgent }); },
+    async logout() { await sb.auth.signOut(); },
+    async resetPassword(email) { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] })); },
+    async setPassword(password) { must(await sb.auth.updateUser({ password })); },
+    async list(t) {                       // pages through so large tables are never silently cut off
+      const all = [];
+      for (let from = 0; ; from += 1000) {
+        let q = sb.from(t).select('*');
+        for (const k of KEYS[t] || ['id']) q = q.order(k);
+        const rows = must(await q.range(from, from + 999));
+        all.push(...rows); if (rows.length < 1000) return all;
       }
-    )
-
-    .catch(
-      function(err){
-
-        if(
-          watchers.get(key) ===
-          watcher
-        ){
-
-          watcher.error(
-            err
-          );
-
-        }
-
-      }
-    );
-
-
-  connectSocket();
-
-
-  return function(){
-
-    if(
-      watchers.get(key) ===
-      watcher
-    ){
-
-      watchers.delete(key);
-
+    },
+    async rpc(fn, args = {}) { return must(await sb.rpc(fn, args)); },
+    async insert(t, row) { must(await sb.from(t).insert(row)); },
+    async upsert(t, row, keys) { must(await sb.from(t).upsert(row, { onConflict: keys.join(',') })); },
+    async update(t, match, patch) { const d = must(await sb.from(t).update(patch).match(match).select()); if (!d.length) throw new Error('You are not allowed to do this'); },
+    async upload(file, path) { must(await sb.storage.from('documents').upload(path, file)); },
+    async fileUrl(path) { return must(await sb.storage.from('documents').createSignedUrl(path, 60, { download: true })).signedUrl; },
+    async admin(body) {
+      const r = await sb.functions.invoke('admin-users', { body: { ...body, redirectTo: location.href.split('#')[0] } });
+      if (r.error) throw new Error((await r.error.context?.json?.().catch(() => null))?.error || r.error.message);
     }
-
   };
-
 }
 
+const KEYS = { scripts: ['token'], settings: ['key'], salaries: ['employee_id'], budgets: ['department_id', 'year'], attendance: ['employee_id', 'day'] };
 
-/* =========================================================
-   PORTAL SAVE
-========================================================= */
-
-async function set(
-  key,
-  data
-){
-
-  const result =
-    await api(
-      "/api/portal/" +
-      encodeURIComponent(key),
-      {
-        method:"PUT",
-
-        body:
-          JSON.stringify({
-            data
-          })
-      }
-    );
-
-
-  versions.set(
-    key,
-    Number(
-      result?.version || 0
-    )
-  );
-
-
-  const watcher =
-    watchers.get(key);
-
-
-  if(
-    watcher &&
-    (
-      !socket ||
-      socket.readyState !==
-        WebSocket.OPEN
-    )
-  ){
-
-    watcher.success(
-      result?.data ||
-      data
-    );
-
+function demo() {
+  let pg, current = null;
+  const VERSION = 'v1';   // after a schema change, use "Reset demo data"
+  const people = [['chairman','Rahul Kumar'],['admin','Shivani'],['hod','Akaya'],['disciplinary','Disciplinary Committee'],['sec','Special Enquiry Committee'],['financial','Jyoti'],['script','Script Management'],['it_team','IT Department'],['employee1','Demo Employee A'],['employee2','Demo Employee B']];
+  const q = async (sql, params) => (await pg.query(sql, params)).rows;
+  async function as(id) {
+    await pg.exec('reset role');
+    await q("select set_config('request.jwt.claim.sub',$1,false)", [id || '']);
+    await pg.exec(id ? 'set role authenticated' : 'set role anon');
+    current = id;
   }
-
-
-  connectSocket();
-
-
-  return result;
-
+  async function build() {
+    await pg.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
+      create table auth.users(id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb);
+      create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true),'')::uuid $$;
+      grant usage on schema auth, public to authenticated, anon; grant execute on function auth.uid() to authenticated, anon;`);
+    await pg.exec(window.SONA_SQL.schema);
+    for (const [e, n] of people) await q('insert into auth.users(email,raw_user_meta_data) values ($1,$2)', [e + '@sonainfo.com', JSON.stringify({ full_name: n })]);
+    await pg.exec(window.SONA_SQL.roles);
+    await pg.exec("update profiles set active=true, department_id=2, employee_code='DEMO-'||left(email,9) where role='employee'");
+    await seed();
+    await pg.exec('reset role; create table demo_files(path text primary key, data text); create table demo_meta(v text)');
+    await q('insert into demo_meta values ($1)', [VERSION]);
+  }
+  // Sample records are created through the real workflow functions and are all marked [DEMO].
+  async function seed() {
+    const id = {}; for (const r of await q('select id,email from profiles')) id[r.email.split('@')[0]] = r.id;
+    const call = async (who, sql, p) => { await as(id[who]); return q(sql, p); };
+    await call('employee1', "select apply_leave('Medical',current_date+2,current_date+3,'[DEMO] Fever')");
+    await call('employee2', "select apply_leave('Casual',current_date+7,current_date+8,'[DEMO] Family function')");
+    await call('admin', "select verify_leave(2,'[DEMO] Documents checked')");
+    await call('employee1', "select file_complaint('[DEMO] Workstation not allotted','Facilities','Sample complaint.',2,'Normal')");
+    await call('hod', "select file_complaint('[DEMO] Repeated late attendance','Conduct','Sample disciplinary case.',2,'High',null,true)");
+    await call('hod', "select forward_complaint(2,'disciplinary','[DEMO] Please enquire')");
+    await call('disciplinary', 'select advance_stage(2)');
+    await call('employee2', "select file_complaint('[DEMO] Salary slip query','Payroll','Sample complaint.',4,'Low')");
+    await call('hod', "select request_funds(75000,'[DEMO] Two laptops')");
+    await call('chairman', "select publish('Announcement','[DEMO] Welcome to the portal','This is a sample announcement.')");
+    await as(id.financial);
+    for (const [d, a] of [[1,800000],[2,1500000],[3,500000],[4,600000],[5,900000],[6,400000]]) await q('insert into budgets values ($1,extract(year from current_date),$2)', [d, a]);
+    await pg.exec(`insert into transactions(kind,department_id,amount,description,txn_date) values
+      ('income',null,2500000,'[DEMO] Client receipts',current_date-60),('expense',2,420000,'[DEMO] Operations',current_date-55),
+      ('expense',5,180000,'[DEMO] Hardware',current_date-30),('expense',1,95000,'[DEMO] Office costs',current_date-5);
+      insert into transactions(kind,department_id,amount,description,status) values ('expense',3,40000,'[DEMO] Training invoice','Pending')`);
+    await q('insert into salaries values ($1,42000),($2,38000),($3,90000)', [id.employee1, id.employee2, id.hod]);
+    await as(id.hod); await q("insert into tasks(assigned_to,created_by,title,due) values ($1,auth.uid(),'[DEMO] Submit weekly report',current_date+4)", [id.employee1]);
+    await as(null);
+  }
+  return {
+    demo: true, people,
+    async init() {
+      const { PGlite } = await import('https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.2.17/dist/index.js');
+      try { pg = new PGlite('idb://sonainfo-demo'); await pg.waitReady; }
+      catch { pg = new PGlite(); await pg.waitReady; }
+      const has = (await q("select to_regclass('public.demo_meta') t"))[0].t;
+      if (!has) await build();
+      const saved = sessionStorage.getItem('sona-demo-user');
+      await as(saved && (await this.exists(saved)) ? saved : null);
+    },
+    async exists(id) { await pg.exec('reset role'); return (await q('select 1 from profiles where id::text=$1', [id])).length > 0; },
+    async reset() { await pg.close(); sessionStorage.clear(); await new Promise(ok => { const r = indexedDB.deleteDatabase('/pglite/sonainfo-demo'); r.onsuccess = r.onerror = r.onblocked = ok; }); location.reload(); },
+    async uid() { return current; },
+    async login(email) {                                   // demo only: no passwords exist
+      await pg.exec('reset role');
+      const [u] = await q('select id from profiles where email=$1', [email]);
+      if (!u) throw new Error('No such demo account');
+      await as(u.id); sessionStorage.setItem('sona-demo-user', u.id);
+      await q('select log_login($1)', [navigator.userAgent]);
+    },
+    async logout() { sessionStorage.removeItem('sona-demo-user'); await as(null); },
+    async resetPassword() { throw new Error('Password reset works once Supabase is connected'); },
+    async setPassword() { throw new Error('Password reset works once Supabase is connected'); },
+    async list(t) { return q(`select * from ${ident(t)} order by ${(KEYS[t] || ['id']).join(',')}`); },
+    async rpc(fn, args = {}) {
+      const k = Object.keys(args);
+      const params = k.map(x => args[x] !== null && typeof args[x] === 'object' ? JSON.stringify(args[x]) : args[x]);
+      return (await q(`select ${ident(fn)}(${k.map((x, i) => `${ident(x)} => $${i + 1}`).join(',')}) as r`, params))[0]?.r;
+    },
+    async insert(t, row) { const k = Object.keys(row); await q(`insert into ${ident(t)}(${k.map(ident)}) values (${k.map((_, i) => '$' + (i + 1))})`, k.map(x => row[x])); },
+    async upsert(t, row, keys) {
+      const k = Object.keys(row);
+      await q(`insert into ${ident(t)}(${k.map(ident)}) values (${k.map((_, i) => '$' + (i + 1))}) on conflict (${keys.map(ident)}) do update set ${k.filter(x => !keys.includes(x)).map(x => `${x}=excluded.${x}`)}`, k.map(x => row[x]));
+    },
+    async update(t, match, patch) {
+      const p = Object.keys(patch), m = Object.keys(match);
+      const rows = await q(`update ${ident(t)} set ${p.map((x, i) => `${ident(x)}=$${i + 1}`)} where ${m.map((x, i) => `${ident(x)}=$${p.length + i + 1}`).join(' and ')} returning 1`, [...p.map(x => patch[x]), ...m.map(x => match[x])]);
+      if (!rows.length) throw new Error('You are not allowed to do this');
+    },
+    async upload(file, path) {
+      const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
+      const me = current; await pg.exec('reset role'); await q('insert into demo_files values ($1,$2)', [path, data]); await as(me);
+    },
+    async fileUrl(path) { const me = current; await pg.exec('reset role'); const [f] = await q('select data from demo_files where path=$1', [path]); await as(me); if (!f) throw new Error('File not found'); return f.data; },
+    async admin() { throw new Error('Creating accounts and sending reset emails needs Supabase. In the demo you can change roles and activate or deactivate accounts.'); }
+  };
 }
-
-
-/* =========================================================
-   PUBLIC SYNC OBJECT
-========================================================= */
-
-window.SYNC = {
-
-  watch,
-
-  set,
-
-  login,
-
-  logout,
-
-  who,
-
-  reset,
-
-  create
-
+window.DB = LIVE ? live() : demo();
+window.loadScript = script;
+})();
+// Small UI kit: safe HTML, tables, forms, modals, charts, exports.
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+const raw = s => new Safe(s);
+// html`` escapes every value unless it is itself html`` / raw()
+const html = (parts, ...vals) => raw(parts.reduce((out, p, i) => out + p + (i < vals.length ? [].concat(vals[i]).map(v => v instanceof Safe ? v.s : v === false || v == null ? '' : esc(v)).join('') : ''), ''));
+const $ = (s, el = document) => el.querySelector(s);
+const day = d => !d ? '' : new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+const when = d => !d ? '' : new Date(d).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const iso = d => !d ? '' : new Date(d - new Date(d).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const badge = s => {
+  const t = String(s ?? '');
+  const c = /Approved|Verified|Resolved|Paid|Present|^Active/.test(t) ? 'good' : /Reject|Flagged|Urgent|Absent|Inactive/.test(t) ? 'bad' : /Pending|Correction|Review|Awaiting|High|Reopened/.test(t) ? 'warn' : 'info';
+  return html`<span class="badge ${c}">${t}</span>`;
 };
 
+function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', 4500); }
+const guard = fn => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast(e.message, true); } };
 
-window.__syncReady =
-  true;
+function modal(title, body, wide) {
+  const root = $('#modal-root');
+  root.innerHTML = html`<div class="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
+    <header><h2>${title}</h2><button class="icon" data-close aria-label="Close">✕</button></header><div class="mbody">${body}</div></div></div>`;
+  root.querySelector('[data-close]').onclick = closeModal;
+  return root.querySelector('.mbody');
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+addEventListener('keydown', e => e.key === 'Escape' && closeModal());
 
+// fields: {n,label,type,options:[[value,label]],required,value,full}
+const fieldsHtml = fields => fields.map(f => {
+  const req = f.required !== false && f.type !== 'checkbox' && f.type !== 'file' ? raw('required') : '';
+  const ctl = f.type === 'select' ? html`<select name="${f.n}" ${req}>${f.options.map(([v, l]) => html`<option value="${v}" ${String(v) === String(f.value ?? '') ? raw('selected') : ''}>${l}</option>`)}</select>`
+    : f.type === 'textarea' ? html`<textarea name="${f.n}" rows="4" ${req}>${f.value}</textarea>`
+    : f.type === 'file' ? html`<input name="${f.n}" type="file" accept="${f.accept || '.pdf,.png,.jpg,.jpeg,.docx,.txt'}" ${f.required === true ? raw('required') : ''}>`
+    : f.type === 'checkbox' ? html`<input name="${f.n}" type="checkbox" ${f.value ? raw('checked') : ''}>`
+    : html`<input name="${f.n}" type="${f.type || 'text'}" value="${f.value}" ${req} ${f.readonly ? raw('readonly') : ''} ${f.type === 'number' ? raw('step="any" min="0"') : ''}>`;
+  return html`<label class="${f.type === 'textarea' || f.full ? 'full' : ''} ${f.type === 'checkbox' ? 'check' : ''}"><span>${f.label}</span>${ctl}</label>`;
+});
+function formModal(title, fields, submit, label = 'Submit') {
+  const body = modal(title, html`<form class="grid-form">${fieldsHtml(fields)}<div class="full actions"><button class="btn">${label}</button></div></form>`);
+  const form = $('form', body);
+  form.onsubmit = guard(async e => {
+    e.preventDefault();
+    const btn = $('button.btn', form); btn.disabled = true;
+    try {
+      const v = {};
+      for (const f of fields) { const el = form.elements[f.n]; v[f.n] = f.type === 'file' ? el.files[0] : f.type === 'checkbox' ? el.checked : el.value.trim(); }
+      await submit(v); closeModal(); toast('Saved'); await window.render();
+    } finally { btn.disabled = false; }
+  });
+}
 
-/*
- * app.js waits for this event.
- */
+// Sortable, filterable, paged table. cols: {k,label,get,show}
+const tables = {};
+function dataTable(id, cols, rows, { filters = [], onRow, empty = 'No records yet', exportName } = {}) {
+  const st = tables[id] ||= { q: '', f: {}, sort: null, dir: 1, page: 0 };
+  setTimeout(() => {
+    const host = document.getElementById('t-' + id); if (!host) return;
+    const val = (c, r) => c.get ? c.get(r) : r[c.k];
+    host.innerHTML = html`<div class="toolbar">
+      <input type="search" placeholder="Filter this table" value="${st.q}" aria-label="Filter table">
+      ${filters.map(k => { const c = cols.find(x => x.k === k); return html`<select data-f="${k}" aria-label="${c.label}"><option value="">All: ${c.label}</option>${[...new Set(rows.map(r => val(c, r)).filter(Boolean))].sort().map(o => html`<option ${st.f[k] === String(o) ? raw('selected') : ''}>${o}</option>`)}</select>`; })}
+      ${exportName ? html`<span class="spacer"></span><button class="btn ghost" data-x="xlsx">Excel</button><button class="btn ghost" data-x="pdf">PDF</button>` : ''}
+    </div><div class="scroll"><table><thead><tr>${cols.map((c, i) => html`<th><button data-s="${i}">${c.label}${st.sort === i ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`)}</tr></thead><tbody></tbody></table></div><div class="pager"></div>`;
+    let view = rows;
+    const draw = () => {
+      view = rows.filter(r => (!st.q || cols.some(c => String(val(c, r) ?? '').toLowerCase().includes(st.q.toLowerCase())))
+        && Object.entries(st.f).every(([k, v]) => !v || String(val(cols.find(c => c.k === k), r)) === v));
+      if (st.sort != null) { const c = cols[st.sort]; view = [...view].sort((a, b) => st.dir * String(val(c, a) ?? '').localeCompare(String(val(c, b) ?? ''), undefined, { numeric: true })); }
+      const pages = Math.max(1, Math.ceil(view.length / 15)); st.page = Math.min(st.page, pages - 1);
+      const slice = view.slice(st.page * 15, st.page * 15 + 15);
+      $('tbody', host).innerHTML = slice.length ? html`${slice.map((r, i) => html`<tr data-i="${i}" ${onRow ? raw('class="click" tabindex="0"') : ''}>${cols.map(c => html`<td>${c.show ? c.show(r) : val(c, r)}</td>`)}</tr>`)}` : html`<tr><td class="empty" colspan="${cols.length}">${empty}</td></tr>`;
+      $('.pager', host).innerHTML = html`<span>${view.length} record(s)</span><button class="btn ghost" data-p="-1" ${st.page === 0 ? raw('disabled') : ''}>Prev</button><span>${st.page + 1}/${pages}</span><button class="btn ghost" data-p="1" ${st.page >= pages - 1 ? raw('disabled') : ''}>Next</button>`;
+      if (onRow) host.querySelectorAll('tbody tr.click').forEach(tr => { tr.onclick = guard(async e => { if (!e.target.closest('button,a')) await onRow(slice[tr.dataset.i]); }); tr.onkeydown = e => e.key === 'Enter' && tr.click(); });
+      host.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { st.page += +b.dataset.p; draw(); });
+    };
+    $('input[type=search]', host).oninput = e => { st.q = e.target.value; st.page = 0; draw(); };
+    host.querySelectorAll('[data-f]').forEach(s => s.onchange = () => { st.f[s.dataset.f] = s.value; st.page = 0; draw(); });
+    host.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const i = +b.dataset.s; st.dir = st.sort === i ? -st.dir : 1; st.sort = i; host.querySelectorAll('[data-s]').forEach(x => x.textContent = cols[x.dataset.s].label + (+x.dataset.s === st.sort ? (st.dir > 0 ? ' ▲' : ' ▼') : '')); draw(); });
+    host.querySelectorAll('[data-x]').forEach(b => b.onclick = guard(async () => exportRows(b.dataset.x, exportName, cols.map(c => c.label), view.map(r => cols.map(c => val(c, r) ?? '')))));
+    draw();
+  });
+  return html`<div id="t-${id}"></div>`;
+}
 
-window.dispatchEvent(
-  new Event(
-    "sync-ready"
-  )
-);
-
-
-/* =========================================================
-   NETWORK EVENTS
-========================================================= */
-
-window.addEventListener(
-  "online",
-  function(){
-
-    window.dispatchEvent(
-      new Event(
-        "sync-online"
-      )
-    );
-
-
-    if(accessToken){
-
-      connectSocket();
-
-    }
-
+async function exportRows(type, name, head, body) {
+  body = body.map(r => r.map(v => { const s = v instanceof Date ? iso(v) : String(v); return /^[=+\-@]/.test(s) ? "'" + s : s; }));
+  if (type === 'xlsx') {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, ...body]), 'Report');
+    XLSX.writeFile(wb, name + '.xlsx');
+  } else {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    const doc = new jspdf.jsPDF({ orientation: 'landscape' });
+    doc.text('SONAINFO — ' + name + (DB.demo ? ' (DEMO DATA)' : ''), 14, 14);
+    doc.autoTable({ head: [head], body: body.map(r => r.map(s => s.replace('₹', 'Rs '))), startY: 20, styles: { fontSize: 8 } });
+    doc.save(name + '.pdf');
   }
-);
+}
 
+function barChart(title, data, fmt = v => v) {
+  const max = Math.max(1, ...data.map(d => d[1]));
+  return html`<section class="card chart"><h3>${title}</h3>${data.length ? data.map(([l, v]) => html`<div class="bar"><span title="${l}">${l}</span><div><i style="width:${v / max * 100}%"></i></div><b>${fmt(v)}</b></div>`) : html`<p class="muted">No records yet</p>`}</section>`;
+}
+const stat = (label, value, hint, link) => html`<a class="card stat" href="#${link || 'dashboard'}"><span>${label}</span><strong>${value}</strong><small>${hint}</small></a>`;
+const tally = (rows, key) => Object.entries(rows.reduce((m, r) => { const k = key(r); m[k] = (m[k] || 0) + 1; return m; }, {}));
+// Screens. Buttons shown here are a convenience; the database is what enforces every permission.
+(() => {
+let ME, D = {}, idleTimer, seq = 0;
+const R = () => ME.role, is = (...r) => r.includes(ME.role);
+const ROLE = { chairman: 'Chairman', admin: 'Administration Officer', hod: 'Head of Department', disciplinary: 'Disciplinary Committee', sec: 'Special Enquiry Committee', finance: 'Finance Officer', script: 'Script Management Officer', it: 'IT Administrator', employee: 'Employee' };
+const person = id => D.profiles.find(p => p.id === id)?.full_name || '—';
+const dept = id => D.departments.find(d => d.id === id)?.name || 'Company-wide';
+const deptOpts = () => D.departments.map(d => [d.id, d.name]);
+const peopleOpts = (blank, filter = () => true) => [...(blank ? [['', blank]] : []), ...D.profiles.filter(p => p.active && filter(p)).map(p => [p.id, `${p.full_name} (${ROLE[p.role]})`])];
+const rpc = (fn, a) => DB.rpc(fn, a);
+const act = (label, fn, cls = '') => { const id = 'a' + Math.random().toString(36).slice(2, 9); setTimeout(() => { const b = document.getElementById(id); if (b) b.onclick = guard(fn); }); return html`<button type="button" id="${id}" class="btn ${cls}">${label}</button>`; };
+const ask = (title, fields, fn) => () => formModal(title, fields, fn);
+const note = (label = 'Reason / remark') => ({ n: 'note', label, type: 'textarea' });
 
-window.addEventListener(
-  "offline",
-  function(){
+async function attach(entity, entityId, file, visibility = 'all') {
+  if (!file) return;
+  if (file.size > 10485760) throw new Error('Files must be 10 MB or smaller');
+  const path = `${entity}/${entityId}/${crypto.randomUUID()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
+  await DB.upload(file, path);
+  await DB.insert('documents', { entity, entity_id: String(entityId), name: file.name, path, visibility, uploaded_by: ME.id });
+}
+const docList = (entity, id) => {
+  const docs = D.documents.filter(d => d.entity === entity && d.entity_id === String(id));
+  return html`<h4>Documents</h4>${docs.length ? html`<ul class="docs">${docs.map(d => html`<li>${act(d.name, async () => { const a = document.createElement('a'); a.href = await DB.fileUrl(d.path); a.download = d.name; a.click(); }, 'link')} <small>${person(d.uploaded_by)} · ${when(d.created_at)}</small></li>`)}</ul>` : html`<p class="muted">None attached</p>`}`;
+};
+const uploadBtn = (entity, id, visibility, then) => act('Upload document', ask('Upload document', [{ n: 'file', label: 'File (max 10 MB)', type: 'file', required: true, full: true }], async v => { await attach(entity, id, v.file, visibility); if (then) setTimeout(guard(then), 50); }), 'ghost');
 
-    window.dispatchEvent(
-      new Event(
-        "sync-offline"
-      )
-    );
+/* ---------- complaints ---------- */
+const newComplaint = (disc = false) => () => formModal(disc ? 'Register disciplinary complaint' : 'Register complaint', [
+  { n: 'title', label: 'Complaint title', full: true },
+  { n: 'category', label: 'Category', type: 'select', options: ['Conduct', 'Harassment', 'Facilities', 'Payroll', 'Technical', 'Other'].map(x => [x, x]) },
+  { n: 'dept', label: 'Department', type: 'select', options: deptOpts(), value: ME.department_id },
+  { n: 'priority', label: 'Priority', type: 'select', options: ['Low', 'Normal', 'High', 'Urgent'].map(x => [x, x]), value: 'Normal' },
+  { n: 'resp', label: 'Complaint is against (they will not see it)', type: 'select', options: peopleOpts('— not about a person —', p => p.id !== ME.id), required: false },
+  { n: 'desc', label: 'Description', type: 'textarea' },
+  { n: 'file', label: 'Supporting document', type: 'file' }], async v => {
+  const id = await rpc('file_complaint', { p_title: v.title, p_category: v.category, p_description: v.desc, p_department: +v.dept, p_priority: v.priority, p_respondent: v.resp || null, p_disciplinary: disc });
+  await attach('complaint', id, v.file);
+});
 
+async function openComplaint(c) {
+  await load();
+  c = D.complaints.find(x => x.id === c.id); if (!c) { closeModal(); return; }
+  const again = () => openComplaint(c);
+  const events = D.complaint_events.filter(e => e.complaint_id === c.id);
+  const run = (fn, args) => async () => { await rpc(fn, args); closeModal(); await render(); await again(); };
+  const form = (title, fields, fn) => ask(title, fields, async v => { await fn(v); setTimeout(guard(again), 50); });
+  const handler = is('chairman', 'admin', 'sec') || (is('hod') && (c.department_id === ME.department_id || c.assigned_to === ME.id)) || (is('disciplinary') && c.disciplinary);
+  const to = [['chairman', 'Chairman'], ['admin', 'Administration Officer'], ['hod', 'Head of Department'], ['disciplinary', 'Disciplinary Committee'], ['sec', 'Special Enquiry Committee']].filter(x => x[0] !== R());
+  const kinds = { chairman: ['Special Instruction', 'Investigation Request', 'Remark'], admin: ['Administrative Decision', 'Remark'], hod: ['Recommendation', 'Departmental Report', 'Investigation Request', 'Remark'], disciplinary: ['Investigation Finding', 'Witness Statement', 'Committee Recommendation', 'Penalty Recommendation', 'Warning Notice Recommendation', 'Final Report', 'Investigation Request', 'Remark'], sec: ['Enquiry Observation', 'Enquiry Report', 'Guidance', 'Corrective Action', 'Recommendation', 'Investigation Request', 'Remark'] }[R()] || [];
+  const actions = [];
+  if (c.status !== 'Closed' && handler) {
+    actions.push(act('Forward / assign', form('Forward complaint', [
+      { n: 'to', label: 'Send to', type: 'select', options: to },
+      { n: 'officer', label: 'Specific officer (optional)', type: 'select', options: peopleOpts('— whole role —', p => !['employee', 'it', 'finance', 'script'].includes(p.role)), required: false },
+      note()], v => rpc('forward_complaint', { p_id: c.id, p_to: v.to, p_note: v.note, p_officer: v.officer || null, p_urgent: false }))));
+    if (is('hod')) actions.push(act('REQUEST SPECIAL INTERVENTION', form('Request special intervention', [
+      { n: 'to', label: 'Senior authority', type: 'select', options: to.filter(x => ['chairman', 'sec', 'admin'].includes(x[0])) }, note('Why is intervention needed?')],
+      v => rpc('forward_complaint', { p_id: c.id, p_to: v.to, p_note: v.note, p_officer: null, p_urgent: true })), 'danger'));
+    actions.push(act('Add entry', form('Add to case file', [
+      { n: 'kind', label: 'Entry type', type: 'select', options: kinds.map(x => [x, x]), full: true },
+      note('Details'), { n: 'conf', label: 'Confidential (Chairman, SEC, department head)', type: 'checkbox', full: true }],
+      v => rpc('add_case_entry', { p_id: c.id, p_kind: v.kind, p_note: v.note, p_confidential: v.conf })), 'ghost'));
+    actions.push(act('Update status', form('Update status', [{ n: 's', label: 'Status', type: 'select', options: ['Pending Review', 'Assigned', 'Under Investigation', 'Awaiting Decision'].map(x => [x, x]), value: c.status }], v => rpc('set_case_status', { p_id: c.id, p_status: v.s })), 'ghost'));
+    if (is('disciplinary') && c.disciplinary && c.stage !== 'Chairman Decision') actions.push(act('Move to next stage', run('advance_stage', { p_id: c.id })));
+    if (is('chairman', 'admin') && c.complainant_id !== ME.id) actions.push(act(c.stage === 'Chairman Decision' ? 'Approve or reject recommendation' : 'Record decision', form('Decision', [
+      { n: 'o', label: 'Outcome', type: 'select', options: is('chairman') ? [['Closed', 'Approve and close case'], ['Resolved', 'Mark resolved'], ['Returned', 'Reject recommendation / send back']] : [['Resolved', 'Resolve (routine cases only)']] },
+      note('Official decision')], v => rpc('decide_complaint', { p_id: c.id, p_outcome: v.o, p_decision: v.note })), 'success'));
   }
-);
+  if (is('chairman') && ['Closed', 'Resolved'].includes(c.status)) actions.push(act('Reopen case', form('Reopen case', [note('Reason for reopening')], v => rpc('reopen_complaint', { p_id: c.id, p_reason: v.note })), 'danger'));
+  modal(c.code, html`<h3>${c.title}</h3><p>${badge(c.status)} ${badge(c.priority)} ${c.stage ? badge('Stage: ' + c.stage) : ''}</p>
+    <dl><dt>Complainant</dt><dd>${person(c.complainant_id)}</dd><dt>Department</dt><dd>${dept(c.department_id)}</dd><dt>Category</dt><dd>${c.category}</dd>
+    <dt>With</dt><dd>${c.assigned_to ? person(c.assigned_to) : ROLE[c.assigned_role]}</dd><dt>Submitted</dt><dd>${day(c.created_at)}</dd><dt>Deadline</dt><dd>${day(c.due_date)}</dd>
+    <dt>Final decision</dt><dd>${c.final_decision || 'Not yet decided'}</dd></dl><p class="pre">${c.description}</p>
+    <div class="actions">${actions}${uploadBtn('complaint', c.id, c.complainant_id === ME.id ? 'all' : 'staff', again)}</div>${docList('complaint', c.id)}
+    <h4>History</h4><ol class="timeline">${events.map(e => html`<li><b>${e.kind}</b> <small>${person(e.actor_id)} · ${when(e.created_at)}${e.visibility === 'confidential' ? ' · Confidential' : ''}</small>${e.note ? html`<p class="pre">${e.note}</p>` : ''}</li>`)}</ol>`, true);
+}
+const caseTable = (id, rows) => dataTable(id, [
+  { k: 'code', label: 'ID' }, { k: 'title', label: 'Title' }, { k: 'department', label: 'Department', get: c => dept(c.department_id) },
+  { k: 'priority', label: 'Priority', show: c => badge(c.priority) }, { k: 'status', label: 'Status', show: c => badge(c.status) },
+  { k: 'with', label: 'With', get: c => ROLE[c.assigned_role] }, { k: 'due', label: 'Deadline', get: c => iso(c.due_date) }],
+  rows, { filters: ['department', 'priority', 'status'], onRow: openComplaint, exportName: 'cases' });
+const open = c => !['Closed', 'Resolved'].includes(c.status);
+
+/* ---------- leaves ---------- */
+const applyLeave = () => formModal('Leave application', [
+  { n: 'name', label: 'Employee name', value: ME.full_name, readonly: true }, { n: 'eid', label: 'Employee ID', value: ME.employee_code || '—', readonly: true },
+  { n: 'dep', label: 'Department', value: dept(ME.department_id), readonly: true },
+  { n: 'type', label: 'Leave type', type: 'select', options: ['Medical', 'Casual', 'Emergency'].map(x => [x, x]) },
+  { n: 'start', label: 'Start date', type: 'date' }, { n: 'end', label: 'End date', type: 'date' },
+  { n: 'reason', label: 'Reason', type: 'textarea' }, { n: 'file', label: 'Supporting document / medical certificate', type: 'file', full: true }],
+  async v => { if (v.end < v.start) throw new Error('End date is before start date'); const id = await rpc('apply_leave', { p_type: v.type, p_start: v.start, p_end: v.end, p_reason: v.reason }); await attach('leave', id, v.file); });
+async function openLeave(l) {
+  await load(); l = D.leaves.find(x => x.id === l.id);
+  const again = () => openLeave(l), a = [];
+  if (is('admin') && l.status === 'Pending Verification' && l.employee_id !== ME.id) a.push(act('Verify and forward to Chairman', ask('Verify leave', [note('Verification remarks')], v => rpc('verify_leave', { p_id: l.id, p_remark: v.note }))));
+  const adminsOwn = D.profiles.find(p => p.id === l.employee_id)?.role === 'admin';
+  if (is('chairman') && (l.status === 'Pending Chairman' || (l.status === 'Pending Verification' && adminsOwn))) for (const [label, yes, cls] of [['Approve', true, 'success'], ['Reject', false, 'danger']])
+    a.push(act(label, ask(label + ' leave', [note('Official remark')], v => rpc('decide_leave', { p_id: l.id, p_approve: yes, p_remark: v.note })), cls));
+  modal(l.code, html`<p>${badge(l.status)}</p><dl><dt>Employee</dt><dd>${person(l.employee_id)}</dd><dt>Type</dt><dd>${l.leave_type}</dd><dt>Dates</dt><dd>${day(l.start_date)} – ${day(l.end_date)}</dd>
+    <dt>Administration remark</dt><dd>${l.admin_remark || '—'}</dd><dt>Chairman remark</dt><dd>${l.chairman_remark || '—'}</dd></dl><p class="pre">${l.reason}</p>
+    <div class="actions">${a}${l.status.startsWith('Pending') ? uploadBtn('leave', l.id, 'all', again) : ''}</div>${docList('leave', l.id)}`);
+}
+
+/* ---------- scripts ---------- */
+async function openScript(s) {
+  await load(); s = D.scripts.find(x => x.token === s.token);
+  const again = () => openScript(s), reviewer = is('script', 'chairman'), a = [];
+  const form = (t, f, fn) => ask(t, f, async v => { await fn(v); setTimeout(guard(again), 50); });
+  const statuses = ['Submitted', 'Under Review', 'Verified', 'Correction Required', 'Flagged for Investigation', 'Rejected', 'Approved', ...(s.is_demo ? ['Flagged - Verification Required'] : [])];
+  if (reviewer) a.push(act('Update status', form('Update script status', [{ n: 's', label: 'Status', type: 'select', options: statuses.map(x => [x, x]), value: s.status, full: true }, note()], v => rpc('update_script', { p_token: s.token, p_status: v.s, p_note: v.note }))));
+  a.push(act(s.member_id === ME.id ? 'Request correction' : 'Add remark', form('Remark', [note('Remark')], v => rpc('comment_script', { p_token: s.token, p_note: v.note })), 'ghost'));
+  if (reviewer && !s.is_demo && s.status === 'Flagged for Investigation' && !s.corruption_confirmed) a.push(act('Confirm corruption after audit', form('Confirm corruption', [{ n: 'ref', label: 'Audit report reference (attach the report first)', full: true }], v => rpc('confirm_corruption', { p_token: s.token, p_audit_reference: v.ref })), 'danger'));
+  modal('Script token ' + s.token, html`<h3>${s.member_name} ${s.is_demo ? badge('DEMO DATA') : ''}</h3><p>${badge(s.status)} ${s.corruption_confirmed ? badge('Flagged: corruption confirmed, audit ' + s.audit_reference) : ''}</p>
+    ${s.is_demo ? html`<p class="notice">This is a demonstration record. It is not a finding about any real person or script.</p>` : ''}
+    <dl><dt>Submitted</dt><dd>${day(s.submitted_on) || '—'}</dd><dt>Verification</dt><dd>${['Verified', 'Approved'].includes(s.status) ? 'Verified' : 'Not verified'}</dd></dl>
+    <div class="actions">${a}${uploadBtn('script', s.token, 'all', again)}</div>${docList('script', s.token)}
+    <h4>Review history and activity log</h4><ol class="timeline">${D.script_events.filter(e => e.token === s.token && e.is_demo === s.is_demo).map(e => html`<li><b>${e.action}</b> <small>${person(e.actor_id)} · ${when(e.created_at)}</small>${e.note ? html`<p class="pre">${e.note}</p>` : ''}</li>`)}</ol>`, true);
+}
+function importCsv() {
+  formModal('Import verified records', [{ n: 'file', label: 'CSV with header: token,member_name,submitted_on,email (date as YYYY-MM-DD; email may be blank). The first import removes ALL demo records.', type: 'file', accept: '.csv', required: true, full: true }], async v => {
+    const lines = (await v.file.text()).replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+    if (lines.shift()?.trim().toLowerCase() !== 'token,member_name,submitted_on,email') throw new Error('Header row must be exactly: token,member_name,submitted_on,email');
+    const rows = lines.map((l, i) => { const [token, member_name, submitted_on = '', email = ''] = l.split(',').map(x => x.trim().replace(/^"|"$/g, '')); if (!/^\d+$/.test(token) || !member_name) throw new Error('Problem in row ' + (i + 2)); return { token: +token, member_name, submitted_on, email }; });
+    await rpc('import_scripts', { p_rows: rows });
+  });
+}
+
+/* ---------- pages ---------- */
+const page = (title, actions, ...body) => html`<div class="head"><h1>${title}</h1><div class="actions">${actions}</div></div>${body}`;
+const panel = (title, ...body) => html`<section class="card"><h3>${title}</h3>${body}</section>`;
+
+const PAGES = {
+  dashboard: { label: 'Dashboard', icon: '▦', render() {
+    const C = D.complaints, L = D.leaves, S = D.scripts, month = d => iso(d).slice(0, 7);
+    const lv = s => L.filter(l => l.status === s).length;
+    const fin = is('chairman', 'finance'), scr = is('chairman', 'script');
+    const verified = S.filter(s => ['Verified', 'Approved'].includes(s.status)).length;
+    const pendingFunds = D.fund_requests.filter(f => ['Pending', 'Recommended'].includes(f.status)).length;
+    return page(`${ROLE[R()]} dashboard`, [is('hod', 'admin', 'employee') && act('Register complaint', newComplaint()), R() !== 'chairman' && act('Apply for leave', applyLeave, 'ghost')],
+      html`<p class="muted">Welcome, ${ME.full_name}. Every figure is counted from records your account can access.</p>
+      <div class="cards">
+      ${stat('Total Employees', D.profiles.filter(p => p.active).length, 'active accounts', is('chairman', 'admin') ? 'people' : 'dashboard')}
+      ${stat('Total Departments', D.departments.length, 'registered', is('chairman', 'admin') ? 'people' : 'dashboard')}
+      ${stat('Pending Complaints', C.filter(c => ['New', 'Pending Review', 'Assigned', 'Forwarded', 'Reopened'].includes(c.status)).length, 'not yet under enquiry', 'complaints')}
+      ${stat('Active Investigations', C.filter(c => ['Under Investigation', 'Awaiting Decision'].includes(c.status)).length, 'in enquiry or awaiting decision', 'complaints')}
+      ${stat('Pending Leave Applications', lv('Pending Verification') + lv('Pending Chairman'), is('chairman', 'admin') ? 'organisation' : 'yours', 'leaves')}
+      ${stat('Approved Leaves', lv('Approved'), is('chairman', 'admin') ? 'organisation' : 'yours', 'leaves')}
+      ${stat('Rejected Leaves', lv('Rejected'), is('chairman', 'admin') ? 'organisation' : 'yours', 'leaves')}
+      ${stat('Open Cases', C.filter(open).length, 'all open', 'complaints')}
+      ${stat('Closed Cases', C.filter(c => !open(c)).length, 'closed or resolved', 'complaints')}
+      ${stat('Pending Financial Approvals', is('chairman', 'finance', 'hod') ? pendingFunds : '—', is('chairman', 'finance', 'hod') ? 'budget requests' : 'restricted', is('chairman', 'finance', 'hod') ? 'finance' : 'dashboard')}
+      ${stat('Script Verification Progress', scr && S.length ? Math.round(verified / S.length * 100) + '%' : '—', scr ? `${verified} of ${S.length}${S.some(s => s.is_demo) ? ' · DEMO' : ''}` : 'restricted', scr ? 'scripts' : 'dashboard')}
+      </div><div class="charts">
+      ${barChart('Complaints by department', tally(C, c => dept(c.department_id)))}
+      ${barChart('Leave applications by month', tally(L, l => month(l.created_at)).sort())}
+      ${barChart('Case resolution', tally(C, c => c.status))}
+      ${fin ? barChart('Expenditure by department', D.departments.map(d => [d.name, D.transactions.filter(t => t.kind === 'expense' && t.status === 'Paid' && t.department_id === d.id).reduce((a, t) => a + +t.amount, 0)]).filter(x => x[1]), money) : ''}
+      ${scr ? barChart('Script status' + (S.some(s => s.is_demo) ? ' (DEMO)' : ''), tally(S, s => s.status)) : ''}
+      </div>`);
+  } },
+  complaints: { label: 'Complaints & Cases', icon: '⚑', render: () => page('Complaints & cases', [act('Register complaint', newComplaint())], panel(is('employee') ? 'My complaints' : 'Cases you can access', caseTable('cases', D.complaints))) },
+  disciplinary: { label: 'Disciplinary', icon: '⚖', roles: ['disciplinary', 'chairman'], render: () => {
+    const C = D.complaints.filter(c => c.disciplinary);
+    return page('Disciplinary Committee portal', [is('disciplinary') && act('Register disciplinary complaint', newComplaint(true))],
+      html`<p class="flow">New Complaint → Under Investigation → Evidence Review → Committee Recommendation → Chairman Decision → Closed</p><div class="cards">${['New Complaint', 'Under Investigation', 'Evidence Review', 'Committee Recommendation', 'Chairman Decision', 'Closed'].map(s => stat(s, C.filter(c => c.stage === s).length, 'cases', 'disciplinary'))}</div>`,
+      panel('Disciplinary cases', caseTable('disc', C))); } },
+  enquiry: { label: 'Enquiry Control Centre', icon: '◎', roles: ['sec', 'chairman'], render: () => {
+    const pending = D.complaints.filter(open), late = pending.filter(c => iso(c.due_date) < iso(new Date()));
+    const ev = k => D.complaint_events.filter(e => k.includes(e.kind)).reverse();
+    const list = rows => rows.length ? html`<ol class="timeline">${rows.slice(0, 20).map(e => html`<li><b>${e.kind} · ${D.complaints.find(c => c.id === e.complaint_id)?.code}</b> <small>${person(e.actor_id)} · ${when(e.created_at)}</small><p class="pre">${e.note}</p></li>`)}</ol>` : html`<p class="muted">None yet. Add one from a case file.</p>`;
+    return page('SPECIAL ENQUIRY CONTROL CENTRE', [act('Publish announcement', publish, 'ghost')],
+      html`<div class="cards">${stat('Pending cases', pending.length, 'open', 'enquiry')}${stat('Past deadline', late.length, 'need attention', 'enquiry')}${stat('Enquiry reports', ev(['Enquiry Report']).length, 'filed', 'enquiry')}</div>`,
+      panel('Investigation timelines and deadlines', caseTable('enq', pending)),
+      html`<div class="charts">${panel('Enquiry reports and observations', list(ev(['Enquiry Report', 'Enquiry Observation'])))}${panel('Official recommendations', list(ev(['Recommendation', 'Corrective Action', 'Guidance', 'Committee Recommendation', 'Penalty Recommendation'])))}</div>`); } },
+  leaves: { label: 'Leave', icon: '🗓', render: () => page('Leave applications', [R() !== 'chairman' && act('Apply for leave', applyLeave)], html`<p class="flow">Employee → Administration Officer → Chairman → Approved / Rejected</p>`, panel('Applications', dataTable('lv', [
+    { k: 'code', label: 'ID' }, { k: 'emp', label: 'Employee', get: l => person(l.employee_id) }, { k: 'leave_type', label: 'Type' }, { k: 'from', label: 'From', get: l => iso(l.start_date) }, { k: 'to', label: 'To', get: l => iso(l.end_date) }, { k: 'status', label: 'Status', show: l => badge(l.status) }],
+    D.leaves, { filters: ['leave_type', 'status'], onRow: openLeave, exportName: 'leave' }))) },
+  finance: { label: 'Finance', icon: '₹', roles: ['finance', 'chairman', 'hod'], render: () => {
+    const T = D.transactions, sum = a => a.reduce((s, x) => s + +(x.amount ?? x.allocated ?? x.monthly), 0), year = new Date().getFullYear();
+    const budgets = D.budgets.filter(b => b.year === year), paid = T.filter(t => t.kind === 'expense' && t.status === 'Paid'), got = T.filter(t => t.kind === 'income' && t.status === 'Paid');
+    const funds = panel('Department budget requests', dataTable('fr', [
+      { k: 'dep', label: 'Department', get: f => dept(f.department_id) }, { k: 'purpose', label: 'Purpose' }, { k: 'amount', label: 'Amount', show: f => money(f.amount) }, { k: 'status', label: 'Status', show: f => badge(f.status) },
+      { k: 'notes', label: 'Notes', get: f => [f.finance_note, f.chairman_note].filter(Boolean).join(' / ') },
+      { k: 'a', label: 'Action', get: () => '', show: f => is('finance') && f.status === 'Pending' ? act('Recommend', ask('Recommendation', [note('Finance recommendation')], v => rpc('recommend_funds', { p_id: f.id, p_note: v.note })))
+        : is('chairman') && f.status === 'Recommended' ? html`${act('Approve', ask('Approve request', [note()], v => rpc('decide_funds', { p_id: f.id, p_approve: true, p_note: v.note })), 'success')} ${act('Reject', ask('Reject request', [note()], v => rpc('decide_funds', { p_id: f.id, p_approve: false, p_note: v.note })), 'danger')}` : '' }],
+      D.fund_requests, { filters: ['status'] }));
+    const budgetTable = panel(`Department budgets ${year}`, dataTable('bud', [
+      { k: 'dep', label: 'Department', get: b => dept(b.department_id) }, { k: 'allocated', label: 'Allocated', show: b => money(b.allocated) },
+      ...(is('hod') ? [] : [{ k: 'spent', label: 'Spent', get: b => sum(paid.filter(t => t.department_id === b.department_id && new Date(t.txn_date).getFullYear() === year)), show: b => money(sum(paid.filter(t => t.department_id === b.department_id && new Date(t.txn_date).getFullYear() === year))) }])],
+      budgets, { exportName: 'budgets-' + year }));
+    if (is('hod')) return page('Department finance', [act('Request budget', ask('Budget request', [{ n: 'a', label: 'Amount (₹)', type: 'number' }, { n: 'p', label: 'Purpose', type: 'textarea' }], v => rpc('request_funds', { p_amount: +v.a, p_purpose: v.p })))], budgetTable, funds);
+    const annual = [...new Set(T.map(t => new Date(t.txn_date).getFullYear()))].sort().map(y => { const of = a => sum(a.filter(t => new Date(t.txn_date).getFullYear() === y)); return { id: y, y, i: of(got), e: of(paid), n: of(got) - of(paid) }; });
+    const emp = () => peopleOpts(null, p => p.id !== ME.id);
+    return page('Finance & accounts', is('finance') ? [
+      act('Record transaction', ask('Record transaction', [{ n: 'k', label: 'Type', type: 'select', options: [['expense', 'Expenditure'], ['income', 'Money received']] }, { n: 'd', label: 'Department', type: 'select', options: [['', 'Company-wide'], ...deptOpts()], required: false }, { n: 'a', label: 'Amount (₹)', type: 'number' }, { n: 'date', label: 'Date', type: 'date', value: iso(new Date()) }, { n: 's', label: 'Status', type: 'select', options: [['Paid', 'Paid / received'], ['Pending', 'Pending']] }, { n: 't', label: 'Description', full: true }],
+        v => DB.insert('transactions', { kind: v.k, department_id: v.d ? +v.d : null, amount: +v.a, txn_date: v.date, status: v.s, description: v.t }))),
+      act('Allocate budget', ask('Allocate budget', [{ n: 'd', label: 'Department', type: 'select', options: deptOpts() }, { n: 'y', label: 'Year', type: 'number', value: year }, { n: 'a', label: 'Amount (₹)', type: 'number' }], v => DB.upsert('budgets', { department_id: +v.d, year: +v.y, allocated: +v.a }, ['department_id', 'year'])), 'ghost'),
+      act('Set salary', ask('Monthly salary', [{ n: 'e', label: 'Employee', type: 'select', options: emp() }, { n: 'm', label: 'Monthly (₹)', type: 'number' }], v => DB.upsert('salaries', { employee_id: v.e, monthly: +v.m }, ['employee_id'])), 'ghost')] : [],
+      html`<div class="cards">${stat(`Total budget ${year}`, money(sum(budgets)), 'allocated', 'finance')}${stat('Money received', money(sum(got)), 'all time', 'finance')}${stat('Total expenditure', money(sum(paid)), 'paid, all time', 'finance')}${stat('Remaining balance', money(sum(got) - sum(paid)), 'received minus paid', 'finance')}${stat('Pending payments', money(sum(T.filter(t => t.status === 'Pending' && t.kind === 'expense'))), 'to be paid', 'finance')}</div>
+      <div class="charts">${barChart('Monthly expenditure', tally(paid, t => iso(t.txn_date).slice(0, 7)).map(([m]) => [m, sum(paid.filter(t => iso(t.txn_date).startsWith(m)))]).sort(), money)}
+      ${barChart('Salary by department (monthly)', D.departments.map(d => [d.name, sum(D.salaries.filter(s => D.profiles.find(p => p.id === s.employee_id)?.department_id === d.id))]).filter(x => x[1]), money)}</div>`,
+      funds, budgetTable,
+      panel('Payment records', dataTable('txn', [{ k: 'date', label: 'Date', get: t => iso(t.txn_date) }, { k: 'kind', label: 'Type' }, { k: 'dep', label: 'Department', get: t => dept(t.department_id) }, { k: 'description', label: 'Description' }, { k: 'amount', label: 'Amount', show: t => money(t.amount) }, { k: 'status', label: 'Status', show: t => badge(t.status) },
+        { k: 'a', label: '', get: () => '', show: t => is('finance') && t.status === 'Pending' ? act('Mark paid', async () => { await rpc('mark_paid', { p_id: t.id }); await render(); }) : '' }], T, { filters: ['kind', 'status', 'dep'], exportName: 'payments' })),
+      panel('Annual statement (receipts and payments)', dataTable('ann', [{ k: 'y', label: 'Year' }, { k: 'i', label: 'Received', show: r => money(r.i) }, { k: 'e', label: 'Spent', show: r => money(r.e) }, { k: 'n', label: 'Net', show: r => money(r.n) }], annual, { exportName: 'annual-statement' })),
+      panel('Salary records (confidential)', dataTable('sal', [{ k: 'emp', label: 'Employee', get: s => person(s.employee_id) }, { k: 'dep', label: 'Department', get: s => dept(D.profiles.find(p => p.id === s.employee_id)?.department_id) }, { k: 'monthly', label: 'Monthly', show: s => money(s.monthly) }], D.salaries, { filters: ['dep'], exportName: 'salaries' }))); } },
+  scripts: { label: 'Script Centre', icon: '≡', roles: ['script', 'chairman', 'employee'], render: () => {
+    const S = D.scripts, demo = S.some(s => s.is_demo);
+    return page('Script Management Centre', [is('script') && act('Import verified records', importCsv)],
+      demo ? html`<p class="notice"><b>DEMO DATA.</b> These ${S.length} records are placeholders until verified records are imported. No status here is a finding about a real person.</p>` : '',
+      panel('Member scripts', dataTable('scr', [{ k: 'token', label: 'Token' }, { k: 'member_name', label: 'Member' }, { k: 'sub', label: 'Submitted', get: s => iso(s.submitted_on) }, { k: 'status', label: 'Status', show: s => badge(s.status) },
+        { k: 'ver', label: 'Verification', get: s => ['Verified', 'Approved'].includes(s.status) ? 'Verified' : 'Not verified' }, { k: 'd', label: 'Source', get: s => s.is_demo ? 'DEMO' : 'Imported' }], S, { filters: ['status', 'ver'], onRow: openScript, exportName: 'scripts' }))); } },
+  people: { label: 'Employees', icon: '👥', roles: ['chairman', 'admin', 'hod'], render: () => {
+    const rows = is('hod') ? D.profiles.filter(p => p.department_id === ME.department_id) : D.profiles;
+    const edit = p => formModal('Employee record', [{ n: 'n', label: 'Full name', value: p.full_name }, { n: 'c', label: 'Employee ID', value: p.employee_code, required: false }, { n: 't', label: 'Designation', value: p.designation, required: false }, { n: 'd', label: 'Department', type: 'select', options: deptOpts(), value: p.department_id }],
+      v => DB.update('profiles', { id: p.id }, { full_name: v.n, employee_code: v.c || null, designation: v.t || null, department_id: +v.d }));
+    return page(is('hod') ? 'My department' : 'Employees & departments', [is('admin') && act('Mark attendance', ask('Attendance', [{ n: 'e', label: 'Employee', type: 'select', options: peopleOpts() }, { n: 'd', label: 'Date', type: 'date', value: iso(new Date()) }, { n: 's', label: 'Status', type: 'select', options: ['Present', 'Absent', 'Half Day', 'On Leave'].map(x => [x, x]) }], v => DB.upsert('attendance', { employee_id: v.e, day: v.d, status: v.s }, ['employee_id', 'day'])))],
+      is('hod') ? '' : panel('Departments', html`<div class="chips">${D.departments.map(d => html`<span>${d.name}: ${D.profiles.filter(p => p.department_id === d.id).length} · Head: ${D.profiles.find(p => p.role === 'hod' && p.department_id === d.id)?.full_name || 'not set'}</span>`)}</div>`),
+      panel('Employee records', dataTable('emp', [{ k: 'employee_code', label: 'Employee ID' }, { k: 'full_name', label: 'Name' }, { k: 'email', label: 'Email' }, { k: 'role', label: 'Role', get: p => ROLE[p.role] }, { k: 'dep', label: 'Department', get: p => dept(p.department_id) }, { k: 'st', label: 'Account', get: p => p.active ? 'Active' : 'Inactive', show: p => badge(p.active ? 'Active' : 'Inactive') }], rows, { filters: ['role', 'dep', 'st'], onRow: is('admin') ? edit : null, exportName: 'employees' })),
+      is('hod') ? '' : panel('Attendance', dataTable('att', [{ k: 'day', label: 'Date', get: a => iso(a.day) }, { k: 'emp', label: 'Employee', get: a => person(a.employee_id) }, { k: 'status', label: 'Status', show: a => badge(a.status) }], D.attendance, { filters: ['status', 'emp'], exportName: 'attendance' }))); } },
+  announcements: { label: 'Announcements', icon: '📢', render: () => page('Announcements', [is('chairman', 'admin', 'sec', 'hod') && act('Publish', publish)],
+    [...D.announcements].reverse().map(a => panel(a.title, html`<p>${badge(a.kind)} <small>${dept(a.department_id)} · ${person(a.author_id)} · ${when(a.created_at)}</small></p><p class="pre">${a.body}</p>`)), D.announcements.length ? '' : html`<p class="muted">No announcements yet.</p>`) },
+  tasks: { label: 'Tasks', icon: '✓', render: () => page('Tasks', [is('chairman', 'admin', 'hod') && act('Assign task', ask('Assign task', [{ n: 'to', label: 'Assign to', type: 'select', options: peopleOpts() }, { n: 'due', label: 'Due date', type: 'date' }, { n: 't', label: 'Task', full: true }], v => DB.insert('tasks', { assigned_to: v.to, created_by: ME.id, title: v.t, due: v.due })))],
+    panel('Tasks', dataTable('tsk', [{ k: 'title', label: 'Task' }, { k: 'to', label: 'Assigned to', get: t => person(t.assigned_to) }, { k: 'by', label: 'By', get: t => person(t.created_by) }, { k: 'due', label: 'Due', get: t => iso(t.due) }, { k: 'st', label: 'Status', get: t => t.done ? 'Resolved' : 'Pending', show: t => !t.done && t.assigned_to === ME.id ? act('Mark done', async () => { await DB.update('tasks', { id: t.id }, { done: true }); await render(); }) : badge(t.done ? 'Resolved' : 'Pending') }], D.tasks, { filters: ['st'] }))) },
+  requests: { label: 'Help Requests', icon: '?', render: () => page('Administrative & technical requests', [act('New request', ask('New request', [{ n: 'k', label: 'Type', type: 'select', options: [['Administrative', 'Administrative assistance'], ['Technical', 'Technical complaint (IT)']] }, { n: 's', label: 'Subject' }, { n: 'd', label: 'Details', type: 'textarea' }], v => DB.insert('requests', { requester_id: ME.id, kind: v.k, subject: v.s, details: v.d })))],
+    panel('Requests', dataTable('req', [{ k: 'kind', label: 'Type' }, { k: 'from', label: 'From', get: r => person(r.requester_id) }, { k: 'subject', label: 'Subject' }, { k: 'details', label: 'Details' }, { k: 'status', label: 'Status', show: r => badge(r.status) }, { k: 'response', label: 'Response' }], D.requests, { filters: ['kind', 'status'],
+      onRow: is('admin', 'it') ? r => { if ((is('it') && r.kind === 'Technical') || (is('admin') && r.kind === 'Administrative')) formModal(r.subject, [{ n: 's', label: 'Status', type: 'select', options: ['Open', 'In Progress', 'Resolved'].map(x => [x, x]), value: r.status }, { n: 'r', label: 'Response', type: 'textarea', value: r.response }], v => DB.update('requests', { id: r.id }, { status: v.s, response: v.r })); } : null }))) },
+  documents: { label: 'My Documents', icon: '▤', render: () => page('Documents', [uploadBtn('general', ME.id, 'all')], panel(is('admin', 'chairman') ? 'Submitted documents' : 'My submitted documents', D.documents.filter(d => d.entity === 'general').length ? D.documents.filter(d => d.entity === 'general').map(d => html`<p>${act(d.name, async () => { const a = document.createElement('a'); a.href = await DB.fileUrl(d.path); a.download = d.name; a.click(); }, 'link')} <small>${person(d.uploaded_by)} · ${when(d.created_at)}</small></p>`) : html`<p class="muted">Nothing submitted yet.</p>`)) },
+  messages: { label: 'Messages', icon: '✉', roles: ['chairman', 'admin', 'hod', 'disciplinary', 'sec', 'finance', 'script', 'it'], render: () => page('Messages', [act('New message', ask('New message', [{ n: 'to', label: 'To', type: 'select', options: peopleOpts(null, p => p.id !== ME.id && p.role !== 'employee'), full: true }, { n: 'b', label: 'Message', type: 'textarea' }], v => DB.insert('messages', { sender_id: ME.id, recipient_id: v.to, body: v.b })))],
+    panel('Inbox and sent', dataTable('msg', [{ k: 'at', label: 'When', get: m => when(m.created_at) }, { k: 'f', label: 'From', get: m => person(m.sender_id) }, { k: 't', label: 'To', get: m => person(m.recipient_id) }, { k: 'body', label: 'Message' }], [...D.messages].reverse()))) },
+  accounts: { label: 'Accounts & IT', icon: '⚙', roles: ['it', 'chairman'], render: () => {
+    const edit = p => { if (p.id === ME.id) return toast('You cannot change your own account', true); formModal('Manage account: ' + p.email, [{ n: 'r', label: 'Role', type: 'select', options: Object.entries(ROLE), value: p.role }, { n: 'd', label: 'Department', type: 'select', options: deptOpts(), value: p.department_id }, { n: 'a', label: 'Account active', type: 'checkbox', value: p.active, full: true }],
+      async v => { const msg = await rpc('set_account', { p_user: p.id, p_role: v.r, p_department: +v.d, p_active: v.a }); setTimeout(() => toast(msg), 300); }); };
+    const set = k => D.settings.find(s => s.key === k)?.value;
+    return page(is('it') ? 'IT administration' : 'Account approvals', is('it') ? [
+      act('Create account', ask('Invite a new user', [{ n: 'e', label: 'Email', type: 'email' }, { n: 'n', label: 'Full name' }], v => DB.admin({ action: 'create', email: v.e, full_name: v.n }))),
+      act('Send password reset', ask('Password reset email', [{ n: 'e', label: 'Account', type: 'select', options: D.profiles.map(p => [p.email, p.email]), full: true }], v => DB.admin({ action: 'reset', email: v.e })), 'ghost'),
+      act('Record backup', ask('Record a completed backup', [note('What was backed up, and where is it stored?')], v => DB.insert('backup_log', { note: v.note, recorded_by: ME.id })), 'ghost'),
+      act('Portal notice', ask('Login page notice', [{ n: 'v', label: 'Message shown after sign-in', value: set('notice'), full: true, required: false }], v => DB.upsert('settings', { key: 'notice', value: v.v }, ['key'])), 'ghost'),
+      act('Check database', async () => { const t = performance.now(); await DB.list('departments'); toast(`Database answered in ${Math.round(performance.now() - t)} ms`); }, 'ghost')] : [],
+      html`<p class="notice">Sensitive roles set up by IT stay inactive until the Chairman activates them. Server health, uptime and automatic backups are monitored in the Supabase dashboard and an external uptime service, not in this page.</p>`,
+      panel('Accounts (select a row to change role or activate)', dataTable('acc', [{ k: 'email', label: 'Email' }, { k: 'full_name', label: 'Name' }, { k: 'role', label: 'Role', get: p => ROLE[p.role] }, { k: 'st', label: 'Account', get: p => p.active ? 'Active' : 'Inactive', show: p => badge(p.active ? 'Active' : 'Inactive') }], D.profiles, { filters: ['role', 'st'], onRow: edit })),
+      panel('Login activity', dataTable('log', [{ k: 'at', label: 'When', get: l => when(l.created_at) }, { k: 'u', label: 'User', get: l => person(l.user_id) }, { k: 'user_agent', label: 'Device' }], [...D.login_history].reverse())),
+      panel('Backup records', dataTable('bk', [{ k: 'at', label: 'When', get: b => when(b.created_at) }, { k: 'note', label: 'Note' }, { k: 'by', label: 'By', get: b => person(b.recorded_by) }], [...D.backup_log].reverse()))); } },
+  audit: { label: 'Audit History', icon: '⌛', roles: ['chairman', 'it'], render: () => page(is('it') ? 'Security log' : 'Audit history', [], html`<p class="muted">Append-only. Entries cannot be edited or deleted from the portal.</p>`,
+    panel('Record changes', dataTable('aud', [{ k: 'at', label: 'When', get: a => when(a.created_at) }, { k: 'u', label: 'By', get: a => a.actor_id ? person(a.actor_id) : 'System' }, { k: 'action', label: 'Action' }, { k: 'table_name', label: 'Record type' }, { k: 'row_key', label: 'Record' }], [...D.audit_log].reverse(), { filters: ['table_name', 'action'], exportName: 'audit',
+      onRow: a => modal(`${a.action} ${a.table_name}`, html`<h4>Before</h4><pre>${JSON.stringify(a.old_row, null, 2)}</pre><h4>After</h4><pre>${JSON.stringify(a.new_row, null, 2)}</pre>`, true) }))) },
+  profile: { label: 'My Profile', icon: '☺', hidden: true, render: () => page('My profile', [act('Change password', ask('New password', [{ n: 'p', label: 'New password (10+ characters)', type: 'password', full: true }], async v => { if (v.p.length < 10) throw new Error('Use at least 10 characters'); await DB.setPassword(v.p); }), 'ghost')],
+    panel(ME.full_name, html`<dl><dt>Email</dt><dd>${ME.email}</dd><dt>Role</dt><dd>${ROLE[R()]}</dd><dt>Department</dt><dd>${dept(ME.department_id)}</dd><dt>Employee ID</dt><dd>${ME.employee_code || '—'}</dd></dl>`),
+    panel('My sign-ins', dataTable('mylog', [{ k: 'at', label: 'When', get: l => when(l.created_at) }, { k: 'user_agent', label: 'Device' }], D.login_history.filter(l => l.user_id === ME.id).reverse()))) }
+};
+const publish = () => formModal('Publish', [{ n: 'k', label: 'Type', type: 'select', options: ['Announcement', 'Instruction', 'Policy Update', 'Deadline Reminder'].map(x => [x, x]) },
+  { n: 'd', label: 'Audience', type: 'select', options: R() === 'hod' ? [[ME.department_id, dept(ME.department_id)]] : [['', 'Everyone'], ...deptOpts()], required: false }, { n: 't', label: 'Title', full: true }, { n: 'b', label: 'Message', type: 'textarea' }],
+  v => rpc('publish', { p_kind: v.k, p_title: v.t, p_body: v.b, p_department: v.d ? +v.d : null }));
+const allowed = k => PAGES[k] && (!PAGES[k].roles || PAGES[k].roles.includes(R()));
+
+/* ---------- shell ---------- */
+const TABLES = ['departments', 'profiles', 'complaints', 'complaint_events', 'leaves', 'attendance', 'salaries', 'budgets', 'transactions', 'fund_requests', 'scripts', 'script_events', 'announcements', 'notifications', 'messages', 'tasks', 'requests', 'documents', 'backup_log', 'settings', 'login_history', 'audit_log'];
+async function load() {
+  const next = {}, at = seq;
+  if (DB.demo) for (const t of TABLES) { if (at !== seq) return false; next[t] = await DB.list(t); }
+  else await Promise.all(TABLES.map(async t => next[t] = await DB.list(t)));
+  if (at !== seq) return false;              // a newer render or sign-out has taken over
+  D = next; return true;
+}
+function theme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('sona-theme', t); } catch {} }
+try { theme(localStorage.getItem('sona-theme') || 'light'); } catch { theme('light'); }
+const themeBtn = () => act('◐', () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'), 'icon');
+
+function loginScreen() {
+  seq++; ME = null; D = {}; clearTimeout(idleTimer); closeModal();
+  const signIn = async (e, p) => { await DB.login(e, p); location.hash = 'dashboard'; await render(); };
+  $('#app').innerHTML = html`<div class="login"><div class="brand"><div class="logo big">S</div><h1>SONAINFO</h1><p>Corporate Management Portal</p><ul><li>Role-based dashboards</li><li>Recorded, traceable approvals</li><li>Confidential by design</li></ul></div>
+    <div class="signin">${themeBtn()}${DB.demo ? html`<h2>Try the demo</h2><p class="notice">No server is connected. Data is sample data stored only in this browser. Pick an account; there are no passwords.</p>
+      <div class="demo-users">${DB.people.map(([e, n]) => act(html`<b>${n}</b><small>${e}@sonainfo.com</small>`, () => signIn(e + '@sonainfo.com'), 'ghost'))}</div>${act('Reset demo data', () => DB.reset(), 'link')}`
+    : html`<h2>Sign in</h2><form id="login"><label><span>Email</span><input name="e" type="email" autocomplete="username" required></label><label><span>Password</span><input name="p" type="password" autocomplete="current-password" required></label><button class="btn">Sign in</button></form>
+      ${act('Forgot password?', ask('Reset password', [{ n: 'e', label: 'Your email', type: 'email', full: true }], v => DB.resetPassword(v.e)), 'link')}`}</div></div>`;
+  const f = $('#login'); if (f) f.onsubmit = guard(async e => { e.preventDefault(); await signIn(f.e.value.trim(), f.p.value); });
+}
+
+function search(q) {
+  const box = $('#results'); q = q.trim().toLowerCase();
+  if (q.length < 2 && !/^\d+$/.test(q)) { box.hidden = true; return; }
+  const hit = (...v) => v.some(x => String(x ?? '').toLowerCase().includes(q));
+  const res = [
+    ...D.scripts.filter(s => /^\d+$/.test(q) ? String(s.token) === q : hit(s.member_name)).map(s => ['Script ' + s.token, s.member_name, () => openScript(s)]),
+    ...D.complaints.filter(c => hit(c.code, c.title)).map(c => [c.code, c.title, () => openComplaint(c)]),
+    ...D.leaves.filter(l => hit(l.code, person(l.employee_id))).map(l => [l.code, person(l.employee_id), () => openLeave(l)]),
+    ...(allowed('people') ? D.profiles.filter(p => hit(p.full_name, p.email, p.employee_code)).map(p => ['Employee', p.full_name, () => location.hash = 'people']) : []),
+    ...D.announcements.filter(a => hit(a.title, a.body)).map(a => ['Announcement', a.title, () => location.hash = 'announcements'])].slice(0, 12);
+  box.hidden = false;
+  box.innerHTML = res.length ? html`${res.map(([k, t], i) => html`<button data-i="${i}"><b>${k}</b> ${t}</button>`)}` : html`<p class="muted">No matches</p>`;
+  box.querySelectorAll('button').forEach(b => b.onclick = guard(async () => { box.hidden = true; await res[b.dataset.i][2](); }));
+}
+
+async function render() {
+  const at = ++seq;
+  const uid = await DB.uid(); if (at !== seq) return; if (!uid) return loginScreen();
+  if (!await load()) return;
+  ME = D.profiles.find(p => p.id === uid);
+  if (!ME || !ME.active) { await DB.logout(); loginScreen(); return toast('This account is inactive. Contact IT or the Chairman.', true); }
+  let k = location.hash.slice(1) || 'dashboard'; if (!allowed(k)) k = 'dashboard';
+  const unread = D.notifications.filter(n => !n.is_read).length, notice = D.settings.find(s => s.key === 'notice')?.value;
+  const y = scrollY;
+  $('#app').innerHTML = html`<div class="shell">
+    <aside id="side"><div class="side-brand"><div class="logo">S</div><b>SONAINFO</b></div><nav>${Object.entries(PAGES).filter(([n, p]) => !p.hidden && allowed(n)).map(([n, p]) => html`<a href="#${n}" class="${n === k ? 'on' : ''}"><i>${p.icon}</i>${p.label}</a>`)}</nav></aside>
+    <div class="main"><header class="top">${act('☰', () => $('#side').classList.toggle('open'), 'icon menu')}
+      <div class="search"><input type="search" id="q" placeholder="Search cases, leave, people, token number" aria-label="Search portal"><div id="results" hidden></div></div>
+      ${themeBtn()}
+      ${act(html`🔔${unread ? html`<em>${unread}</em>` : ''}`, async () => {
+        const mine = [...D.notifications].reverse().slice(0, 30);
+        const body = modal('Notifications', mine.length ? html`${mine.map(n => html`<a class="note ${n.is_read ? '' : 'new'}" href="#${n.link || 'dashboard'}"><span>${n.message}</span><small>${when(n.created_at)}</small></a>`)}` : html`<p class="muted">You're all caught up.</p>`);
+        body.querySelectorAll('a').forEach(a => a.onclick = closeModal);
+        for (const n of mine.filter(n => !n.is_read)) await DB.update('notifications', { id: n.id }, { is_read: true });
+      }, 'icon bell')}
+      <details class="user"><summary><span class="avatar">${ME.full_name[0]}</span><span class="who"><b>${ME.full_name}</b><small>${ROLE[R()]}</small></span></summary><div><a href="#profile">My profile</a>${act(DB.demo ? 'Switch account' : 'Sign out', async () => { seq++; await DB.logout(); history.replaceState(null, '', location.pathname); for (const t in tables) delete tables[t]; loginScreen(); }, 'link')}</div></details></header>
+      ${DB.demo ? html`<div class="ribbon">DEMO MODE · sample data in this browser only</div>` : ''}
+      <main data-page="${k}">${notice ? html`<p class="notice">${notice}</p>` : ''}${PAGES[k].render()}</main></div></div>`;
+  $('#q').oninput = e => search(e.target.value);
+  scrollTo(0, y);
+  idle();
+}
+window.render = render;
+
+// Sign out after a period with no activity.
+function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(guard(async () => { await DB.logout(); loginScreen(); toast('Signed out after inactivity'); }), window.SONA_CONFIG.idleMinutes * 60000); }
+['click', 'keydown'].forEach(e => addEventListener(e, () => ME && $('.shell') && idle()));
+addEventListener('hashchange', guard(async () => { if ($('.shell')) { closeModal(); await render(); scrollTo(0, 0); } }));
+
+guard(async () => {
+  if (DB.demo) $('#boot-msg').textContent = 'Preparing the demo database (first visit needs internet and takes a few seconds)…';
+  try {
+    await DB.init(() => formModal('Set your password', [{ n: 'p', label: 'New password (10+ characters)', type: 'password', full: true }], async v => { if (v.p.length < 10) throw new Error('Use at least 10 characters'); await DB.setPassword(v.p); }));
+    await render();
+  } catch (e) { $('#boot-msg').textContent = 'Could not start: ' + e.message; throw e; }
+})();
+})();
