@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONAINFO Corporate Management Portal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M35%2012C28%204.5%2011%206%2011%2016.5c0%206%206%207.5%2013%207.5%22%20fill%3D%22none%22%20stroke%3D%22%231f5fe0%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2024c7%200%2013%201.5%2013%207.5C37%2042%2020%2043.500%2013%2036%22%20fill%3D%22none%22%20stroke%3D%22%230f9fa6%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%229%22%20r%3D%224.5%22%20fill%3D%22%23ff7a59%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -123,10 +124,48 @@ aside,.rail aside{position:fixed;z-index:15;top:64px;left:0;bottom:0;height:auto
 .grid-form,dl{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.stat{padding:16px}.stat strong{font-size:clamp(1.25rem,6vw,2rem);overflow-wrap:anywhere}.hello{padding:20px}.hello h1{font-size:1.5rem}.fund{grid-template-columns:auto 1fr}.fund-money{grid-column:1/-1;justify-items:start;text-align:left}
 .panel{position:fixed;right:8px;left:8px;top:60px;width:auto!important}#toast{left:16px;bottom:88px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.brand{gap:8px}.brand .word{font-size:1.45rem;font-weight:400;letter-spacing:-.02em;color:var(--ink)}.brand .word b{font-weight:700;color:var(--blue)}
+.boot .mark{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.12)}}
+.site{background:var(--card);overflow-x:clip}
+.site-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px max(20px,calc((100% - 1180px)/2));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px)}.site-top nav{display:flex;margin-left:24px}.site-top nav .btn{color:var(--muted)}
+.btn.big{min-height:52px;padding:12px 30px;font-size:16px}
+.hero{position:relative;text-align:center;padding:72px 20px 40px;isolation:isolate}
+.hero h1{font-size:clamp(2.5rem,7vw,5.25rem);line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2f7bf6,#12b5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero>p{font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);max-width:620px;margin:24px auto 28px}.hero .actions{justify-content:center}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.35}.b1{width:380px;height:380px;background:#8ab4ff;left:-80px;top:40px}.b2{width:320px;height:320px;background:#6fe0d2;right:-60px;top:120px}.b3{width:260px;height:260px;background:#ffb39e;left:55%;top:-60px}
+.stage{max-width:1040px;margin:56px auto 0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}}
+.win{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px -20px rgba(20,50,130,.3),0 4px 14px rgba(20,50,130,.08);overflow:hidden;text-align:left;min-width:0}.win-bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--search)}.win-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.win-bar span{margin-left:10px;font-size:12px;color:var(--muted)}.win-body{padding:20px}
+.preview{display:grid;grid-template-columns:52px 1fr 220px;gap:18px}.pv-side{display:grid;gap:8px;justify-items:center;align-content:start}.pv-side span{width:40px;height:36px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}.pv-side .on{background:var(--tonal);color:var(--on-tonal)}
+.pv-banner{background:linear-gradient(120deg,#1b3fc4,#2f7bf6 60%,#12b5a5);color:#fff;border-radius:16px;padding:18px 20px;display:grid;margin-bottom:10px}.pv-banner b{font-size:1.25rem;font-weight:500}.pv-banner small{color:#e3ecff}
+.mini{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.mini:last-child{border:0}.mini span{display:grid;flex:1;min-width:0}.mini b{font-weight:500}.mini u{text-decoration:none;font-size:12px;font-weight:500;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.mini em,.teams em{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-style:normal;flex:none}
+.c1{background:#e3edff;color:#1b4fd0}.c2{background:#d8f6f1;color:#066b62}.c3{background:#ffe6de;color:#b23a17}.c4{background:#efe6ff;color:#6230b8}
+.pv-chart{background:var(--surface);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start;justify-items:start}.pv-chart b{font-weight:500}.pv-chart div{display:flex;align-items:flex-end;gap:8px;height:100px;width:100%}.pv-chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(#2f7bf6,#8ab4ff)}.ring{width:84px;height:84px;border-radius:50%;justify-self:center;background:conic-gradient(#12b5a5 0 62%,var(--line) 0);-webkit-mask:radial-gradient(circle,transparent 27px,#000 28px);mask:radial-gradient(circle,transparent 27px,#000 28px)}
+.band,.split,.dark,.cta{padding:96px max(20px,calc((100% - 1100px)/2))}.band{text-align:center}
+.site h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 14px}.lead{font-size:1.1rem;color:var(--muted);max-width:560px;margin:0 auto 28px}
+.route{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left}.route li{background:var(--surface);border-radius:24px;padding:24px;position:relative;animation:step .4s ease both;animation-delay:calc(var(--i)*90ms)}@keyframes step{from{opacity:0;transform:translateX(-14px)}}
+.route i{width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-style:normal;font-weight:700;margin-bottom:44px}.route li+li::before{content:"";position:absolute;top:43px;left:-16px;width:56px;height:2px;background:var(--blue);opacity:.35}.route h3{font-size:1.2rem;margin:0 0 6px}.route p{color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.split .lead{margin-left:0}.split.flip>div:first-child{order:2}
+.hops{display:flex;align-items:center;gap:8px;margin-top:28px;font-size:12px}.hops span{padding:6px 12px;border-radius:999px;border:1px solid var(--line)}.hops .on{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}.hops i{flex:1;height:2px;background:var(--line)}.hops i.on{background:var(--blue)}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left;margin-top:20px}.teams article{border:1px solid var(--line);border-radius:24px;padding:24px;transition:box-shadow .2s,transform .2s}.teams article:hover{box-shadow:0 18px 40px -18px rgba(20,50,130,.35);transform:translateY(-4px)}.teams h3{margin:28px 0 6px;font-size:1.1rem}.teams p{margin:0;color:var(--muted)}
+.dark{background:#0a1433;color:#fff}.dark h2{margin-bottom:48px}.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.pillars em{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#1c2a57;color:#8ab4ff;margin-bottom:18px}.pillars p{color:#b9c4e6;margin:0}
+.cta{display:grid;justify-items:center;gap:14px;text-align:center}
+.site-foot{background:var(--surface);display:flex;gap:64px;flex-wrap:wrap;padding:48px max(20px,calc((100% - 1100px)/2))}.site-foot>.brand{margin-right:auto;align-self:start}.site-foot div{display:grid;justify-items:start}.site-foot .btn{color:var(--muted);padding:2px 0;min-height:30px}.site-foot small{width:100%;border-top:1px solid var(--line);padding-top:16px}
+
+/* richer sign-in and portal */
+.auth{background:radial-gradient(900px 500px at 0 0,rgba(47,123,246,.2),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(18,181,165,.2),transparent 60%),var(--surface)}
+.auth-card{box-shadow:0 30px 70px -24px rgba(20,50,130,.35);padding:0;gap:0;min-height:600px}.auth-intro{background:linear-gradient(150deg,#122a8f,#1f5fe0 62%,#0f9fa6);color:#fff;padding:44px;display:flex;flex-direction:column;align-items:flex-start}.auth-intro .brand{background:#fff;border-radius:999px;padding:6px 18px 6px 12px}.auth-intro .brand .word{color:#0a1433}.auth-intro .brand .word b{color:#1b4fd0}.auth-intro h1{font-weight:500}.auth-intro p{color:#e1eaff}.auth-intro .art{width:100%;max-width:420px;margin:auto auto 0}.auth-intro .btn.who-chip{color:#fff;border-color:rgba(255,255,255,.4)}.auth-form{padding:40px 44px}
+.hello{position:relative;overflow:hidden;background:linear-gradient(115deg,#122a8f,#1f5fe0 58%,#0f9fa6);color:#fff;padding:36px 32px;min-height:190px}.hello p{color:#e1eaff}.hello>div{position:relative;z-index:1}.hello>.art{position:absolute;right:10px;top:-24px;width:290px;opacity:.95}.hello .actions{width:100%}.hello .btn{background:#fff;color:#0a2a80}
+.stat{border:0;background:var(--surface);border-radius:24px}.stat:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(20,50,130,.4)}.stat strong{font-weight:500}
+.shell>main .card:not(.stat){box-shadow:0 8px 28px -20px rgba(20,50,130,.35)}
+[data-theme=dark] .c1,[data-theme=dark] .c2,[data-theme=dark] .c3,[data-theme=dark] .c4{filter:brightness(.85)}
+@media(max-width:900px){.site-top nav{display:none}.hero{padding-top:40px}.preview{grid-template-columns:1fr}.pv-side,.pv-chart{display:none}.route,.teams{grid-template-columns:1fr 1fr}.route li+li::before{display:none}.route i{margin-bottom:20px}.split,.pillars{grid-template-columns:1fr}.split.flip>div:first-child{order:0}.band,.split,.dark,.cta{padding-top:64px;padding-bottom:64px}.split{gap:28px}
+.auth-card{box-shadow:none;min-height:0}.auth-intro{padding:28px 20px}.auth-intro .art{display:none}.auth-form{padding:24px 20px}.hello>.art{display:none}}
+@media(max-width:520px){.route,.teams{grid-template-columns:1fr}.site-top .brand .word{font-size:1.2rem}.hops span{padding:4px 7px}.win-body{padding:14px}}
 </style>
 </head>
 <body>
-<div id="app"><div class="boot"><div class="logo">S</div><p id="boot-msg">Starting SONAINFO…</p></div></div>
+<div id="app"><div class="boot"><svg class="mark" width="64" height="64" viewBox="0 0 48 48"><path d="M35 12C28 4.5 11 6 11 16.5c0 6 6 7.5 13 7.5" fill="none" stroke="#1f5fe0" stroke-width="9" stroke-linecap="round"/><path d="M24 24c7 0 13 1.5 13 7.5C37 42 20 43.500 13 36" fill="none" stroke="#0f9fa6" stroke-width="9" stroke-linecap="round"/><circle cx="41.5" cy="9" r="4.5" fill="#ff7a59"/></svg><p id="boot-msg">Starting SONAINFO…</p></div></div>
 <div id="modal-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This portal needs JavaScript.</noscript>
@@ -424,6 +463,59 @@ function columns(title, data) {
   const max = Math.max(1, ...data.map(d => d[1]));
   return html`<section class="card"><h3>${title}</h3>${data.length ? html`<div class="cols">${data.slice(-8).map(([l, v]) => html`<div><b>${v}</b><i style="height:${v / max * 110}px"></i><span>${l}</span></div>`)}</div>` : html`<p class="muted">No records yet</p>`}</section>`;
 }
+// Public homepage and brand artwork. All artwork here is original SONAINFO work.
+(() => {
+let gid = 0;
+window.sonaMark = (size = 36) => { const i = ++gid; return raw(`<svg class="mark" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ga${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f7bf6"/><stop offset="1" stop-color="#1b3fc4"/></linearGradient><linearGradient id="gb${i}" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#12b5a5"/><stop offset="1" stop-color="#0a7f9e"/></linearGradient></defs>
+<path d="M35 12C28 4.500 11 6 11 16.500c0 6 6 7.500 13 7.500" fill="none" stroke="url(#ga${i})" stroke-width="9" stroke-linecap="round"/><path d="M24 24c7 0 13 1.500 13 7.500C37 42 20 43.500 13 36" fill="none" stroke="url(#gb${i})" stroke-width="9" stroke-linecap="round"/><circle cx="41.500" cy="9" r="4.500" fill="#ff7a59"/></svg>`); };
+window.sonaBrand = (size) => html`<span class="brand">${sonaMark(size)}<span class="word">sona<b>info</b></span></span>`;
+
+// Layered paper shapes used on the sign-in panel and the dashboard banner.
+window.sonaArt = () => raw(`<svg class="art" viewBox="0 0 400 300" aria-hidden="true"><circle cx="290" cy="90" r="78" fill="#ffffff" opacity=".12"/><circle cx="90" cy="230" r="110" fill="#ffffff" opacity=".07"/>
+<g transform="rotate(-8 170 150)"><rect x="70" y="70" width="210" height="140" rx="18" fill="#fff"/><rect x="90" y="92" width="90" height="10" rx="5" fill="#1b3fc4"/><rect x="90" y="114" width="150" height="7" rx="3.500" fill="#d5ddf0"/><rect x="90" y="130" width="120" height="7" rx="3.500" fill="#d5ddf0"/><circle cx="102" cy="176" r="12" fill="#12b5a5"/><path d="M96 176l4 4 8-8" fill="none" stroke="#fff" stroke-width="3"/><path d="M118 176h40" stroke="#12b5a5" stroke-width="3"/><circle cx="174" cy="176" r="12" fill="#12b5a5"/><path d="M168 176l4 4 8-8" fill="none" stroke="#fff" stroke-width="3"/><path d="M190 176h40" stroke="#d5ddf0" stroke-width="3"/><circle cx="246" cy="176" r="12" fill="#fff" stroke="#2f7bf6" stroke-width="4"/></g>
+<g transform="rotate(7 300 220)"><rect x="232" y="186" width="130" height="80" rx="14" fill="#ffd9cd"/><rect x="250" y="226" width="14" height="24" rx="4" fill="#ff7a59"/><rect x="274" y="212" width="14" height="38" rx="4" fill="#ff7a59"/><rect x="298" y="200" width="14" height="50" rx="4" fill="#1b3fc4"/><rect x="322" y="218" width="14" height="32" rx="4" fill="#ff7a59"/></g>
+<circle cx="66" cy="62" r="20" fill="#ff7a59"/></svg>`);
+
+const ROUTES = {
+  leave: ['Leave', [['You apply', 'Pick medical, casual or emergency leave and attach a certificate.'], ['Administration verifies', 'Remarks and documents are added before it moves on.'], ['Chairman decides', 'Approval or rejection, always with an official remark.'], ['You are notified', 'The result appears in your notifications.']]],
+  complaint: ['Complaint', [['Register', 'Every complaint gets its own ID and deadline.'], ['Assign', 'It goes to the right office, with the reason recorded.'], ['Enquire', 'Findings, statements and evidence build the case file.'], ['Decide', 'The authorised officer closes it. History stays.']]],
+  budget: ['Budget', [['Department asks', 'Amount and purpose, in two fields.'], ['Finance reviews', 'Forward for approval, send for review, or return it.'], ['Chairman approves', 'The final word on spending.'], ['On record', 'Every hand it passed through is listed.']]]
+};
+const TEAMS = [['people', 'Chairman', 'Organisation-wide view and final authority.', 'c1'], ['folder', 'Administration', 'Records, attendance, verification and routing.', 'c2'], ['case', 'Department heads', 'Raise cases, request budgets, ask for intervention.', 'c3'], ['scale', 'Disciplinary Committee', 'A staged enquiry from complaint to decision.', 'c4'],
+  ['target', 'Special Enquiry', 'Timelines, pending cases and recommendations.', 'c1'], ['wallet', 'Finance', 'Budgets, salaries, payments and statements.', 'c2'], ['doc', 'Script Centre', 'Search any token and follow its review.', 'c3'], ['gear', 'IT team', 'Accounts and security, without approval powers.', 'c4']];
+
+window.sonaHome = ({ signIn, theme }) => {
+  let route = 'leave';
+  const go = id => () => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const btn = (label, fn, cls) => { const id = 'h' + (++gid); setTimeout(() => { const b = document.getElementById(id); if (b) b.onclick = guard(fn); }); return html`<button type="button" id="${id}" class="btn ${cls || ''}">${label}</button>`; };
+  const window_ = (title, body) => html`<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="win-body">${body}</div></div>`;
+  const line = (ic, t, s, chip, tone) => html`<div class="mini"><em class="${tone}">${icon(ic)}</em><span><b>${t}</b><small>${s}</small></span><u class="${tone}">${chip}</u></div>`;
+  $('#app').innerHTML = html`<div class="site">
+    <header class="site-top">${sonaBrand(34)}<nav>${btn('How it works', go('flow'), 'text')}${btn('Teams', go('teams'), 'text')}${btn('Security', go('safe'), 'text')}</nav><span class="spacer"></span>${theme}${btn('Sign in', signIn)}</header>
+    <section class="hero"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <h1>Every request.<br>Every approval.<br><em>One clear place.</em></h1>
+      <p>SONAINFO brings leave, complaints, enquiries, budgets and announcements into one portal, so people can see what happens next.</p>
+      <div class="actions">${btn('Sign in to the portal', signIn, 'big')}${btn('See how it works', go('flow'), 'ghost big')}</div>
+      <div class="stage">${window_('portal preview with example records', html`<div class="preview"><div class="pv-side">${sonaMark(26)}${['home', 'case', 'cal', 'wallet', 'people', 'gear'].map((n, i) => html`<span class="${i ? '' : 'on'}">${icon(n)}</span>`)}</div>
+        <div class="pv-main"><div class="pv-banner"><b>Needs your attention</b><small>Three items are waiting</small></div>${line('cal', 'Medical leave', 'Verified by Administration', 'Approve', 'c1')}${line('wallet', 'Two laptops', 'Forwarded by Finance', 'Review', 'c2')}${line('case', 'Facilities complaint', 'Assigned to an officer', 'Open', 'c4')}</div>
+        <div class="pv-chart"><b>Cases this month</b><div>${[38, 62, 46, 80, 58, 94].map(h => html`<i style="height:${h}%"></i>`)}</div><b>Script review</b><span class="ring"></span></div></div>`)}</div></section>
+    <section id="flow" class="band"><h2>Follow a request from start to finish</h2><p class="lead">Choose one and see each stop it makes.</p><div class="seg" id="tabs"></div><ol class="route" id="route"></ol></section>
+    <section class="split"><div><h2>Decisions that leave a trail</h2><p class="lead">Forwarding, remarks and approvals are written to history as they happen. Nobody can quietly rewrite a case decision.</p>${btn('Open the portal', signIn)}</div>
+      ${window_('case history', html`<ol class="timeline"><li><b>Submitted</b><p>Complaint registered with its ID</p></li><li><b>Forwarded to Committee</b><p>Reason recorded</p></li><li><b>Evidence review</b><p>Documents attached to the file</p></li><li><b>Decision</b><p>Final remark by the authority</p></li></ol>`)}</section>
+    <section class="split flip"><div><h2>Money with a map</h2><p class="lead">Finance sees each budget request, forwards it to the right desk and always knows where it is waiting.</p>${btn('Sign in as Finance', signIn, 'ghost')}</div>
+      ${window_('budget request', html`${line('wallet', 'Server storage', 'IT Department', 'With Finance', 'c2')}<div class="hops"><span class="on">IT</span><i class="on"></i><span class="on">Finance</span><i></i><span>Chairman</span><i></i><span>Decision</span></div>`)}</section>
+    <section id="teams" class="band"><h2>A desk for every team</h2><p class="lead">People see what their role allows, and nothing more.</p><div class="teams">${TEAMS.map(([ic, n, d, c]) => html`<article><em class="${c}">${icon(ic)}</em><h3>${n}</h3><p>${d}</p></article>`)}</div></section>
+    <section id="safe" class="dark"><h2>Private by design</h2><div class="pillars">${[['eye', 'Role-based access', 'Permissions are checked by the database when Supabase is connected, not only by the screen.'], ['clock', 'Full history', 'Approvals, changes and sign-ins are recorded.'], ['out', 'Sessions that end', 'Idle accounts are signed out automatically.']].map(([i, t, d]) => html`<div><em>${icon(i)}</em><h3>${t}</h3><p>${d}</p></div>`)}</div></section>
+    <section class="cta">${sonaMark(64)}<h2>Ready when your team is</h2>${btn('Sign in', signIn, 'big')}</section>
+    <footer class="site-foot">${sonaBrand(30)}<div><b>Portal</b>${btn('Sign in', signIn, 'text')}${btn('How it works', go('flow'), 'text')}</div><div><b>Company</b>${btn('Teams', go('teams'), 'text')}${btn('Security', go('safe'), 'text')}</div><small>SONAINFO Corporate Management Portal</small></footer></div>`;
+  const draw = () => {
+    $('#tabs').innerHTML = html`${Object.entries(ROUTES).map(([k, [l]]) => html`<button class="btn ${k === route ? 'on' : ''}" data-r="${k}" aria-pressed="${k === route}">${l}</button>`)}`;
+    $('#route').innerHTML = html`${ROUTES[route][1].map(([t, d], i) => html`<li style="--i:${i}"><i>${i + 1}</i><h3>${t}</h3><p>${d}</p></li>`)}`;
+    document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { route = b.dataset.r; draw(); });
+  };
+  draw(); scrollTo(0, 0);
+};
+})();
 // Screens. Buttons shown here are a convenience; the database is what enforces every permission.
 (() => {
 let ME, D = {}, idleTimer, seq = 0;
@@ -600,7 +692,7 @@ const PAGES = {
       ...D.tasks.filter(t => !t.done && t.assigned_to === ME.id).map(t => ['check', t.title, `Task due ${day(t.due)}`, () => location.hash = 'tasks'])];
     const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     return html`<div class="hello"><div><h1>${greet}, ${ME.full_name}</h1><p>${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}. ${todo.length ? `${todo.length} item${todo.length > 1 ? 's' : ''} waiting for you.` : 'You are all caught up.'}</p></div>
-      <div class="actions">${is('hod', 'admin', 'employee') && act(html`${icon('case')}Register complaint`, newComplaint(), 'tonal')}${!is('chairman') && act(html`${icon('cal')}Apply for leave`, applyLeave, 'tonal')}${canAskBudget() && act(html`${icon('wallet')}Request budget`, askBudget, 'tonal')}</div></div>
+      ${sonaArt()}<div class="actions">${is('hod', 'admin', 'employee') && act(html`${icon('case')}Register complaint`, newComplaint(), 'tonal')}${!is('chairman') && act(html`${icon('cal')}Apply for leave`, applyLeave, 'tonal')}${canAskBudget() && act(html`${icon('wallet')}Request budget`, askBudget, 'tonal')}</div></div>
       ${todo.length ? html`<section class="card todo"><h3>Needs your attention</h3>${todo.slice(0, 6).map(([ic, t, s, go]) => act(html`<em>${icon(ic)}</em><span><b>${t}</b><small>${s}</small></span>`, go, 'row'))}</section>` : ''}
       <div class="cards">
       ${stat('Total Employees', D.profiles.filter(p => p.active).length, 'active accounts', is('chairman', 'admin') ? 'people' : 'dashboard', 'people', 'blue')}
@@ -729,7 +821,9 @@ const themeBtn = () => act(icon('moon'), () => theme(document.documentElement.da
 
 const GROUPS = [['', ['dashboard']], ['Work', ['complaints', 'disciplinary', 'enquiry', 'leaves', 'finance', 'scripts', 'tasks']], ['Company', ['people', 'announcements', 'messages', 'requests', 'documents']], ['Administration', ['accounts', 'audit']]];
 let signedInAt = 0;
-const brand = () => html`<span class="brand"><span class="logo">S</span><span>SONAINFO</span></span>`;
+const brand = () => sonaBrand(36);
+let ready;                                      // database start-up, so the homepage can show at once
+const home = () => { seq++; ME = null; D = {}; clearTimeout(idleTimer); closeModal(); history.replaceState(null, '', location.pathname); sonaHome({ signIn: async () => { toast('Opening sign-in…'); await ready; $('#toast').className = ''; loginScreen(); }, theme: themeBtn() }); };
 function authShell(card) {
   $('#app').innerHTML = html`<div class="auth"><main class="auth-card">${card}</main><footer><span>SONAINFO Corporate Management Portal</span>${themeBtn()}</footer></div>`;
 }
@@ -739,7 +833,7 @@ function loginScreen(preset) {
   const finish = async (email, pass) => { $('.auth-card').classList.add('busy'); try { await DB.login(email, pass); signedInAt = Date.now(); location.hash = 'dashboard'; await render(); } finally { $('.auth-card')?.classList.remove('busy'); } };
   const stepTwo = email => {
     const name = people.find(p => p[0] === email)?.[1] || email.split('@')[0];
-    authShell(html`<div class="auth-intro">${brand()}<h1>Welcome</h1>${act(html`${avatar(name, 'sm')}<span>${email}</span>`, () => loginScreen(), 'who-chip')}</div>
+    authShell(html`<div class="auth-intro">${brand()}<h1>Welcome</h1>${act(html`${avatar(name, 'sm')}<span>${email}</span>`, () => loginScreen(), 'who-chip')}${sonaArt()}</div>
       <form id="step2" class="auth-form">${DB.demo ? html`<p class="notice">This is the demo, so no password is needed. With Supabase connected, you type your password here.</p>`
         : html`<label class="float"><input name="p" type="password" autocomplete="current-password" placeholder=" " required><span>Enter your password</span></label><label class="check"><input type="checkbox" id="show"><span>Show password</span></label>`}
         <div class="auth-actions">${DB.demo ? act('Back', () => loginScreen(), 'text') : act('Forgot password?', ask('Reset password', [{ n: 'e', label: 'Your email', type: 'email', value: email, full: true }], v => DB.resetPassword(v.e), 'Send reset link'), 'text')}<button class="btn">Sign in</button></div></form>`);
@@ -748,7 +842,7 @@ function loginScreen(preset) {
     (f.elements.p || f.querySelector('button.btn:not([type])')).focus();
   };
   if (typeof preset === 'string') return stepTwo(preset);
-  authShell(html`<div class="auth-intro">${brand()}<h1>Sign in</h1><p>to continue to your SONAINFO workspace</p></div>
+  authShell(html`<div class="auth-intro">${brand()}<h1>Sign in</h1><p>to continue to your SONAINFO workspace</p>${act('Back to homepage', home, 'who-chip')}${sonaArt()}</div>
     <div class="auth-form"><form id="step1"><label class="float"><input name="e" type="email" autocomplete="username" placeholder=" " required><span>Email address</span></label><div class="auth-actions"><span></span><button class="btn">Next</button></div></form>
     ${DB.demo ? html`<h2>Or choose a demo account</h2><div class="accounts">${people.map(([e, n]) => act(html`${avatar(n)}<span><b>${n}</b><small>${e}</small></span>`, () => stepTwo(e), 'row'))}</div>${act('Reset demo data', () => DB.reset(), 'text')}` : ''}</div>`);
   const f = $('#step1'); f.onsubmit = guard(async e => { e.preventDefault(); const email = f.elements.e.value.trim().toLowerCase(); if (DB.demo && !people.some(p => p[0] === email)) throw new Error('No demo account with that email. Pick one from the list.'); stepTwo(email); });
@@ -756,7 +850,7 @@ function loginScreen(preset) {
 async function signOut(reason) {
   const who = ME, mins = signedInAt ? Math.max(1, Math.round((Date.now() - signedInAt) / 60000)) : 0;
   seq++; ME = null; clearTimeout(idleTimer); closeModal(); await DB.logout(); history.replaceState(null, '', location.pathname); for (const t in tables) delete tables[t]; D = {};
-  authShell(html`<div class="auth-intro">${brand()}<h1>You're signed out</h1><p>${reason || 'Your session ended safely.'}</p></div>
+  authShell(html`<div class="auth-intro">${brand()}<h1>You're signed out</h1><p>${reason || 'Your session ended safely.'}</p>${act('Back to homepage', home, 'who-chip')}${sonaArt()}</div>
     <div class="auth-form bye"><div class="tick">${icon('check')}</div>${avatar(who?.full_name, 'lg')}<h2>${who?.full_name}</h2><p class="muted">${who?.email}${mins ? html`<br>Signed in for ${mins} minute${mins > 1 ? 's' : ''}` : ''}</p>
     <div class="actions">${act('Sign in again', () => loginScreen(who.email))}${act('Use another account', () => loginScreen(), 'ghost')}</div><p class="muted">On a shared computer, close this browser tab too.</p></div>`);
 }
@@ -786,7 +880,7 @@ function search(q) {
 
 async function render() {
   const at = ++seq;
-  const uid = await DB.uid(); if (at !== seq) return; if (!uid) return loginScreen();
+  const uid = await DB.uid(); if (at !== seq) return; if (!uid) return home();
   if (!await load()) return;
   ME = D.profiles.find(p => p.id === uid);
   if (!ME || !ME.active) { await DB.logout(); loginScreen(); return toast('This account is inactive. Contact IT or the Chairman.', true); }
@@ -833,9 +927,13 @@ function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(guard(() => si
 addEventListener('hashchange', guard(async () => { if ($('.shell')) { closeModal(); await render(); scrollTo(0, 0); } }));
 
 guard(async () => {
-  if (DB.demo) $('#boot-msg').textContent = 'Preparing the demo database (first visit needs internet and takes a few seconds)…';
+  if (DB.demo) $('#boot-msg').textContent = 'Preparing your workspace…';
   try {
-    await DB.init(() => formModal('Set your password', [{ n: 'p', label: 'New password (10+ characters)', type: 'password', full: true }], async v => { if (v.p.length < 10) throw new Error('Use at least 10 characters'); await DB.setPassword(v.p); }));
+    let saved = false; try { saved = !!sessionStorage.getItem('sona-demo-user'); } catch {}
+    const early = DB.demo && !saved;
+    ready = DB.init(() => formModal('Set your password', [{ n: 'p', label: 'New password (10+ characters)', type: 'password', full: true }], async v => { if (v.p.length < 10) throw new Error('Use at least 10 characters'); await DB.setPassword(v.p); }));
+    if (early) { home(); await ready; return; }
+    await ready;
     await render();
   } catch (e) { $('#boot-msg').textContent = 'Could not start: ' + e.message; throw e; }
 })();
