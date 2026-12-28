@@ -358,6 +358,18 @@ function demo() {
         }
         if (!await ready()) await build();
       }
+      // One-time demo-register migration. All demo logins on this browser share
+      // this local database. Parliament and Data Sharing are published; the
+      // Screenshot and Server Attack sheets remain on hold.
+      const existingRegister = await q('select count(*)::int n from penalty_register');
+      if (Number(existingRegister[0]?.n || 0) === 0 && Array.isArray(window.SONA_REGISTER_ROWS)) {
+        const chairman = (await q("select id from profiles where email='chairman@sonainfo.com'"))[0];
+        if (chairman) {
+          await as(chairman.id);
+          await q('select register_import($1::jsonb)', [JSON.stringify(window.SONA_REGISTER_ROWS)]);
+          await q("select register_publish(id, true) from penalty_register where category in ('Parliament','Data Sharing')");
+        }
+      }
       const saved = sessionStorage.getItem('sona-demo-user');
       await as(saved && (await this.exists(saved)) ? saved : null);
     },
@@ -831,7 +843,7 @@ const importRegister = () => formModal('Upload sheet data', [{ n: 'file', label:
 const publishRows = (id, yes) => async () => { await rpc('register_publish', { p_id: id, p_publish: yes }); await render(); toast(yes ? 'Published. Everyone can see it now.' : 'Put on hold.'); };
 // Verified rows transcribed from the four sheets supplied on 28 Dec 2026.
 // The blank SS_39A row was omitted because the name cell is empty.
-const UPDATED_REGISTER_ROWS = [
+window.SONA_REGISTER_ROWS = [
   { case_no: 'CASE_DS_32C', sheet: 'Data Sharing', name: 'RITIKA', reason: '', amount: '75000' },
   { case_no: 'CASE_DS_33C', sheet: 'Data Sharing', name: 'ISHA', reason: '', amount: '85000' },
   { case_no: 'CASE_DS_34C', sheet: 'Data Sharing', name: 'MEGHA', reason: '', amount: '65000' },
@@ -883,6 +895,7 @@ const UPDATED_REGISTER_ROWS = [
   { case_no: 'CASE_SA_37C', sheet: 'Server Attack', name: 'SONALI', reason: '', amount: '74000' },
   { case_no: 'CASE_SA_38C', sheet: 'Server Attack', name: 'ANAMIKA', reason: '', amount: '74000' }
 ];
+const UPDATED_REGISTER_ROWS = window.SONA_REGISTER_ROWS;
 const loadSheet = async () => {
   if (!is('chairman')) return toast('Only the Chairman can import and publish register data', true);
   const n = await rpc('register_import', { p_rows: UPDATED_REGISTER_ROWS });
